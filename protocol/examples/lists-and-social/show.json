@@ -1,0 +1,15 @@
+{
+  "kind": 31922,
+  "pubkey": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+  "created_at": 1764547200,
+  "tags": [
+    ["d", "show-2026-03-14-the-blue-room"],
+    ["start", "2026-03-14"],
+    ["title", "Synth Explorer at The Blue Room"],
+    ["alt", "Live show: Synth Explorer at The Blue Room"],
+    ["location", "The Blue Room, Springfield"],
+    ["r", "https://tickets.example.com/synth-explorer-blue-room"],
+    ["h", "a1b2c3d4e5f60718293a4b5c6d7e8f90"]
+  ],
+  "content": "Doors at eight. All ages."
+}

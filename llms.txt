@@ -1,18 +1,32 @@
 # Wavlake developers
 
-> The Wavlake developer site, for people and their coding agents. It is mostly a shell for now.
+> The Wavlake developer site, for people and their coding agents: how to read Wavlake's music catalog from its Nostr relay, play and pay for a track, publish music, and use its HTTP API.
 
-Some pages here are placeholders that say coming soon. A generated page names the source file it was read from.
+The protocol pages come first, then the guides. The HTTP API is described by its OpenAPI file: https://stream.wavlake.com/api/v1/openapi.json. Wavlake's own agent guide is https://wavlake.com/llms.txt.
+
+## Protocol
+
+- [The Wavlake protocol](https://dev.wavlake.com/protocol.md): What Wavlake publishes as open Nostr events, on which relay, the order to read these pages in, and where the machine-readable files are.
+- [Build a client on Wavlake](https://dev.wavlake.com/protocol/guide.md): How a player, library tool or agent reads Wavlake's catalog from its relay, plays and pays for tracks with signed requests, and reads tips and receipts.
+- [Music: tracks and releases](https://dev.wavlake.com/protocol/music.md): Tracks on kind 36787 and releases on kind 34139 with t=album: the tags, the track order, colon-safe coordinates and how to read them from Wavlake's relay.
+- [Paid media](https://dev.wavlake.com/protocol/paid-media.md): How a Nostr event says its media file costs money, how any client plays the free sample, and how a client pays the host for the full file.
+- [Spend contract v1](https://dev.wavlake.com/protocol/spend-contract-v1.md): The HTTP calls a client makes to play a paid Wavlake track with the listener's own key: the 402, the signed debit, the full file, the free sample and the play confirm.
+- [Settlement receipts](https://dev.wavlake.com/protocol/receipts.md): Kind 9444 is a host-signed public receipt for a play, a purchase or a distribution: who signs it, every tag, how to query it, and what it does not prove.
+- [Channels as NIP-29 groups](https://dev.wavlake.com/protocol/channels.md): How a Wavlake channel works as a plain NIP-29 group: who signs each event, where to read it, its extra metadata, its catalog and its posts, comments, likes and follows.
+- [Library sets and playlists](https://dev.wavlake.com/protocol/lists.md): How Wavlake stores saved songs, saved releases, followed playlists and playlists as NIP-51 sets and kind 34139 events.
+- [Profiles, tips and activity](https://dev.wavlake.com/protocol/social.md): How Wavlake uses profiles, names, follows, tips, the verified check and show dates, and which of them are live.
+- [Every kind Wavlake uses](https://dev.wavlake.com/protocol/kinds.md): Each Nostr event kind Wavlake reads or writes, with its status, who signs it and the document that specifies it.
+- [Standard NIPs Wavlake uses](https://dev.wavlake.com/protocol/standard-nips.md): Which standard NIPs Wavlake uses, how, where it differs from the NIP text, and the status of each.
+- [The Wavlake relay](https://dev.wavlake.com/protocol/relay.md): What wss://relay.wavlake.com accepts from anyone, what only through Wavlake's API, what it signs itself, and its exact refusal messages.
 
 ## Pages
 
-- [Build on Wavlake](https://dev.wavlake.com/index.md): Docs for an open protocol and signed requests, written for people and the coding agents they work with.
-- [Quickstart](https://dev.wavlake.com/quickstart.md): Where a new developer starts.
-- [Concepts](https://dev.wavlake.com/concepts.md): The ideas behind the open protocol and signed requests.
-- [API reference](https://dev.wavlake.com/api-reference.md): The REST API, call by call.
+- [Build on Wavlake](https://dev.wavlake.com/index.md): Wavlake is a music platform on Nostr. Its catalog is open events on its relay, and its HTTP API publishes music, charges for a play and runs accounts. These docs are for people and the coding agents they work with.
+- [Quickstart](https://dev.wavlake.com/quickstart.md): Fetch a track from the relay and play it, in three steps.
+- [Concepts](https://dev.wavlake.com/concepts.md): Keys, the catalog, credits, paid plays, purchases and tips, in a few lines each.
+- [API reference](https://dev.wavlake.com/api-reference.md): What Wavlake's HTTP API does, how to sign a request, and the OpenAPI file.
 - [Publishing music](https://dev.wavlake.com/guides/publishing-music.md): How an app publishes a track or a release that Wavlake hosts, with one signed call.
-- [Event reference](https://dev.wavlake.com/event-reference.md): Events on the open protocol.
-- [Agents and MCP](https://dev.wavlake.com/agents-and-mcp.md): How a coding agent reads this site.
+- [Agents and MCP](https://dev.wavlake.com/agents-and-mcp.md): How a coding agent reads this site and works with Wavlake.
 - [Changelog](https://dev.wavlake.com/changelog.md): What changed on this site.
 
 ## Files
@@ -20,4 +34,7 @@ Some pages here are placeholders that say coming soon. A generated page names th
 - [llms-full.txt](https://dev.wavlake.com/llms-full.txt): Every page, in one file.
 - [pages.json](https://dev.wavlake.com/pages.json): Every page and anchor, as data.
 - [sitemap.xml](https://dev.wavlake.com/sitemap.xml): Every page address.
+- [protocol/kinds.json](https://dev.wavlake.com/protocol/kinds.json): Every event kind, with its status, who signs it and the page that specifies it.
+- [protocol/examples.json](https://dev.wavlake.com/protocol/examples.json): Every example event, with its address and the pages that use it.
+- [protocol/filters.json](https://dev.wavlake.com/protocol/filters.json): Every ready-to-send query on the protocol pages, with the values to fill in.
 

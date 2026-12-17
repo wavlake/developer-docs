@@ -1,0 +1,21 @@
+{
+  "kind": 36787,
+  "pubkey": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+  "created_at": 1764547200,
+  "tags": [
+    ["d", "f0e1d2c3-b4a5-4968-8776-655443322110"],
+    ["title", "First Light (Copy)"],
+    ["a", "34139:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:4b1e6f0a-2c3d-4e5f-8a9b-0c1d2e3f4a5b"],
+    ["access_mode", "free"],
+    ["url", "https://stream.wavlake.com/v1/audio/7d2a9c41-5e6f-4a1b-9c3d-2e4f6a8b0c1d"],
+    ["audio", "https://stream.wavlake.com/v1/audio/7d2a9c41-5e6f-4a1b-9c3d-2e4f6a8b0c1d", "audio/mpeg"],
+    ["format", "mp3"],
+    ["t", "music"],
+    ["artist", "Synth Explorer"],
+    ["alt", "Music track: First Light (Copy) by Synth Explorer"],
+    ["i", "podcast:item:guid:856ac5cd-1b44-57d9-a016-b2529aa43505"],
+    ["k", "podcast:item:guid"],
+    ["client", "wavlake"]
+  ],
+  "content": ""
+}

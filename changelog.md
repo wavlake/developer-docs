@@ -2,9 +2,17 @@
 
 What changed on this site.
 
-## Status
+## 2026-12-14
 
-Coming soon. This page is a placeholder.
+- The quickstart: fetch a track from the relay and play it, in three steps.
+- The protocol pages, with every kind, query and example event as data.
+- The API reference page, with the main calls and the OpenAPI file.
+- Concepts, and how a coding agent works with Wavlake.
+- Publishing music: the podcast GUID every track and release must carry, the ISRC rules, the refusals for a reserved artist name, a release id Wavlake did not issue and a channel with no web address, and how to take a release down.
+
+## 2026-11-04
+
+- Publishing music: how an app publishes a release and its tracks.
 
 ## Read this page as Markdown
 

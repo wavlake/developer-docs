@@ -1,0 +1,7 @@
+{
+  "kind": 0,
+  "pubkey": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+  "created_at": 1764547200,
+  "tags": [],
+  "content": "{\"name\":\"Synth Explorer\",\"display_name\":\"Synth Explorer\",\"about\":\"Synthwave from a small studio by the sea.\",\"picture\":\"https://media.example.com/synth-explorer.jpg\",\"banner\":\"https://media.example.com/synth-explorer-banner.jpg\",\"website\":\"https://synthexplorer.example.com\",\"nip05\":\"synthexplorer@example.com\",\"lud16\":\"synthexplorer@example.com\"}"
+}

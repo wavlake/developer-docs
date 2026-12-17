@@ -1,0 +1,25 @@
+{
+  "kind": 39000,
+  "pubkey": "2f8bde4d1a07209355b4a7250a5c5128e88b84bddc619ab7cba8d569b240efe4",
+  "created_at": 1764547200,
+  "tags": [
+    ["d", "9f2c41ab7d0e4c6180b35ea9c7d21f08"],
+    ["name", "Synth Explorer"],
+    ["slug", "synth-explorer"],
+    ["picture", "https://cdn.example.com/art/synth-explorer.jpg"],
+    ["about", "Synthwave made in a garage studio."],
+    ["website", "https://example.com"],
+    ["location", "Lisbon"],
+    ["formed_year", "2019"],
+    ["t", "synthwave"],
+    ["t", "electronic"],
+    ["member", "Alex Rivera"],
+    ["i", "instagram:synthexplorer", ""],
+    ["r", "https://example.com/tour", "Tour dates"],
+    ["show_top_songs", "true"],
+    ["accent_color", "#e05a9b"],
+    ["catalog", "30004:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:9f2c41ab7d0e4c6180b35ea9c7d21f08", ""],
+    ["supported_kinds", "11", "1111", "36787", "34139", "54", "10154", "30311"]
+  ],
+  "content": ""
+}

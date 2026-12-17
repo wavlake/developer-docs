@@ -1,0 +1,31 @@
+{
+  "kind": 34139,
+  "pubkey": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+  "created_at": 1764547200,
+  "tags": [
+    ["d", "4b1e6f0a-2c3d-4e5f-8a9b-0c1d2e3f4a5b"],
+    ["title", "Midnight Drives"],
+    ["t", "album"],
+    ["alt", "Album: Midnight Drives by Synth Explorer"],
+    ["h", "9f2c41ab7d0e4c6180b35ea9c7d21f08"],
+    ["artist", "Synth Explorer"],
+    ["a", "36787:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:7d2a9c41-5e6f-4a1b-9c3d-2e4f6a8b0c1d", ""],
+    ["a", "36787:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:a3f8e2d1-0b4c-4d5e-a6f7-8091a2b3c4d5", ""],
+    ["a", "36787:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:c5d6e7f8-1a2b-4c3d-b4e5-f60718293a4b", ""],
+    ["released", "2025-12-01"],
+    ["published_at", "1764547200"],
+    ["image", "https://cdn.example.com/art/midnight-drives.jpg"],
+    ["t", "electronic"],
+    ["t", "synthwave"],
+    ["purchase", "5.00", "USD"],
+    ["total_tracks", "3"],
+    ["release_type", "ep"],
+    ["description", "Three late-night synth pieces."],
+    ["i", "podcast:guid:6f4c6f37-bdd0-5181-8edf-ad1c06f75f38"],
+    ["k", "podcast:guid"],
+    ["zap", "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798", "wss://relay.wavlake.com", "3"],
+    ["zap", "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5", "wss://relay.wavlake.com", "1"],
+    ["client", "wavlake"]
+  ],
+  "content": "Three late-night synth pieces."
+}

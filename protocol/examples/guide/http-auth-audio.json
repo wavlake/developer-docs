@@ -1,0 +1,10 @@
+{
+  "kind": 27235,
+  "pubkey": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+  "created_at": 1764547200,
+  "tags": [
+    ["u", "https://stream.wavlake.com/v1/audio/a3f8e2d1-0b4c-4d5e-a6f7-8091a2b3c4d5"],
+    ["method", "GET"]
+  ],
+  "content": ""
+}

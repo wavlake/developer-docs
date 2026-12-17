@@ -2,10 +2,21 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://dev.wavlake.com/</loc></url>
   <url><loc>https://dev.wavlake.com/quickstart/</loc></url>
+  <url><loc>https://dev.wavlake.com/protocol/</loc></url>
+  <url><loc>https://dev.wavlake.com/protocol/guide/</loc></url>
+  <url><loc>https://dev.wavlake.com/protocol/music/</loc></url>
+  <url><loc>https://dev.wavlake.com/protocol/paid-media/</loc></url>
+  <url><loc>https://dev.wavlake.com/protocol/spend-contract-v1/</loc></url>
+  <url><loc>https://dev.wavlake.com/protocol/receipts/</loc></url>
+  <url><loc>https://dev.wavlake.com/protocol/channels/</loc></url>
+  <url><loc>https://dev.wavlake.com/protocol/lists/</loc></url>
+  <url><loc>https://dev.wavlake.com/protocol/social/</loc></url>
+  <url><loc>https://dev.wavlake.com/protocol/kinds/</loc></url>
+  <url><loc>https://dev.wavlake.com/protocol/standard-nips/</loc></url>
+  <url><loc>https://dev.wavlake.com/protocol/relay/</loc></url>
   <url><loc>https://dev.wavlake.com/concepts/</loc></url>
   <url><loc>https://dev.wavlake.com/api-reference/</loc></url>
   <url><loc>https://dev.wavlake.com/guides/publishing-music/</loc></url>
-  <url><loc>https://dev.wavlake.com/event-reference/</loc></url>
   <url><loc>https://dev.wavlake.com/agents-and-mcp/</loc></url>
   <url><loc>https://dev.wavlake.com/changelog/</loc></url>
 </urlset>

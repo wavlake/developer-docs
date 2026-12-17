@@ -1,0 +1,1398 @@
+{
+  "schema_version": 1,
+  "site": "https://dev.wavlake.com",
+  "relay": "wss://relay.wavlake.com",
+  "page": "https://dev.wavlake.com/protocol/kinds/",
+  "kinds": [
+    {
+      "kind": 0,
+      "name": "Profile",
+      "status": "live",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "Social",
+          "url": "https://dev.wavlake.com/protocol/social/#profiles-kind-0",
+          "page": "/protocol/social/",
+          "anchor": "profiles-kind-0"
+        },
+        {
+          "title": "NIP-01",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/01.md"
+        }
+      ],
+      "carries": "Name, picture, bio. lud16 is where the person's tips go; Wavlake reads it from the person's own signed profile"
+    },
+    {
+      "kind": 1,
+      "name": "Text note",
+      "status": "off",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "NIP-01",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/01.md"
+        }
+      ],
+      "carries": "An artist's note that a live stream started"
+    },
+    {
+      "kind": 3,
+      "name": "Follow list",
+      "status": "live",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "Social",
+          "url": "https://dev.wavlake.com/protocol/social/#following-people-kind-3",
+          "page": "/protocol/social/",
+          "anchor": "following-people-kind-3"
+        },
+        {
+          "title": "NIP-02",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/02.md"
+        }
+      ],
+      "carries": "The people a person follows. Wavlake adds and removes entries and keeps other apps'"
+    },
+    {
+      "kind": 4,
+      "name": "Encrypted direct message",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-04",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/04.md"
+        }
+      ],
+      "carries": "Private messages"
+    },
+    {
+      "kind": 5,
+      "name": "Deletion request",
+      "status": "live",
+      "signed_by": [
+        "user",
+        "relay",
+        "wavlake"
+      ],
+      "specs": [
+        {
+          "title": "NIP-09",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/09.md"
+        }
+      ],
+      "carries": "A person deleting their own events, including tracks and releases (sent straight to the relay; taking a release down on Wavlake also needs POST /api/v1/releases/unpublish, see the Publishing music guide). The relay key deleting a deleted channel's metadata. Wavlake's badge key revoking a verified check (section 1)"
+    },
+    {
+      "kind": 6,
+      "name": "Repost",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-18",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/18.md"
+        }
+      ],
+      "carries": "Reposts"
+    },
+    {
+      "kind": 7,
+      "name": "Reaction",
+      "status": "live",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "Channels",
+          "url": "https://dev.wavlake.com/protocol/channels/#posts-comments-and-likes",
+          "page": "/protocol/channels/",
+          "anchor": "posts-comments-and-likes"
+        },
+        {
+          "title": "NIP-25",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/25.md"
+        }
+      ],
+      "carries": "A like on an update or a comment"
+    },
+    {
+      "kind": 8,
+      "name": "Badge award",
+      "status": "live",
+      "signed_by": [
+        "wavlake"
+      ],
+      "specs": [
+        {
+          "title": "Social",
+          "url": "https://dev.wavlake.com/protocol/social/#the-verified-check-nip-58",
+          "page": "/protocol/social/",
+          "anchor": "the-verified-check-nip-58"
+        },
+        {
+          "title": "NIP-58",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/58.md"
+        }
+      ],
+      "carries": "The verified check: a = the badge definition, p = the artist's key. Trust it only from Wavlake's badge key (section 1)"
+    },
+    {
+      "kind": 11,
+      "name": "Thread",
+      "status": "live",
+      "signed_by": [
+        "channel-owner"
+      ],
+      "specs": [
+        {
+          "title": "Channels",
+          "url": "https://dev.wavlake.com/protocol/channels/#posts-comments-and-likes",
+          "page": "/protocol/channels/",
+          "anchor": "posts-comments-and-likes"
+        },
+        {
+          "title": "NIP-7D",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/7D.md"
+        }
+      ],
+      "carries": "An update from the channel's owner: h, text in content, and optionally a one-line title"
+    },
+    {
+      "kind": 13,
+      "name": "Seal",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-59",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/59.md"
+        }
+      ],
+      "carries": "Private messages"
+    },
+    {
+      "kind": 14,
+      "name": "Private direct message",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-17",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/17.md"
+        }
+      ],
+      "carries": "As 13. Never published bare"
+    },
+    {
+      "kind": 15,
+      "name": "File message",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-17",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/17.md"
+        }
+      ],
+      "carries": "As 13. Never published bare"
+    },
+    {
+      "kind": 16,
+      "name": "Generic repost",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-18",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/18.md"
+        }
+      ],
+      "carries": "As 6"
+    },
+    {
+      "kind": 21,
+      "name": "Video",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-71",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/71.md"
+        }
+      ],
+      "carries": "Reserved"
+    },
+    {
+      "kind": 22,
+      "name": "Short video",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-71",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/71.md"
+        }
+      ],
+      "carries": "Reserved"
+    },
+    {
+      "kind": 54,
+      "name": "Podcast episode",
+      "status": "proposed",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "NIP-F4",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/F4.md"
+        }
+      ],
+      "carries": "No Wavlake app writes one. Wavlake's RSS feed service can read a show and its episodes from Wavlake's relay. The relay applies the channel rules to one with an h"
+    },
+    {
+      "kind": 1059,
+      "name": "Gift wrap",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-59",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/59.md"
+        }
+      ],
+      "carries": "As 13"
+    },
+    {
+      "kind": 1063,
+      "name": "File metadata",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-94",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/94.md"
+        }
+      ],
+      "carries": "Nothing uses it"
+    },
+    {
+      "kind": 1111,
+      "name": "Comment",
+      "status": "live",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "Channels",
+          "url": "https://dev.wavlake.com/protocol/channels/#posts-comments-and-likes",
+          "page": "/protocol/channels/",
+          "anchor": "posts-comments-and-likes"
+        },
+        {
+          "title": "NIP-22",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/22.md"
+        }
+      ],
+      "carries": "A comment in a channel (h plus NIP-22 reply tags), or an ordinary comment on a track or release (no h)"
+    },
+    {
+      "kind": 1112,
+      "name": "Community announcement",
+      "status": "retired",
+      "signed_by": [],
+      "specs": [],
+      "carries": "Replaced by kind 11 updates"
+    },
+    {
+      "kind": 1311,
+      "name": "Live chat message",
+      "status": "off",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "NIP-53",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/53.md"
+        }
+      ],
+      "carries": "Chat on a live stream"
+    },
+    {
+      "kind": 1984,
+      "name": "Report",
+      "status": "off",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "NIP-56",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/56.md"
+        }
+      ],
+      "carries": "A report from a live chat"
+    },
+    {
+      "kind": 4550,
+      "name": "Community post approval",
+      "status": "retired",
+      "signed_by": [],
+      "specs": [],
+      "carries": "NIP-72, no longer used"
+    },
+    {
+      "kind": 4551,
+      "name": "Community post removal",
+      "status": "retired",
+      "signed_by": [],
+      "specs": [],
+      "carries": "NIP-72, no longer used"
+    },
+    {
+      "kind": 4552,
+      "name": "Community join request",
+      "status": "retired",
+      "signed_by": [],
+      "specs": [],
+      "carries": "Replaced by 9021"
+    },
+    {
+      "kind": 4553,
+      "name": "Community leave request",
+      "status": "retired",
+      "signed_by": [],
+      "specs": [],
+      "carries": "Replaced by 9022"
+    },
+    {
+      "kind": 4554,
+      "name": "Community close report",
+      "status": "retired",
+      "signed_by": [],
+      "specs": [],
+      "carries": "NIP-72, no longer used"
+    },
+    {
+      "kind": 7375,
+      "name": "Cashu proofs",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-60",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/60.md"
+        }
+      ],
+      "carries": "Wavlake has no bearer-token wallet. Credits are a balance Wavlake's server holds"
+    },
+    {
+      "kind": 7376,
+      "name": "Cashu wallet history",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-60",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/60.md"
+        }
+      ],
+      "carries": "As 7375"
+    },
+    {
+      "kind": 9000,
+      "name": "Put user",
+      "status": "live",
+      "signed_by": [
+        "channel-owner",
+        "relay"
+      ],
+      "specs": [
+        {
+          "title": "Channels",
+          "url": "https://dev.wavlake.com/protocol/channels/#handing-a-channel-over",
+          "page": "/protocol/channels/",
+          "anchor": "handing-a-channel-over"
+        },
+        {
+          "title": "NIP-29",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/29.md"
+        }
+      ],
+      "carries": "h, p and roles. The owner allowing a person back, or granting ownership; the relay's answer to a join"
+    },
+    {
+      "kind": 9001,
+      "name": "Remove user",
+      "status": "live",
+      "signed_by": [
+        "channel-owner",
+        "user",
+        "relay"
+      ],
+      "specs": [
+        {
+          "title": "NIP-29",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/29.md"
+        }
+      ],
+      "carries": "h, p. The owner removing someone (lasting), a person removing themselves, or the relay's answer to a leave"
+    },
+    {
+      "kind": 9002,
+      "name": "Edit metadata",
+      "status": "live",
+      "signed_by": [
+        "channel-owner"
+      ],
+      "specs": [
+        {
+          "title": "Channels",
+          "url": "https://dev.wavlake.com/protocol/channels/#create-edit-read",
+          "page": "/protocol/channels/",
+          "anchor": "create-edit-read"
+        },
+        {
+          "title": "NIP-29",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/29.md"
+        }
+      ],
+      "carries": "h and every metadata field. Replaces the whole metadata. Also how a new owner accepts a hand-over"
+    },
+    {
+      "kind": 9005,
+      "name": "Delete event",
+      "status": "live",
+      "signed_by": [
+        "channel-owner",
+        "relay"
+      ],
+      "specs": [
+        {
+          "title": "Channels",
+          "url": "https://dev.wavlake.com/protocol/channels/#featured-song-and-hiding",
+          "page": "/protocol/channels/",
+          "anchor": "featured-song-and-hiding"
+        },
+        {
+          "title": "NIP-29",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/29.md"
+        }
+      ],
+      "carries": "h, e. The owner hiding a comment. The relay keeps the target; clients hide it"
+    },
+    {
+      "kind": 9007,
+      "name": "Create group",
+      "status": "live",
+      "signed_by": [
+        "channel-owner"
+      ],
+      "specs": [
+        {
+          "title": "Channels",
+          "url": "https://dev.wavlake.com/protocol/channels/#create-edit-read",
+          "page": "/protocol/channels/",
+          "anchor": "create-edit-read"
+        },
+        {
+          "title": "NIP-29",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/29.md"
+        }
+      ],
+      "carries": "h = a new channel id. The signer becomes owner and publisher"
+    },
+    {
+      "kind": 9008,
+      "name": "Delete group",
+      "status": "live",
+      "signed_by": [
+        "channel-owner",
+        "relay"
+      ],
+      "specs": [
+        {
+          "title": "Channels",
+          "url": "https://dev.wavlake.com/protocol/channels/#deleting-a-channel",
+          "page": "/protocol/channels/",
+          "anchor": "deleting-a-channel"
+        },
+        {
+          "title": "NIP-29",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/29.md"
+        }
+      ],
+      "carries": "h. Deletes the channel for good; its id cannot be used again"
+    },
+    {
+      "kind": 9009,
+      "name": "Create invite",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "The relay",
+          "url": "https://dev.wavlake.com/protocol/relay/#refused-everywhere",
+          "page": "/protocol/relay/",
+          "anchor": "refused-everywhere"
+        }
+      ],
+      "carries": "The relay refuses it"
+    },
+    {
+      "kind": 9010,
+      "name": "Update pin list",
+      "status": "live",
+      "signed_by": [
+        "channel-owner"
+      ],
+      "specs": [
+        {
+          "title": "Channels",
+          "url": "https://dev.wavlake.com/protocol/channels/#featured-song-and-hiding",
+          "page": "/protocol/channels/",
+          "anchor": "featured-song-and-hiding"
+        },
+        {
+          "title": "NIP-29",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/29.md"
+        }
+      ],
+      "carries": "h and a coordinates only: the channel's featured song"
+    },
+    {
+      "kind": 9021,
+      "name": "Join request",
+      "status": "live",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "Channels",
+          "url": "https://dev.wavlake.com/protocol/channels/#joining-following-and-leaving",
+          "page": "/protocol/channels/",
+          "anchor": "joining-following-and-leaving"
+        },
+        {
+          "title": "NIP-29",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/29.md"
+        }
+      ],
+      "carries": "h. The request is the admission. On screen, a listener follows a channel"
+    },
+    {
+      "kind": 9022,
+      "name": "Leave request",
+      "status": "live",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "Channels",
+          "url": "https://dev.wavlake.com/protocol/channels/#joining-following-and-leaving",
+          "page": "/protocol/channels/",
+          "anchor": "joining-following-and-leaving"
+        },
+        {
+          "title": "NIP-29",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/29.md"
+        }
+      ],
+      "carries": "h"
+    },
+    {
+      "kind": 9041,
+      "name": "Zap goal",
+      "status": "off",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "NIP-75",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/75.md"
+        }
+      ],
+      "carries": "A tip goal on a live stream"
+    },
+    {
+      "kind": 9321,
+      "name": "Nutzap",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-61",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/61.md"
+        }
+      ],
+      "carries": "As 7375"
+    },
+    {
+      "kind": 9444,
+      "name": "Settlement receipt",
+      "status": "live",
+      "signed_by": [
+        "wavlake"
+      ],
+      "specs": [
+        {
+          "title": "Receipts",
+          "url": "https://dev.wavlake.com/protocol/receipts/#kind-9444",
+          "page": "/protocol/receipts/",
+          "anchor": "kind-9444"
+        }
+      ],
+      "carries": "A public record that a play, a purchase or a distribution settled, who was paid and how the amount split. Signed by Wavlake's receipt key (section 1); trust no other"
+    },
+    {
+      "kind": 9734,
+      "name": "Zap request",
+      "status": "live",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "Social",
+          "url": "https://dev.wavlake.com/protocol/social/#the-tip-request-kind-9734",
+          "page": "/protocol/social/",
+          "anchor": "the-tip-request-kind-9734"
+        },
+        {
+          "title": "NIP-57",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/57.md"
+        }
+      ],
+      "carries": "Signed for one tip and sent to the payee's address server, never to a relay. Wavlake's apps send tips to people, channels, releases, songs and comments"
+    },
+    {
+      "kind": 9735,
+      "name": "Zap receipt",
+      "status": "live",
+      "signed_by": [
+        "address-server"
+      ],
+      "specs": [
+        {
+          "title": "Social",
+          "url": "https://dev.wavlake.com/protocol/social/#receipts-kind-9735",
+          "page": "/protocol/social/",
+          "anchor": "receipts-kind-9735"
+        },
+        {
+          "title": "NIP-57",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/57.md"
+        }
+      ],
+      "carries": "Published after a tip. For an @wavlake.com address the server is Wavlake's. Trust a receipt only from the nostrPubkey the payee's pay endpoint (LNURL) advertises"
+    },
+    {
+      "kind": 10000,
+      "name": "Mute list",
+      "status": "live",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "NIP-51",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/51.md"
+        }
+      ],
+      "carries": "People a person muted. Wavlake reads it to leave them out of notifications"
+    },
+    {
+      "kind": 10002,
+      "name": "Relay list",
+      "status": "live",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "NIP-65",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/65.md"
+        }
+      ],
+      "carries": "Read to choose relays. Wavlake does not write it"
+    },
+    {
+      "kind": 10009,
+      "name": "Simple groups list",
+      "status": "live",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "Channels",
+          "url": "https://dev.wavlake.com/protocol/channels/#joining-following-and-leaving",
+          "page": "/protocol/channels/",
+          "anchor": "joining-following-and-leaving"
+        },
+        {
+          "title": "NIP-51",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/51.md"
+        }
+      ],
+      "carries": "The channels a person follows: [\"group\", \"<channel id>\", \"<relay>\", \"<name>\"]"
+    },
+    {
+      "kind": 10019,
+      "name": "Nutzap info",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-61",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/61.md"
+        }
+      ],
+      "carries": "As 7375"
+    },
+    {
+      "kind": 10050,
+      "name": "Private message relay list",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-17",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/17.md"
+        }
+      ],
+      "carries": "As 13"
+    },
+    {
+      "kind": 10154,
+      "name": "Podcast show",
+      "status": "proposed",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "NIP-F4",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/F4.md"
+        }
+      ],
+      "carries": "As 54"
+    },
+    {
+      "kind": 13194,
+      "name": "Wallet connect info",
+      "status": "live",
+      "signed_by": [
+        "wallet"
+      ],
+      "specs": [
+        {
+          "title": "NIP-47",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/47.md"
+        }
+      ],
+      "carries": "Paying from a wallet a person connects from another app. Signed by the wallet service the connection code names; Wavlake's apps read it and trust it only from that wallet key"
+    },
+    {
+      "kind": 17375,
+      "name": "Cashu wallet info",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-60",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/60.md"
+        }
+      ],
+      "carries": "As 7375"
+    },
+    {
+      "kind": 23194,
+      "name": "Wallet connect request",
+      "status": "live",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "NIP-47",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/47.md"
+        }
+      ],
+      "carries": "Sent by Wavlake's apps to the person's connected wallet, signed with the connection code's own secret, not the person's profile key"
+    },
+    {
+      "kind": 23195,
+      "name": "Wallet connect response",
+      "status": "live",
+      "signed_by": [
+        "wallet"
+      ],
+      "specs": [
+        {
+          "title": "NIP-47",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/47.md"
+        }
+      ],
+      "carries": "The connected wallet's answer, signed by the wallet. As 13194"
+    },
+    {
+      "kind": 23196,
+      "name": "Wallet connect notification (older encryption)",
+      "status": "live",
+      "signed_by": [
+        "wallet"
+      ],
+      "specs": [
+        {
+          "title": "NIP-47",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/47.md"
+        }
+      ],
+      "carries": "Read from a connected wallet that sends only the older form. As 13194"
+    },
+    {
+      "kind": 23197,
+      "name": "Wallet connect notification",
+      "status": "live",
+      "signed_by": [
+        "wallet"
+      ],
+      "specs": [
+        {
+          "title": "NIP-47",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/47.md"
+        }
+      ],
+      "carries": "A connected wallet's notice of a payment. As 13194"
+    },
+    {
+      "kind": 24133,
+      "name": "Nostr Connect",
+      "status": "live",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "NIP-46",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/46.md"
+        }
+      ],
+      "carries": "Encrypted requests and answers between Wavlake's apps and a person's remote signer, over the relays the connection names. Short-lived: Wavlake's relay carries it and stores nothing"
+    },
+    {
+      "kind": 27235,
+      "name": "HTTP auth",
+      "status": "live",
+      "signed_by": [
+        "user-http-only"
+      ],
+      "specs": [
+        {
+          "title": "NIP-98",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/98.md"
+        }
+      ],
+      "carries": "Signed for one HTTP request to Wavlake's API and never published"
+    },
+    {
+      "kind": 30003,
+      "name": "Bookmark set",
+      "status": "live",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "Library sets",
+          "url": "https://dev.wavlake.com/protocol/lists/#library-sets-kind-30003",
+          "page": "/protocol/lists/",
+          "anchor": "library-sets-kind-30003"
+        },
+        {
+          "title": "NIP-51",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/51.md"
+        }
+      ],
+      "carries": "A person's saved music. d is music-library (tracks), favorite-albums (releases) or followed-playlists; one a tag per item"
+    },
+    {
+      "kind": 30004,
+      "name": "Curation set",
+      "status": "live",
+      "signed_by": [
+        "channel-owner"
+      ],
+      "specs": [
+        {
+          "title": "Channels",
+          "url": "https://dev.wavlake.com/protocol/channels/#the-catalog-set",
+          "page": "/protocol/channels/",
+          "anchor": "the-catalog-set"
+        },
+        {
+          "title": "NIP-51",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/51.md"
+        }
+      ],
+      "carries": "A channel's catalog: d = the channel id, one a per release, in display order"
+    },
+    {
+      "kind": 30007,
+      "name": "Kind mute set",
+      "status": "off",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "NIP-51",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/51.md"
+        }
+      ],
+      "carries": "People hidden in a live chat"
+    },
+    {
+      "kind": 30009,
+      "name": "Badge definition",
+      "status": "live",
+      "signed_by": [
+        "wavlake"
+      ],
+      "specs": [
+        {
+          "title": "Social",
+          "url": "https://dev.wavlake.com/protocol/social/#the-verified-check-nip-58",
+          "page": "/protocol/social/",
+          "anchor": "the-verified-check-nip-58"
+        },
+        {
+          "title": "NIP-58",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/58.md"
+        }
+      ],
+      "carries": "One per verified name: d (verified- and an id), name, description, image, variant, handle, alt (shown only beside a matching name). Signed by Wavlake's badge key (section 1)"
+    },
+    {
+      "kind": 30023,
+      "name": "Long-form article",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-23",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/23.md"
+        }
+      ],
+      "carries": "Reserved"
+    },
+    {
+      "kind": 30078,
+      "name": "Application data",
+      "status": "live",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "NIP-78",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/78.md"
+        }
+      ],
+      "carries": "A person's settings for Wavlake's own apps, for example the event whose d is wavlake:preferences. Not content"
+    },
+    {
+      "kind": 30311,
+      "name": "Live event",
+      "status": "off",
+      "signed_by": [
+        "wavlake",
+        "channel-owner"
+      ],
+      "specs": [
+        {
+          "title": "NIP-53",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/53.md"
+        }
+      ],
+      "carries": "A live stream, signed by Wavlake's live service. In a channel, carries its h. Wavlake's API runs streams only for artists it invites"
+    },
+    {
+      "kind": 30315,
+      "name": "User status",
+      "status": "live",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "Social",
+          "url": "https://dev.wavlake.com/protocol/social/#now-playing-kind-30315",
+          "page": "/protocol/social/",
+          "anchor": "now-playing-kind-30315"
+        },
+        {
+          "title": "NIP-38",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/38.md"
+        }
+      ],
+      "carries": "Opt-in, off until a person turns it on in their settings: a music status (d = music) naming the song they are playing, with an a tag for the track, an r link to it and an expiration when the song ends. The same slot names a live stream they watch, when live streaming is switched on"
+    },
+    {
+      "kind": 30402,
+      "name": "Classified listing",
+      "status": "live",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "NIP-99",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/99.md"
+        }
+      ],
+      "carries": "A product in an artist's store, in NIP-99's shape. Signed by the artist and written to the relay by Wavlake's API, which holds the price, shipping and stock; the relay refuses one sent directly. The relay also holds older listings other apps sent before it refused them; a Wavlake listing is signed by the artist and its d is its product id"
+    },
+    {
+      "kind": 30440,
+      "name": "Track (earlier kind)",
+      "status": "retired",
+      "signed_by": [],
+      "specs": [],
+      "carries": "Replaced by 36787. The earliest play receipts on Wavlake's relay name a track by this kind (Receipts)"
+    },
+    {
+      "kind": 30442,
+      "name": "Artist profile",
+      "status": "retired",
+      "signed_by": [],
+      "specs": [],
+      "carries": "Replaced by channels and artist name tags"
+    },
+    {
+      "kind": 30444,
+      "name": "Payment split",
+      "status": "retired",
+      "signed_by": [],
+      "specs": [],
+      "carries": "Replaced by zap tags on tracks and releases"
+    },
+    {
+      "kind": 30445,
+      "name": "Channel definition (earlier form)",
+      "status": "retiring",
+      "signed_by": [
+        "channel-owner"
+      ],
+      "specs": [
+        {
+          "title": "Channels",
+          "url": "https://dev.wavlake.com/protocol/channels/#kind-30445-is-retiring",
+          "page": "/protocol/channels/",
+          "anchor": "kind-30445-is-retiring"
+        }
+      ],
+      "carries": "The relay still accepts one: at an unused id it creates the channel, and from the owner it replaces the whole metadata. Do not publish it: use 9007 and 9002"
+    },
+    {
+      "kind": 31234,
+      "name": "Draft",
+      "status": "live",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "NIP-37",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/37.md"
+        }
+      ],
+      "carries": "Unpublished tracks and releases, encrypted to their author (NIP-44). Not readable by other clients, by design"
+    },
+    {
+      "kind": 31922,
+      "name": "Calendar event (date)",
+      "status": "live",
+      "signed_by": [
+        "channel-owner"
+      ],
+      "specs": [
+        {
+          "title": "Social",
+          "url": "https://dev.wavlake.com/protocol/social/#show-dates-kind-31922",
+          "page": "/protocol/social/",
+          "anchor": "show-dates-kind-31922"
+        },
+        {
+          "title": "NIP-52",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/52.md"
+        }
+      ],
+      "carries": "A show date. Carries the channel's h when it belongs to one"
+    },
+    {
+      "kind": 31923,
+      "name": "Calendar event (time)",
+      "status": "off",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "NIP-52",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/52.md"
+        }
+      ],
+      "carries": "A scheduled live stream"
+    },
+    {
+      "kind": 31990,
+      "name": "Handler information",
+      "status": "off",
+      "signed_by": [
+        "wavlake"
+      ],
+      "specs": [
+        {
+          "title": "NIP-89",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/89.md"
+        }
+      ],
+      "carries": "An advertisement of the kinds Wavlake's apps can open. Not published"
+    },
+    {
+      "kind": 34139,
+      "name": "Release (with t=album) or playlist (without)",
+      "status": "live",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "Music",
+          "url": "https://dev.wavlake.com/protocol/music/#kind-34139-with-talbum-release",
+          "page": "/protocol/music/",
+          "anchor": "kind-34139-with-talbum-release"
+        },
+        {
+          "title": "Playlists",
+          "url": "https://dev.wavlake.com/protocol/lists/#playlists-kind-34139",
+          "page": "/protocol/lists/",
+          "anchor": "playlists-kind-34139"
+        }
+      ],
+      "carries": "A release: section 2, signed by the artist and written by Wavlake's API. A playlist: d, title, alt and one a tag per track in order, sent straight to the relay. Wavlake's apps cap a playlist at 500 tracks. A private playlist's only public tags are d and [\"alt\", \"Private playlist\"]: its title, description, cover and a tags are a NIP-51 list of tags in content, encrypted with NIP-44 to its author, at most 250 tracks"
+    },
+    {
+      "kind": 34235,
+      "name": "Addressable video",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-71",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/71.md"
+        }
+      ],
+      "carries": "Reserved"
+    },
+    {
+      "kind": 34236,
+      "name": "Addressable short video",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-71",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/71.md"
+        }
+      ],
+      "carries": "Reserved"
+    },
+    {
+      "kind": 34551,
+      "name": "Approved members list",
+      "status": "retired",
+      "signed_by": [],
+      "specs": [],
+      "carries": "NIP-72, no longer used"
+    },
+    {
+      "kind": 34552,
+      "name": "Declined members list",
+      "status": "retired",
+      "signed_by": [],
+      "specs": [],
+      "carries": "NIP-72, no longer used"
+    },
+    {
+      "kind": 34553,
+      "name": "Banned members list",
+      "status": "retired",
+      "signed_by": [],
+      "specs": [],
+      "carries": "NIP-72, no longer used"
+    },
+    {
+      "kind": 34554,
+      "name": "Pinned posts list",
+      "status": "retired",
+      "signed_by": [],
+      "specs": [],
+      "carries": "NIP-72, no longer used"
+    },
+    {
+      "kind": 34555,
+      "name": "Pinned groups list",
+      "status": "retired",
+      "signed_by": [],
+      "specs": [],
+      "carries": "NIP-72, no longer used"
+    },
+    {
+      "kind": 36787,
+      "name": "Track",
+      "status": "live",
+      "signed_by": [
+        "user"
+      ],
+      "specs": [
+        {
+          "title": "Music",
+          "url": "https://dev.wavlake.com/protocol/music/#kind-36787-track",
+          "page": "/protocol/music/",
+          "anchor": "kind-36787-track"
+        },
+        {
+          "title": "Paid media",
+          "url": "https://dev.wavlake.com/protocol/paid-media/#tags-on-the-media-event",
+          "page": "/protocol/paid-media/",
+          "anchor": "tags-on-the-media-event"
+        }
+      ],
+      "carries": "Section 2. Signed by the artist and written to the relay by Wavlake's API"
+    },
+    {
+      "kind": 39000,
+      "name": "Group metadata",
+      "status": "live",
+      "signed_by": [
+        "relay"
+      ],
+      "specs": [
+        {
+          "title": "Channels",
+          "url": "https://dev.wavlake.com/protocol/channels/#where-to-read-a-channel",
+          "page": "/protocol/channels/",
+          "anchor": "where-to-read-a-channel"
+        },
+        {
+          "title": "NIP-29",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/29.md"
+        }
+      ],
+      "carries": "d = the channel id, the owner's latest metadata, catalog and supported_kinds. Trust 39000 to 39003 only from the relay key (section 1)"
+    },
+    {
+      "kind": 39001,
+      "name": "Group admins",
+      "status": "live",
+      "signed_by": [
+        "relay"
+      ],
+      "specs": [
+        {
+          "title": "Channels",
+          "url": "https://dev.wavlake.com/protocol/channels/#where-to-read-a-channel",
+          "page": "/protocol/channels/",
+          "anchor": "where-to-read-a-channel"
+        },
+        {
+          "title": "NIP-29",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/29.md"
+        }
+      ],
+      "carries": "p per privileged key, with its roles. The owner is the p with owner"
+    },
+    {
+      "kind": 39002,
+      "name": "Group members",
+      "status": "live",
+      "signed_by": [
+        "relay"
+      ],
+      "specs": [
+        {
+          "title": "NIP-29",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/29.md"
+        }
+      ],
+      "carries": "p per member"
+    },
+    {
+      "kind": 39003,
+      "name": "Group roles",
+      "status": "live",
+      "signed_by": [
+        "relay"
+      ],
+      "specs": [
+        {
+          "title": "NIP-29",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/29.md"
+        }
+      ],
+      "carries": "role tags: owner, admin, moderator, publisher, member. Their signed descriptions may lag the rules; the channels page gives the rules"
+    },
+    {
+      "kind": 39004,
+      "name": "Group participants",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-29",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/29.md"
+        }
+      ],
+      "carries": "Reserved for the relay. The relay does not publish it"
+    },
+    {
+      "kind": 39005,
+      "name": "Group pins",
+      "status": "live",
+      "signed_by": [
+        "relay"
+      ],
+      "specs": [
+        {
+          "title": "Channels",
+          "url": "https://dev.wavlake.com/protocol/channels/#featured-song-and-hiding",
+          "page": "/protocol/channels/",
+          "anchor": "featured-song-and-hiding"
+        },
+        {
+          "title": "NIP-29",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/29.md"
+        }
+      ],
+      "carries": "d = the channel id; the a tags of the newest accepted 9010, in order. Only for a channel that has set a featured song"
+    }
+  ]
+}

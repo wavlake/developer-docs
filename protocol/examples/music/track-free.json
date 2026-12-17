@@ -1,0 +1,30 @@
+{
+  "kind": 36787,
+  "pubkey": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+  "created_at": 1764547200,
+  "tags": [
+    ["d", "7d2a9c41-5e6f-4a1b-9c3d-2e4f6a8b0c1d"],
+    ["title", "First Light"],
+    ["duration", "187"],
+    ["a", "34139:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:4b1e6f0a-2c3d-4e5f-8a9b-0c1d2e3f4a5b"],
+    ["h", "9f2c41ab7d0e4c6180b35ea9c7d21f08"],
+    ["access_mode", "free"],
+    ["image", "https://cdn.example.com/art/midnight-drives.jpg"],
+    ["url", "https://stream.wavlake.com/v1/audio/7d2a9c41-5e6f-4a1b-9c3d-2e4f6a8b0c1d"],
+    ["audio", "https://stream.wavlake.com/v1/audio/7d2a9c41-5e6f-4a1b-9c3d-2e4f6a8b0c1d", "audio/mpeg"],
+    ["format", "mp3"],
+    ["t", "music"],
+    ["t", "electronic"],
+    ["t", "synthwave"],
+    ["artist", "Synth Explorer"],
+    ["alt", "Music track: First Light by Synth Explorer"],
+    ["album", "Midnight Drives"],
+    ["released", "2025-12-01"],
+    ["i", "podcast:item:guid:0a4e996d-e8b3-5733-a446-4ec5f2750369"],
+    ["k", "podcast:item:guid"],
+    ["zap", "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798", "wss://relay.wavlake.com", "3"],
+    ["zap", "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5", "wss://relay.wavlake.com", "1"],
+    ["client", "wavlake"]
+  ],
+  "content": "The sun comes up over an empty motorway."
+}

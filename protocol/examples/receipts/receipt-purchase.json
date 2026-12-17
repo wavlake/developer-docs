@@ -1,0 +1,18 @@
+{
+  "kind": 9444,
+  "pubkey": "e493dbf1c10d80f3581e4904930b1404cc6c13900ee0758474fa94abe8c4cd13",
+  "created_at": 1764547200,
+  "tags": [
+    ["a", "36787:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:3f6c1a2e-8b4d-4e7a-9c15-2d0b7e9f4a61", "wss://relay.wavlake.com"],
+    ["p", "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"],
+    ["amount", "250", "cent"],
+    ["k", "36787"],
+    ["stream_type", "purchase"],
+    ["alt", "Wavlake receipt: a listener bought this track, alone or with its release — not a play"],
+    ["fee", "25000", "millicent"],
+    ["net", "225000", "millicent"],
+    ["P", "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"],
+    ["leg", "e22070def0062b6fb1e25bc1353c5c50"]
+  ],
+  "content": ""
+}

@@ -1,0 +1,548 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Music: tracks and releases | Wavlake developers</title><meta name="description" content="Tracks on kind 36787 and releases on kind 34139 with t=album: the tags, the track order, colon-safe coordinates and how to read them from Wavlake's relay."><link rel="canonical" href="https://dev.wavlake.com/protocol/music/"><link rel="alternate" type="text/markdown" href="/protocol/music.md"><link rel="llms-txt" href="/llms.txt"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#000000"><script>
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('wavlake-dev-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch {
+        /* No storage: stay on the default theme. */
+      }
+    </script><link rel="stylesheet" href="/_astro/Base.C6kOuaXw.css"></head><body><a class="skip" href="#content">Skip to content</a><header class="top"><a class="brand" href="/"><img src="/wavlake-icon-128.png" alt="Wavlake" width="28" height="28"><span>Wavlake developers</span></a><div class="top-tools"><button class="search-button" type="button" popovertarget="search-panel"><span>Search</span><kbd class="js-only" data-other-hint="Ctrl K">⌘K</kbd></button><button class="theme-button js-only" type="button" aria-label="Switch to light theme" data-theme-toggle data-to-light="Switch to light theme" data-to-dark="Switch to dark theme"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"></path></svg></button></div><div id="search-panel" class="search" popover role="dialog" aria-label="Search this site"><input class="search-input js-only" type="search" placeholder="Find a page" aria-label="Search this site" autocomplete="off" data-search-input><ul class="search-list"><li data-search-item="build on wavlake wavlake is a music platform on nostr. its catalog is open events on its relay, and its http api publishes music, charges for a play and runs accounts. these docs are for people and the coding agents they work with."><a href="/"><span class="search-title">Build on Wavlake</span><span class="search-summary">Wavlake is a music platform on Nostr. Its catalog is open events on its relay, and its HTTP API publishes music, charges for a play and runs accounts. These docs are for people and the coding agents they work with.</span></a></li><li data-search-item="quickstart fetch a track from the relay and play it, in three steps."><a href="/quickstart/"><span class="search-title">Quickstart</span><span class="search-summary">Fetch a track from the relay and play it, in three steps.</span></a></li><li data-search-item="the wavlake protocol what wavlake publishes as open nostr events, on which relay, the order to read these pages in, and where the machine-readable files are."><a href="/protocol/"><span class="search-title">The Wavlake protocol</span><span class="search-summary">What Wavlake publishes as open Nostr events, on which relay, the order to read these pages in, and where the machine-readable files are.</span></a></li><li data-search-item="build a client on wavlake how a player, library tool or agent reads wavlake's catalog from its relay, plays and pays for tracks with signed requests, and reads tips and receipts."><a href="/protocol/guide/"><span class="search-title">Build a client on Wavlake</span><span class="search-summary">How a player, library tool or agent reads Wavlake&#39;s catalog from its relay, plays and pays for tracks with signed requests, and reads tips and receipts.</span></a></li><li data-search-item="music: tracks and releases tracks on kind 36787 and releases on kind 34139 with t=album: the tags, the track order, colon-safe coordinates and how to read them from wavlake's relay."><a href="/protocol/music/"><span class="search-title">Music: tracks and releases</span><span class="search-summary">Tracks on kind 36787 and releases on kind 34139 with t=album: the tags, the track order, colon-safe coordinates and how to read them from Wavlake&#39;s relay.</span></a></li><li data-search-item="paid media how a nostr event says its media file costs money, how any client plays the free sample, and how a client pays the host for the full file."><a href="/protocol/paid-media/"><span class="search-title">Paid media</span><span class="search-summary">How a Nostr event says its media file costs money, how any client plays the free sample, and how a client pays the host for the full file.</span></a></li><li data-search-item="spend contract v1 the http calls a client makes to play a paid wavlake track with the listener's own key: the 402, the signed debit, the full file, the free sample and the play confirm."><a href="/protocol/spend-contract-v1/"><span class="search-title">Spend contract v1</span><span class="search-summary">The HTTP calls a client makes to play a paid Wavlake track with the listener&#39;s own key: the 402, the signed debit, the full file, the free sample and the play confirm.</span></a></li><li data-search-item="settlement receipts kind 9444 is a host-signed public receipt for a play, a purchase or a distribution: who signs it, every tag, how to query it, and what it does not prove."><a href="/protocol/receipts/"><span class="search-title">Settlement receipts</span><span class="search-summary">Kind 9444 is a host-signed public receipt for a play, a purchase or a distribution: who signs it, every tag, how to query it, and what it does not prove.</span></a></li><li data-search-item="channels as nip-29 groups how a wavlake channel works as a plain nip-29 group: who signs each event, where to read it, its extra metadata, its catalog and its posts, comments, likes and follows."><a href="/protocol/channels/"><span class="search-title">Channels as NIP-29 groups</span><span class="search-summary">How a Wavlake channel works as a plain NIP-29 group: who signs each event, where to read it, its extra metadata, its catalog and its posts, comments, likes and follows.</span></a></li><li data-search-item="library sets and playlists how wavlake stores saved songs, saved releases, followed playlists and playlists as nip-51 sets and kind 34139 events."><a href="/protocol/lists/"><span class="search-title">Library sets and playlists</span><span class="search-summary">How Wavlake stores saved songs, saved releases, followed playlists and playlists as NIP-51 sets and kind 34139 events.</span></a></li><li data-search-item="profiles, tips and activity how wavlake uses profiles, names, follows, tips, the verified check and show dates, and which of them are live."><a href="/protocol/social/"><span class="search-title">Profiles, tips and activity</span><span class="search-summary">How Wavlake uses profiles, names, follows, tips, the verified check and show dates, and which of them are live.</span></a></li><li data-search-item="every kind wavlake uses each nostr event kind wavlake reads or writes, with its status, who signs it and the document that specifies it."><a href="/protocol/kinds/"><span class="search-title">Every kind Wavlake uses</span><span class="search-summary">Each Nostr event kind Wavlake reads or writes, with its status, who signs it and the document that specifies it.</span></a></li><li data-search-item="standard nips wavlake uses which standard nips wavlake uses, how, where it differs from the nip text, and the status of each."><a href="/protocol/standard-nips/"><span class="search-title">Standard NIPs Wavlake uses</span><span class="search-summary">Which standard NIPs Wavlake uses, how, where it differs from the NIP text, and the status of each.</span></a></li><li data-search-item="the wavlake relay what wss://relay.wavlake.com accepts from anyone, what only through wavlake's api, what it signs itself, and its exact refusal messages."><a href="/protocol/relay/"><span class="search-title">The Wavlake relay</span><span class="search-summary">What wss://relay.wavlake.com accepts from anyone, what only through Wavlake&#39;s API, what it signs itself, and its exact refusal messages.</span></a></li><li data-search-item="concepts keys, the catalog, credits, paid plays, purchases and tips, in a few lines each."><a href="/concepts/"><span class="search-title">Concepts</span><span class="search-summary">Keys, the catalog, credits, paid plays, purchases and tips, in a few lines each.</span></a></li><li data-search-item="api reference what wavlake's http api does, how to sign a request, and the openapi file."><a href="/api-reference/"><span class="search-title">API reference</span><span class="search-summary">What Wavlake&#39;s HTTP API does, how to sign a request, and the OpenAPI file.</span></a></li><li data-search-item="publishing music how an app publishes a track or a release that wavlake hosts, with one signed call."><a href="/guides/publishing-music/"><span class="search-title">Publishing music</span><span class="search-summary">How an app publishes a track or a release that Wavlake hosts, with one signed call.</span></a></li><li data-search-item="agents and mcp how a coding agent reads this site and works with wavlake."><a href="/agents-and-mcp/"><span class="search-title">Agents and MCP</span><span class="search-summary">How a coding agent reads this site and works with Wavlake.</span></a></li><li data-search-item="changelog what changed on this site."><a href="/changelog/"><span class="search-title">Changelog</span><span class="search-summary">What changed on this site.</span></a></li></ul><p class="search-empty" hidden data-search-empty>No page matches that.</p></div></header><div class="frame"><div class="frame-side"><nav aria-label="Sections"><ul class="side"><li><a href="/quickstart/">Quickstart</a></li><li><a href="/protocol/">Protocol</a><ul><li><a href="/protocol/guide/">Build a client on Wavlake</a></li><li><a href="/protocol/music/" aria-current="page">Music: tracks and releases</a></li><li><a href="/protocol/paid-media/">Paid media</a></li><li><a href="/protocol/spend-contract-v1/">Spend contract v1</a></li><li><a href="/protocol/receipts/">Settlement receipts</a></li><li><a href="/protocol/channels/">Channels as NIP-29 groups</a></li><li><a href="/protocol/lists/">Library sets and playlists</a></li><li><a href="/protocol/social/">Profiles, tips and activity</a></li><li><a href="/protocol/kinds/">Every kind Wavlake uses</a></li><li><a href="/protocol/standard-nips/">Standard NIPs Wavlake uses</a></li><li><a href="/protocol/relay/">The Wavlake relay</a></li></ul></li><li><a href="/concepts/">Concepts</a></li><li><a href="/api-reference/">API reference</a><ul><li><a href="/guides/publishing-music/">Publishing music</a></li></ul></li><li><a href="/agents-and-mcp/">Agents and MCP</a></li><li><a href="/changelog/">Changelog</a></li></ul></nav></div><main id="content" class="frame-main"><details class="fold"><summary>Menu</summary><nav aria-label="Sections"><ul class="side"><li><a href="/quickstart/">Quickstart</a></li><li><a href="/protocol/">Protocol</a><ul><li><a href="/protocol/guide/">Build a client on Wavlake</a></li><li><a href="/protocol/music/" aria-current="page">Music: tracks and releases</a></li><li><a href="/protocol/paid-media/">Paid media</a></li><li><a href="/protocol/spend-contract-v1/">Spend contract v1</a></li><li><a href="/protocol/receipts/">Settlement receipts</a></li><li><a href="/protocol/channels/">Channels as NIP-29 groups</a></li><li><a href="/protocol/lists/">Library sets and playlists</a></li><li><a href="/protocol/social/">Profiles, tips and activity</a></li><li><a href="/protocol/kinds/">Every kind Wavlake uses</a></li><li><a href="/protocol/standard-nips/">Standard NIPs Wavlake uses</a></li><li><a href="/protocol/relay/">The Wavlake relay</a></li></ul></li><li><a href="/concepts/">Concepts</a></li><li><a href="/api-reference/">API reference</a><ul><li><a href="/guides/publishing-music/">Publishing music</a></li></ul></li><li><a href="/agents-and-mcp/">Agents and MCP</a></li><li><a href="/changelog/">Changelog</a></li></ul></nav></details><header class="article-head"><h1>Music: tracks and releases</h1><p class="article-summary">Tracks on kind 36787 and releases on kind 34139 with t=album: the tags, the track order, colon-safe coordinates and how to read them from Wavlake&#39;s relay.</p><div class="actions"><button class="action js-only" type="button" data-markdown="/protocol/music.md" data-copied="Copied" data-failed="Could not copy. Open the Markdown page instead.">Copy as Markdown</button><a class="action" href="/protocol/music.md">View Markdown</a><span class="action-status" role="status" data-copy-status></span></div></header><details class="fold"><summary>On this page</summary><nav aria-label="On this page"><ul class="contents"><li class="depth-2"><a href="#at-a-glance">At a glance</a></li><li class="depth-2"><a href="#common-mistakes">Common mistakes</a></li><li class="depth-2"><a href="#conventions">Conventions</a></li><li class="depth-2"><a href="#kind-36787-track">Kind 36787: track</a></li><li class="depth-2"><a href="#kind-34139-with-talbum-release">Kind 34139 with t=album: release</a></li><li class="depth-2"><a href="#orphans">Orphans</a></li><li class="depth-2"><a href="#a-minimal-reader">A minimal reader</a></li><li class="depth-2"><a href="#rationale">Rationale</a></li><li class="depth-2"><a href="#wavlake-notes">Wavlake notes</a></li><li class="depth-3"><a href="#which-tracks-are-wavlakes">Which tracks are Wavlake’s</a></li><li class="depth-3"><a href="#values-wavlake-writes">Values Wavlake writes</a></li><li class="depth-3"><a href="#drafts-kind-31234">Drafts (kind 31234)</a></li></ul></nav></details><article class="prose"><p>This page is a proposed NIP for music catalogs on Nostr: a track is a kind <code>36787</code> event and a release is a kind <code>34139</code> event carrying <code>["t", "album"]</code>. The event shapes are live: Wavlake publishes every track and release this way and reads them back from its relay. The NIP text itself is proposed and has not been submitted for adoption anywhere.</p>
+<p>Both kinds already exist: <code>36787</code> and <code>34139</code> are the “Music Track” and “Music Playlist” kinds of the <a href="https://github.com/derekross/zaptrax/blob/main/NIP.md">Zaptrax NIP</a>, and the <code>t=album</code> convention is <a href="https://gitlab.com/soapbox-pub/ditto/-/blob/main/NIP.md">Ditto’s</a>. This document restates them in one place and adds what a catalog needs on top: a release that owns its track list, references that survive edits, credits that need no key, an optional home group, and the tags that let a track say it costs money. Everything added is optional for readers: a track or release written to this NIP is a valid event under the base convention, and a client that knows only the base convention renders and plays it.</p>
+<h2 id="at-a-glance"><a href="#at-a-glance">At a glance</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Kind</th><th>What it is</th><th>Signed by</th><th>Status on Wavlake</th></tr></thead><tbody><tr><td><code>36787</code></td><td>A track: one piece of music</td><td>the artist, with the key that uploaded the audio</td><td>live</td></tr><tr><td><code>34139</code> with <code>["t", "album"]</code></td><td>A release: an album, EP, single or compilation, owning its ordered track list</td><td>the artist</td><td>live</td></tr><tr><td><code>34139</code> without <code>["t", "album"]</code></td><td>A listener’s playlist, never a release (<a href="/protocol/lists/">music lists</a>)</td><td>the listener</td><td>live</td></tr><tr><td><code>31234</code></td><td>A private draft (NIP-37), encrypted to its author and unreadable by other clients (<a href="#drafts-kind-31234">drafts</a>)</td><td>the artist</td><td>live</td></tr></tbody></table>
+<p><strong>Where to read.</strong> Wavlake’s relay is <code>wss://relay.wavlake.com</code>. Today it accepts tracks and releases only from Wavlake’s API, which checks that Wavlake hosts the audio and that the signer uploaded it (<a href="#which-tracks-are-wavlakes">which tracks are Wavlake’s</a>). Other relays may hold copies, and other apps’ music.</p>
+<p>The relay answers at most <code>limitation.max_limit</code> events per filter; read the number from its NIP-11 document. For an artist with many releases, or a whole catalog, page backwards with <code>until</code>, as <a href="/protocol/relay/#paging">the relay page</a> says.</p>
+<p>A release by its address (the <code>naddr</code> of a release decodes to these three values). Check <code>["t", "album"]</code> on the result: a listener’s playlist is the same kind, and a playlist at that address is not a release.</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">34139</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;artist-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;release-d-tag>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p>An artist’s releases, one page at a time. Check <code>["t", "album"]</code> on every result as well: a relay may ignore the tag filter, and a playlist is the same kind.</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">34139</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;artist-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#t"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"album"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"limit"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">100</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> }</span></span></code></pre>
+<p>The tracks a release lists, by the d-tags in its <code>a</code> tags. Show them in the release’s tag order, never in the order the relay returns them. Group the release’s coordinates by the pubkey each one names and send one filter per pubkey: this NIP lets a release list a track signed by another key, though Wavlake’s API refuses to publish one that does. Keep only results whose <code>(pubkey, d-tag)</code> is one of the coordinates.</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">36787</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;artist-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;first-track-d-tag>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;second-track-d-tag>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p>Tracks that point back at a release. The back-pointer is a hint: the release’s own list wins.</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">36787</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#a"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"34139:&#x3C;artist-pubkey>:&#x3C;release-d-tag>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p>Releases whose home is a channel (a NIP-29 group). For a channel page, read the channel’s catalog set instead (<a href="/protocol/channels/#the-catalog-set">catalog set</a>). The two can differ: a catalog set can list a release homed elsewhere, and <code>h</code> is the publisher’s claim. The relay also holds older music that names no channel at all; it turns up under no channel, only by its author.</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">34139</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#h"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;channel-id>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#t"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"album"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p><strong>The tags a client needs.</strong> A track: <code>d</code>, <code>title</code>, <code>artist</code>, <code>url</code> (what to play), <code>audio</code> (the full song), <code>["t", "music"]</code> and one <code>a</code> naming its release. A release: <code>d</code>, <code>title</code>, <code>["t", "album"]</code> and one <code>a</code> per track, in track order. The full tables are under <a href="#kind-36787-track">Kind 36787: track</a> and <a href="#kind-34139-with-talbum-release">Kind 34139 with <code>t=album</code>: release</a>.</p>
+<p><strong>A minimal track</strong>, the first track of a three-track EP, free to play:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "kind"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">36787</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "pubkey"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "created_at"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1764547200</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "tags"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"7d2a9c41-5e6f-4a1b-9c3d-2e4f6a8b0c1d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"title"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"First Light"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"duration"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"187"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"a"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"34139:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:4b1e6f0a-2c3d-4e5f-8a9b-0c1d2e3f4a5b"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"h"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"9f2c41ab7d0e4c6180b35ea9c7d21f08"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"access_mode"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"free"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"image"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"https://cdn.example.com/art/midnight-drives.jpg"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"url"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"https://stream.wavlake.com/v1/audio/7d2a9c41-5e6f-4a1b-9c3d-2e4f6a8b0c1d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"audio"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"https://stream.wavlake.com/v1/audio/7d2a9c41-5e6f-4a1b-9c3d-2e4f6a8b0c1d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"audio/mpeg"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"format"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"mp3"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"t"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"music"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"t"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"electronic"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"t"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"synthwave"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"artist"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Synth Explorer"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"alt"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Music track: First Light by Synth Explorer"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"album"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Midnight Drives"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"released"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"2025-12-01"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"i"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"podcast:item:guid:0a4e996d-e8b3-5733-a446-4ec5f2750369"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"k"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"podcast:item:guid"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"zap"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"wss://relay.wavlake.com"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"3"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"zap"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"wss://relay.wavlake.com"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"1"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"client"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"wavlake"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">]</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">  ],</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "content"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"The sun comes up over an empty motorway."</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span></code></pre>
+<p>The examples on this page are unsigned templates in the shape Wavlake’s builders write: they carry no <code>id</code> or <code>sig</code>, so they do not verify as they stand. Their keys are well-known test points that belong to no one, and their titles, ids and URLs are made up. The same EP’s <a href="/protocol/examples/music/track-paid.json">paid track</a> and <a href="/protocol/examples/music/release-album.json">release</a> are shown in full below.</p>
+<h2 id="common-mistakes"><a href="#common-mistakes">Common mistakes</a></h2>
+<p><strong>Splitting a coordinate on every colon.</strong> A d-tag may contain <code>:</code>. Split on the first two colons only and keep the rest whole: <code>36787:&#x3C;pubkey>:my:track:v2</code> has the d-tag <code>my:track:v2</code>.</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="ts"><code><span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> [kind, pubkey, </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">...</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">rest] </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> coordinate.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">split</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">':'</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">);</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> dTag </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> rest.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">join</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">':'</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">); </span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// "my:track:v2", never "my"</span></span></code></pre>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="go"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">parts </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">:=</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> strings.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">SplitN</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(coordinate, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">":"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">3</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">) </span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// len(parts) must be 3</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">dTag </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">:=</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> parts[</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">2</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">]                            </span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// "my:track:v2", never "my"</span></span></code></pre>
+<p>The other mistakes clients make:</p>
+<ul>
+<li><strong>Reading every <code>34139</code> as a release.</strong> Only a <code>34139</code> carrying <code>["t", "album"]</code> is a release; one without it is a playlist. Ask the relay for <code>#t: ["album"]</code> and check the tag on what comes back. A filter cannot ask for <code>album</code> and a genre in one <code>#t</code>, since NIP-01 matches any of the values: find genres on tracks, or filter releases yourself.</li>
+<li><strong>Sorting a release’s tracks.</strong> The order of the release’s <code>a</code> tags is the track order. Do not sort by <code>track_number</code>, <code>created_at</code> or the relay’s answer. Skip <code>a</code> tags that do not name a <code>36787</code>, and count a coordinate listed twice once, at its first place, as Wavlake’s readers do.</li>
+<li><strong>Trusting the track over the release.</strong> A track’s <code>a</code> back-pointer is a hint. Where the release and the track disagree about membership, order or home, the release wins.</li>
+<li><strong>Playing <code>audio</code> without paying.</strong> On a paid track <code>audio</code> answers an unpaid request with HTTP 402. Play <code>url</code>, which is then the free sample, or pay for the full song as <a href="/protocol/paid-media/">Paid Media</a> describes.</li>
+<li><strong>Putting the full-playback URL in an <code>imeta</code> tag.</strong> A reader may prefer <code>imeta</code>’s <code>url</code> over the <code>url</code> tag, and would then play the URL that answers 402.</li>
+<li><strong>Sending music straight to <code>wss://relay.wavlake.com</code>.</strong> It is refused with <code>restricted:</code> and a link to the <a href="/guides/publishing-music/">Publishing music guide</a>. Music reaches Wavlake’s relay only through Wavlake’s API (<a href="#which-tracks-are-wavlakes">which tracks are Wavlake’s</a>).</li>
+<li><strong>Leaving out the audio, or pointing it at another track.</strong> A track with no <code>audio</code> tag, like <a href="/protocol/examples/music/refused-track-without-audio.json">this one</a>, is not a track under this NIP; unfinished work belongs in a private draft. A track whose <code>audio</code> names another track’s file, like <a href="/protocol/examples/music/refused-track-audio-of-another-track.json">this one</a>, is refused too. Wavlake’s API refuses the second with <code>MUSIC_NOT_HOSTED</code>. The first can pass the API’s checks, since its <code>url</code> names its own upload; the relay then refuses it, and the publish answer marks that track <code>refused</code> with <code>RELAY_REFUSED</code> (<a href="#which-tracks-are-wavlakes">which tracks are Wavlake’s</a>).</li>
+<li><strong>Ignoring deletions.</strong> An artist who removes a track or release publishes a NIP-09 kind <code>5</code> naming its <code>a</code> coordinate (on Wavlake, taking a release down also needs the call in <a href="#which-tracks-are-wavlakes">which tracks are Wavlake’s</a>). A relay may still return the deleted event: drop any track or release a kind <code>5</code> from its own signer names.</li>
+<li><strong>Taking <code>h</code> as proof.</strong> <code>h</code> is the publisher’s own claim of a home channel. Wavlake’s relay enforces it; another relay may not. A channel’s catalog set is the authority for what the channel lists.</li>
+<li><strong>Reading prices as credits or cents.</strong> <code>price</code> and <code>purchase</code> values are decimal US dollar strings: <code>"0.01"</code> is one cent, <code>"5.00"</code> is five dollars.</li>
+<li><strong>Rendering <code>duration</code> of <code>"0"</code>.</strong> A writer omits <code>duration</code> when it does not know it. A reader that meets <code>"0"</code> should treat the length as unknown.</li>
+</ul>
+<h2 id="conventions"><a href="#conventions">Conventions</a></h2>
+<ul>
+<li>Both kinds are <strong>addressable</strong> (NIP-01): an event’s address is <code>(kind, pubkey, d-tag)</code>, and a newer event replaces an older one at the same address. <strong>The d-tag names the work; the pubkey names who holds it now.</strong> On Wavlake’s relay a track or release d-tag is unique across publishers: Wavlake hands every one out and holds each to one key, so there “the release with d-tag X” is one release whoever signs it (<a href="#which-tracks-are-wavlakes">Wavlake notes</a>). Elsewhere NIP-01 makes a d-tag unique only per pubkey, so on another relay a lookup by d-tag alone returns a set of claims, not an answer. The <code>i</code> GUID (below) is the id that survives a re-sign under another key.</li>
+<li><strong>Coordinates</strong> are <code>&#x3C;kind>:&#x3C;pubkey>:&#x3C;d-tag></code> in <code>a</code> tags. Pubkeys are 64-character lowercase hex. <strong>A d-tag MAY contain <code>:</code></strong>, so readers MUST split on the first two colons only and keep the rest as the d-tag (<code>36787:&#x3C;pubkey>:my:track:v2</code> has the d-tag <code>my:track:v2</code>). Writers SHOULD NOT put <code>:</code> in a <code>36787</code> or <code>34139</code> d-tag: a reader that expects a coordinate to split into exactly three parts drops one that does not. Readers SHOULD ignore any element of an <code>a</code> tag after the relay hint.</li>
+<li><strong>Do not put the full-playback URL in an <code>imeta</code> tag.</strong> A base-convention reader may prefer <code>imeta</code>’s <code>url</code> over the <code>url</code> tag, and would then play the 402-answering URL instead of the sample.</li>
+<li><strong><code>t</code> tags</strong> carry genres and topics, lower-cased. A track always carries <code>["t", "music"]</code>; a release always carries <code>["t", "album"]</code>. Readers match both markers exactly (<code>albums</code> is not <code>album</code>), and neither is a genre. There are no <code>genre</code> or <code>subgenre</code> tag names.</li>
+<li><strong><code>h</code> names the home group</strong> (NIP-29), as Wavlake runs it in <a href="/protocol/channels/">Wavlake’s NIP-29 profile</a>. It is optional, at most one, and it is the only home tag: a music event carries no pointer to the group’s definition and does not name the group’s owner. A reader resolves the group from the id alone: the host relay’s <code>39000</code> and <code>39001</code> for that <code>d</code> (<a href="/protocol/channels/#create-edit-read">profile</a>). No <code>h</code> means the signer’s own standalone music.</li>
+<li><strong><code>content</code> is plain text</strong>: lyrics and credits on a track, the description on a release. Tags are the contract; nothing is duplicated into JSON, and readers never parse <code>content</code> as JSON.</li>
+<li><code>created_at</code> MAY be the scheduled release time rather than the signing time. A relay refuses an event dated too far ahead of its clock (NIP-11 <code>limitation.created_at_upper_limit</code>), so a writer that signs ahead holds the signed event and sends it at that time.</li>
+<li>Every event SHOULD carry an <code>alt</code> tag (NIP-31) for clients that do not know the kind.</li>
+<li><strong>Payment splits</strong> are NIP-57 Appendix G <code>zap</code> tags: <code>["zap", &#x3C;hex-pubkey>, &#x3C;relay-hint>, &#x3C;weight>]</code>, weights as positive integers, at most 20 recipients. A reader takes one event’s own tags and inherits nothing; a publisher writes the release’s split onto each track unless the track has its own. No <code>zap</code> tags means the signer. The tags carry no leg for a host or platform; a zap is a tip (<a href="/protocol/paid-media/#buying-an-item">Paid Media</a>).</li>
+</ul>
+<h2 id="kind-36787-track"><a href="#kind-36787-track">Kind 36787: track</a></h2>
+<p>One piece of music, pointing at the release it belongs to.</p>
+<ul>
+<li>The base convention’s required tags: <code>d</code>, <code>title</code>, <code>artist</code>, <code>url</code> and <code>["t", "music"]</code>.</li>
+<li><code>audio</code>: the full-playback URL at the track’s host. <strong>There is no audio-less track on a public relay.</strong> Unfinished work stays private.</li>
+<li>Exactly one release back-pointer <code>["a", "34139:&#x3C;pubkey>:&#x3C;release-d-tag>"]</code>. It is a hint; the release’s own list is the source of truth.</li>
+<li>If the track has a home group, <code>h</code>, matching its release’s. Absent means standalone. <strong>Home is decided at the release.</strong></li>
+<li>Music only. Podcasts, video and articles use their own kinds (NIP-F4, NIP-71, NIP-23).</li>
+</ul>
+<p>A paid track, the second track of the EP: <code>url</code> is the free sample, <code>audio</code> is the full song, and it is also for sale on its own.</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "kind"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">36787</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "pubkey"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "created_at"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1764547200</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "tags"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"a3f8e2d1-0b4c-4d5e-a6f7-8091a2b3c4d5"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"title"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Neon Skyline"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"duration"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"241"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"a"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"34139:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:4b1e6f0a-2c3d-4e5f-8a9b-0c1d2e3f4a5b"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"h"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"9f2c41ab7d0e4c6180b35ea9c7d21f08"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"access_mode"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"paywall"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"price"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"0.01"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"USD"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"play"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"purchase"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"1.00"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"USD"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"preview_duration"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"40"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"image"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"https://cdn.example.com/art/midnight-drives.jpg"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"url"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"https://stream.wavlake.com/v1/audio/a3f8e2d1-0b4c-4d5e-a6f7-8091a2b3c4d5?preview=true"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"audio"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"https://stream.wavlake.com/v1/audio/a3f8e2d1-0b4c-4d5e-a6f7-8091a2b3c4d5"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"audio/mpeg"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"format"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"mp3"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"t"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"music"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"t"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"electronic"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"t"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"synthwave"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"artist"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Synth Explorer"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"artist"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Ada Vector"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"alt"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Music track: Neon Skyline by Synth Explorer. Full song: https://wavlake.com/track/naddr1qvzqqqy0kvpzq7d7vel0nh9m4326qc54e6rskpczn07dktww9rv4nu5ptvt0s9ucqythwumn8ghj7un9d3shjtnhv9mxccttv5hxxmmdqqjxzvmx8pjnyep395cxydrr956xgdt994snve3h95urqwf3vyexyvmrx3jr286yz8a"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"album"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Midnight Drives"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"released"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"2025-12-01"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"i"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"podcast:item:guid:6317ea52-153d-5067-90e7-4208340d90d5"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"k"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"podcast:item:guid"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"zap"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"wss://relay.wavlake.com"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"3"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"zap"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"wss://relay.wavlake.com"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"1"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"client"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"wavlake"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">]</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">  ],</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "content"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"City lights from the last overpass before the coast.\n\nProduced by Ada Vector."</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span></code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tag</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>d</code></td><td>yes</td><td>Track identifier: names the work. Unique within the pubkey (NIP-01); on Wavlake’s relay unique across publishers, and Wavlake hands it out</td></tr><tr><td><code>title</code></td><td>yes</td><td>Track title</td></tr><tr><td><code>artist</code></td><td>yes (1..N)</td><td>A credit: a <strong>display name</strong>, never a pubkey. Repeatable for featured and additional credits. Put the primary artist first: a reader that shows one credit shows the first</td></tr><tr><td><code>url</code></td><td>yes</td><td>What any client plays. A free track: the full file. A paid track: the free sample, so a client that knows nothing of payment plays a sample instead of failing (<a href="/protocol/paid-media/#the-url-tag">Paid Media</a>)</td></tr><tr><td><code>audio</code></td><td>yes</td><td><code>["audio", &#x3C;url>, &#x3C;mime-type>, &#x3C;bitrate-kbps>]</code>, the bitrate optional: the full-playback URL. MAY equal <code>url</code>. On a paid track it answers an unpaid request with HTTP 402</td></tr><tr><td><code>t</code></td><td>yes</td><td><code>["t", "music"]</code> plus genres and topics, lower-cased</td></tr><tr><td><code>a</code> (<code>34139:</code> prefix)</td><td>yes (exactly 1)</td><td>Parent release coordinate. A hint; the release’s list is authoritative</td></tr><tr><td><code>duration</code></td><td>SHOULD</td><td>Length in whole seconds. Omit it when unknown: a <code>"0"</code> renders as 0:00, and a reader that plays the sample against it shows the wrong length</td></tr><tr><td><code>access_mode</code></td><td>yes</td><td><code>free</code>, <code>honor</code> or <code>paywall</code> (<a href="/protocol/paid-media/">Paid Media</a>). Writers always set it; a reader that meets an event without it treats it as <code>free</code></td></tr><tr><td><code>price</code></td><td>conditional</td><td><code>["price", "&#x3C;decimal>", "&#x3C;ISO 4217 currency>", "play"]</code>, NIP-99’s shape, on <code>honor</code> and <code>paywall</code> tracks with a price. A display hint; the host’s 402 answer is authoritative</td></tr><tr><td><code>preview_duration</code></td><td>conditional</td><td>Seconds of free sample on an <code>honor</code> or <code>paywall</code> track</td></tr><tr><td><code>purchase</code></td><td>no (0..1)</td><td><code>["purchase", "&#x3C;decimal>", "&#x3C;currency>"]</code> when the track is for sale on its own. More than one, or one that does not read as a positive decimal amount, is malformed</td></tr><tr><td><code>h</code></td><td>no (0..1)</td><td>Home group id; presence and value match the parent release’s. The only home tag: no pointer to the group’s definition</td></tr><tr><td><code>p</code> + <code>artist</code> marker</td><td>no</td><td><code>["p", &#x3C;pubkey>, &#x3C;relay-or-empty>, "artist"]</code>: an identity link for a credit, the role in the fourth position as in NIP-53. Anyone can write one, so readers SHOULD NOT render a link the credited person has not confirmed</td></tr><tr><td><code>album</code></td><td>conditional</td><td>The release’s title, for readers of the base convention</td></tr><tr><td><code>track_number</code></td><td>no</td><td>1-based position in the release, for readers of the base convention. The release’s tag order is authoritative</td></tr><tr><td><code>released</code></td><td>no</td><td>Release date, <code>YYYY-MM-DD</code>, when the full date is known</td></tr><tr><td><code>image</code></td><td>no</td><td>Cover art URL</td></tr><tr><td><code>format</code>, <code>bitrate</code></td><td>no</td><td>File format (<code>mp3</code>, <code>flac</code>, <code>m4a</code>, <code>ogg</code>) and bitrate (<code>"256kbps"</code>), as the base convention writes them</td></tr><tr><td><code>explicit</code></td><td>conditional</td><td><code>["explicit", "true"]</code> on explicit tracks, alongside NIP-36 <code>["content-warning", "explicit"]</code></td></tr><tr><td><code>language</code></td><td>no</td><td>ISO 639-1 code</td></tr><tr><td><code>video</code></td><td>no</td><td>Music-video URL, <code>http(s)</code> only</td></tr><tr><td><code>i</code>, <code>k</code></td><td>yes on Wavlake</td><td><code>["i", "podcast:item:guid:&#x3C;guid>"]</code> with <code>["k", "podcast:item:guid"]</code> (NIP-73): the item GUID of the track in its RSS feed. Comments and likes made in podcast apps name that GUID (NIP-22 <code>I</code>), so a reader finds them by querying it; any event can claim a GUID, so it is a join key, not a proof. Exactly one such GUID. Wavlake’s publish call requires the pair, keeps the first GUID a track goes out with, and refuses one another live track holds (<a href="#which-tracks-are-wavlakes">Wavlake notes</a>)</td></tr><tr><td><code>i</code>, <code>k</code> (ISRC)</td><td>no (0..1)</td><td><code>["i", "isrc:&#x3C;CODE>"]</code> with <code>["k", "isrc"]</code> (NIP-73): the recording’s International Standard Recording Code, beside the podcast item GUID pair. The code is 12 characters, upper case, no separators: two letters, three letters or digits, two digits, five digits (<code>USABC1234567</code>). At most one per track, and never on a release or a playlist. A track can carry several <code>i</code>/<code>k</code> pairs, so a reader finds each type by its own prefix (<code>podcast:item:guid:</code>, <code>isrc:</code>) and never takes the first <code>i</code>. Wavlake’s publish call refuses a code not in that form (<code>MUSIC_ISRC_INVALID</code>), a second one (<code>MUSIC_ISRC_DUPLICATE</code>) and one on a release (<code>MUSIC_ISRC_ON_RELEASE</code>)</td></tr><tr><td><code>zap</code></td><td>no (0..20)</td><td>Payment split (NIP-57 Appendix G)</td></tr><tr><td><code>alt</code></td><td>yes</td><td>NIP-31 description. On a paid track it SHOULD end with a URL where the full song can be played</td></tr></tbody></table>
+<p>A track carries no <code>listing</code> tag; the unit that is cross-listed is the release.</p>
+<h2 id="kind-34139-with-talbum-release"><a href="#kind-34139-with-talbum-release">Kind 34139 with <code>t=album</code>: release</a></h2>
+<p>An album, EP, single or compilation. A release owns its ordered track list.</p>
+<ul>
+<li><code>d</code>, <code>title</code>, <code>["t", "album"]</code> and <code>alt</code>.</li>
+<li>One <code>["a", "36787:&#x3C;pubkey>:&#x3C;track-d-tag>", "&#x3C;relay-hint>"]</code> per track, <strong>in track order. Tag order is the order.</strong> There is no separate index; the relay hint is optional and MAY be empty. A release carries no other <code>a</code> tags; readers SHOULD still take only <code>a</code> tags whose coordinate kind is <code>36787</code> as track entries, and SHOULD count a coordinate listed twice once, at its first place.</li>
+<li><strong>The release is authoritative</strong> for membership, order and home. A track’s back-pointer is a hint; where they disagree, the release wins.</li>
+<li><strong>Singles are one-track releases.</strong> Every published track belongs to exactly one release.</li>
+<li>Publishers SHOULD publish the release before its tracks, so a relay that checks a track’s home against its release can resolve the parent. A track that fails after its release landed is retried on its own.</li>
+<li>A <code>34139</code> <strong>without</strong> <code>["t", "album"]</code> is a playlist under the base convention. A playlist never carries that tag.</li>
+</ul>
+<p>The EP the two tracks above belong to. Its third track is listed but not shown.</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "kind"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">34139</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "pubkey"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "created_at"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1764547200</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "tags"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"4b1e6f0a-2c3d-4e5f-8a9b-0c1d2e3f4a5b"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"title"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Midnight Drives"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"t"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"album"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"alt"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Album: Midnight Drives by Synth Explorer"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"h"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"9f2c41ab7d0e4c6180b35ea9c7d21f08"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"artist"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Synth Explorer"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"a"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"36787:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:7d2a9c41-5e6f-4a1b-9c3d-2e4f6a8b0c1d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">""</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"a"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"36787:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:a3f8e2d1-0b4c-4d5e-a6f7-8091a2b3c4d5"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">""</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"a"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"36787:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:c5d6e7f8-1a2b-4c3d-b4e5-f60718293a4b"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">""</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"released"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"2025-12-01"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"published_at"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"1764547200"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"image"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"https://cdn.example.com/art/midnight-drives.jpg"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"t"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"electronic"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"t"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"synthwave"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"purchase"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"5.00"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"USD"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"total_tracks"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"3"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"release_type"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"ep"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"description"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Three late-night synth pieces."</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"i"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"podcast:guid:6f4c6f37-bdd0-5181-8edf-ad1c06f75f38"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"k"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"podcast:guid"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"zap"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"wss://relay.wavlake.com"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"3"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"zap"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"wss://relay.wavlake.com"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"1"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"client"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"wavlake"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">]</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">  ],</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "content"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Three late-night synth pieces."</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span></code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tag</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>d</code></td><td>yes</td><td>Release identifier: names the work. Unique within the pubkey (NIP-01); on Wavlake’s relay unique across publishers, and Wavlake hands it out</td></tr><tr><td><code>title</code></td><td>yes</td><td>Release title</td></tr><tr><td><code>t</code></td><td>yes</td><td><code>["t", "album"]</code> for every release type, plus genres</td></tr><tr><td><code>a</code> (<code>36787:</code> prefix)</td><td>yes</td><td>One per track, in track order</td></tr><tr><td><code>release_type</code></td><td>no</td><td><code>single</code>, <code>ep</code>, <code>album</code> or <code>compilation</code></td></tr><tr><td><code>artist</code></td><td>no (0..N)</td><td>Release-level credit: a name, never a pubkey</td></tr><tr><td><code>p</code> + <code>artist</code> marker</td><td>no</td><td>As on a track</td></tr><tr><td><code>h</code></td><td>no (0..1)</td><td>Home group id, <strong>authoritative for the release’s tracks</strong>. The only home tag: no pointer to the group’s definition</td></tr><tr><td><code>listing</code></td><td>no (0..N)</td><td><code>["listing", "&#x3C;group-id>"]</code>: an offer to that group to list the release in its catalog. Publisher-initiated; not indexed. The group accepts by adding the release to its catalog set (<a href="/protocol/channels/#the-catalog-set">catalog set</a>). A reader shows another signer’s release in a group’s catalog only while the release carries that group’s <code>listing</code>, so removing the tag takes the release off that group at once</td></tr><tr><td><code>p</code> + <code>listing</code> marker</td><td>no (0..N)</td><td><code>["p", "&#x3C;group owner's pubkey>", "", "listing"]</code>: a notice to the owner of a group the release offers itself to, the marker in the fourth position as on an identity link. <code>listing</code> cannot be asked of a relay, so the owner’s client finds offers with a <code>#p</code> filter on releases. One per owner. Not an offer on its own: readers check <code>listing</code> only</td></tr><tr><td><code>released</code></td><td>no</td><td>Release date <code>YYYY-MM-DD</code>, or the year alone (<code>["released", "2025"]</code>) when only the year is known</td></tr><tr><td><code>published_at</code></td><td>no</td><td>Unix seconds: midnight UTC of a full <code>released</code> date, or 1 January of a year-only one by the signer’s clock. On a release with no <code>released</code>, the moment it first went out, kept on every later edit. A reader takes the release date and the year from <code>released</code> only, since <code>published_at</code> can fall in the year before or say no date the artist gave</td></tr><tr><td><code>image</code></td><td>no</td><td>Cover art URL</td></tr><tr><td><code>purchase</code></td><td>no (0..1)</td><td><code>["purchase", "&#x3C;decimal>", "&#x3C;currency>"]</code> when the release is for sale as a whole</td></tr><tr><td><code>label</code>, <code>upc</code>, <code>catalog_number</code>, <code>description</code></td><td>no</td><td>Catalog metadata. <code>description</code> duplicates <code>content</code> for readers that look for the tag</td></tr><tr><td><code>total_tracks</code></td><td>no</td><td>Track count</td></tr><tr><td><code>i</code>, <code>k</code></td><td>yes on Wavlake</td><td><code>["i", "podcast:guid:&#x3C;guid>"]</code> with <code>["k", "podcast:guid"]</code> (NIP-73): the GUID of the release’s RSS feed, a join key for podcast-app comments and likes. Exactly one such GUID, kept and never shared, as on a track</td></tr><tr><td><code>zap</code></td><td>no (0..20)</td><td>Payment split, the default copied onto each track without its own</td></tr><tr><td><code>alt</code></td><td>yes</td><td>NIP-31 description</td></tr></tbody></table>
+<h2 id="orphans"><a href="#orphans">Orphans</a></h2>
+<p>A track whose release pointer does not resolve, or whose release does not list it, is an <strong>orphan</strong>. Curated surfaces (search, library, group pages) SHOULD leave orphans out. A direct <code>naddr</code> link SHOULD still resolve and play, since anyone can publish an orphan to an open relay. A publisher that drops a track from a release SHOULD delete the dropped track (NIP-09) once the edited release is out; until it does, or if the deletion fails, the dropped track is an orphan. A track with no release pointer at all is a standalone track under the base convention, not an orphan; whether to show it is the reader’s policy. Wavlake’s own policy is under <a href="#values-wavlake-writes">values Wavlake writes</a>.</p>
+<h2 id="a-minimal-reader"><a href="#a-minimal-reader">A minimal reader</a></h2>
+<ol>
+<li>Fetch releases: <code>{"kinds": [34139], "#t": ["album"]}</code>, narrowed by author, paged with <code>until</code>, and keep only results that carry <code>["t", "album"]</code> and that no kind <code>5</code> from their signer deletes. For a <strong>group page</strong>, read the group’s catalog set instead (<a href="/protocol/channels/#the-catalog-set">catalog set</a>): <code>h</code> is the publisher’s own claim, and <code>#h</code> is a read path only on a relay that enforces it.</li>
+<li>Take each release’s <code>36787:</code> <code>a</code> tags <strong>in tag order</strong>, splitting each coordinate on its first two colons.</li>
+<li>Resolve each coordinate to the newest <code>36787</code> at that address; read <code>title</code>, the <code>artist</code> tags, <code>image</code> and <code>url</code>. A coordinate that resolves to nothing, or to a deleted track, is skipped and the rest keep their order.</li>
+<li>Play <code>url</code>. For a paid track that is the sample; the full song is the <code>audio</code> tag through <a href="/protocol/paid-media/">Paid Media</a>, or the link in <code>alt</code>.</li>
+<li>To show a home group, ask the relay the release came from for the <code>39000</code> (and, for the owner, the <code>39001</code>) whose <code>d</code> is the <code>h</code> value, signed by that relay’s NIP-11 <code>self</code> key (<a href="/protocol/channels/#create-edit-read">profile</a>). On the group’s host relay that is the answer; anywhere else it is a claim.</li>
+</ol>
+<h2 id="rationale"><a href="#rationale">Rationale</a></h2>
+<ul>
+<li><strong>Why these kinds.</strong> Several clients already read <code>36787</code> and <code>34139</code>; adopting them puts every release in front of those clients. The older audio-track kind <code>31337</code> carries mostly non-audio events on public relays, and both of its NIP proposals (<a href="https://github.com/nostr-protocol/nips/pull/1043">the first</a>, <a href="https://github.com/nostr-protocol/nips/pull/2442">the second</a>) were closed.</li>
+<li><strong>Why coordinates instead of <code>e</code> references.</strong> Every entity here is editable; id references would dangle after an edit.</li>
+<li><strong>Why the release owns the list.</strong> Reordering an album touches one event instead of N, and two tracks cannot claim the same slot.</li>
+<li><strong>Why tag order and no index.</strong> Readers of the base convention take tag order. An index that could disagree with it would show two different albums.</li>
+<li><strong>Why credits are names.</strong> A label importing a back catalogue can credit thousands of artists without creating accounts, and a featured artist need not be on Nostr at all.</li>
+<li><strong>Why <code>url</code> is the sample on a paid track.</strong> A client that knows nothing of payment still plays something. If <code>url</code> were the full file, an anonymous request would get 402 and the track would look broken everywhere but the host’s own client.</li>
+<li><strong>No home pointer beside <code>h</code>.</strong> A pointer to the group’s definition would repeat what the host relay’s <code>#d</code> read already answers, go stale whenever a group changes hands, and make readers that count every <code>a</code> tag on a <code>34139</code> as a track show one track too many.</li>
+<li><strong>NIP-99’s fourth slot.</strong> <code>["price", "0.01", "USD", "play"]</code> uses NIP-99’s frequency slot, which that NIP describes for recurring payments; “play” is the noun NIP-99 asks for there.</li>
+<li><strong>NIP-31 <code>alt</code></strong> is kept although NIP-31 is unrecommended upstream: it costs one tag and carries the way to the full song.</li>
+</ul>
+<h2 id="wavlake-notes"><a href="#wavlake-notes">Wavlake notes</a></h2>
+<p><em>Non-normative. How Wavlake fills the slots above, and the relay rules that are Wavlake’s rather than the protocol’s.</em></p>
+<h3 id="which-tracks-are-wavlakes"><a href="#which-tracks-are-wavlakes">Which tracks are Wavlake’s</a></h3>
+<p>Kind 36787 does not say who hosts the audio, so the kind alone does not mean Wavlake. Wavlake’s own apps show <strong>Wavlake-hosted music only</strong>, read from <code>wss://relay.wavlake.com</code>. That relay takes a track or a release only from Wavlake’s API; this rule is live. An app uploads the audio through Wavlake, signs the release and its tracks with the key that uploaded it, and sends them to <code>POST https://stream.wavlake.com/api/v1/music/publish</code> with NIP-98 authentication. The API checks every event before it writes any, then writes the release first and its tracks after it. The request, the checks and the answers are in the <a href="/guides/publishing-music/">Publishing music guide</a>. Deletions (kind 5), playlists (<code>34139</code> without <code>["t", "album"]</code>), channel events and comments go to the relay directly. A deletion alone does not tell Wavlake: to take a release down, send a kind <code>5</code> for the release and its tracks to the relay, then call <code>POST /api/v1/releases/unpublish</code> with the body <code>{"nostr_d_tag": "&#x3C;release-d-tag>"}</code>, NIP-98-signed by the release’s signer. Until that call, Wavlake still sells the release and serves its audio. The call answers <code>409</code> <code>RELEASE_STILL_ON_RELAY</code> while the relay still holds the release, and is safe to repeat. After it, the release and its tracks cannot be bought, and their audio answers 404 to everyone but the artist and people who already bought them. A release taken down this way can be published again through the publish call, with no new hosting charge. Other relays are unaffected, and another app’s <code>36787</code> on another relay is still a valid track under this NIP, though Wavlake’s apps do not show it.</p>
+<p>A track or release sent straight to <code>wss://relay.wavlake.com</code> gets a NIP-01 OK message with <code>false</code> and words that say what to do instead:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">[</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"OK"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;event-id>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">false</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"restricted: music on this relay is published through Wavlake. Upload at wavlake.com, or publish with Wavlake's API: https://dev.wavlake.com/guides/publishing-music/"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">]</span></span></code></pre>
+<p>The relay’s NIP-11 document sets <code>limitation.restricted_writes</code> to <code>true</code> and points <code>posting_policy</code> at the same guide.</p>
+<p>When the API refuses an event, its error code names the check that failed: <code>MUSIC_NOT_HOSTED</code> (Wavlake holds no such upload, or the audio is not that upload’s own address), <code>MUSIC_NOT_UPLOADER</code> (signed by a key other than the one that uploaded it, or a release listing another key’s track), <code>MUSIC_REMOVED</code> (the track was deleted, by its artist or by Wavlake, and it stays refused; a release its artist only took down can be published again), <code>RELEASE_ID_NOT_ISSUED</code> (a release d-tag Wavlake did not issue to the signer), <code>CHANNEL_ADDRESS_REQUIRED</code> (a release going out for the first time, or again after a take-down, from a channel that has no web address on Wavlake yet; a release Wavlake brought over from its old catalog is never refused this way), <code>ARTIST_NAME_RESERVED</code> (an <code>artist</code> credit held for a well-known artist), one of the podcast GUID codes below, or one of the ISRC codes in the track table (<code>MUSIC_ISRC_INVALID</code>, <code>MUSIC_ISRC_DUPLICATE</code>, <code>MUSIC_ISRC_ON_RELEASE</code>). The guide lists the rest.</p>
+<p>Behind that gate the relay holds the music the API sends to these rules as well, all live. They are a second check: an app that sends music straight to the relay meets the gate’s refusal above, and one that goes through the API meets the API’s error code first, so a client normally never sees these words. The relay answers with them word for word:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Rule</th><th>Refusal</th></tr></thead><tbody><tr><td>A track whose <code>audio</code> or <code>url</code> is on a Wavlake host, or that carries <code>["client", "wavlake"]</code>, carries <code>audio</code>, <code>url</code>, <code>["t", "music"]</code> and an <code>a</code> naming its <code>34139</code> release</td><td><code>invalid: kind 36787 requires an audio tag (see https://dev.wavlake.com/guides/publishing-music/)</code>, naming every missing item</td></tr><tr><td>An <code>audio</code> or <code>url</code> on a Wavlake host is a plain <code>https://</code> address naming the track’s own d-tag</td><td><code>restricted: this track's audio belongs to another track</code>, or <code>invalid: this track's audio must be a plain https:// address</code></td></tr><tr><td>A track whose audio is on a Wavlake host has it on <code>stream.wavlake.com</code>, and is signed by the key that uploaded that audio</td><td><code>restricted: this track's audio belongs to another artist</code>, <code>restricted: no track holds this audio</code>, <code>restricted: this track's audio is not from this Wavlake environment</code>, or, when the owner cannot be checked, <code>error: could not check who owns this track's audio; try again</code> (retry)</td></tr><tr><td>An <code>h</code> names exactly one channel the relay knows</td><td><code>restricted: content must name exactly one channel (h tag)</code>, <code>restricted: h tag must name a channel id</code>, <code>restricted: unknown channel</code></td></tr><tr><td>The signer of homed music may publish in that channel</td><td><code>restricted: not the publisher for this channel</code></td></tr><tr><td>A track’s <code>h</code> equals its release’s, and both absent is a match</td><td><code>restricted: track must carry the same channel (h) as its release</code></td></tr></tbody></table>
+<p>The last rule is checked only when the relay finds the track’s release. When it cannot (the release is not on the relay yet, the address holds a playlist, or the lookup fails), it takes the track without comparing the two. A reader should still compare a track’s <code>h</code> with its release’s, and the release wins.</p>
+<p><strong>A d-tag is handed out by Wavlake and held by one key.</strong> A new track’s d-tag is the id Wavlake’s API gives its upload, a lowercase UUID, and its audio lives at that id. A release’s d-tag is a UUID the API issues when the release is started. The API refuses a release at a d-tag it did not issue to the signer, and keeps one live release per d-tag, whoever signs it. Music moved from Wavlake’s earlier site keeps that site’s ids: a moved track’s d-tag is its old track id, and a moved release’s is its old album id. Only the move writes a release there, for the account that owned the album.</p>
+<p><strong>The podcast GUID is fixed and never shared.</strong> Podcast apps name a Wavlake track or release by its <code>i</code> GUID, never by its address: their comments, likes and boosts hang off it. So the publish call refuses a track or release without the <code>i</code>/<code>k</code> pair, or with two GUIDs of its type (<code>MUSIC_GUID_REQUIRED</code>); keeps the first GUID each one goes out with, by its address (kind, pubkey, <code>d</code>), and refuses a later event at that address with another (<code>MUSIC_GUID_CHANGED</code>); and refuses a GUID another live track or release holds, case aside (<code>MUSIC_GUID_TAKEN</code>). Live means it has been out and Wavlake has not taken it down, or a publish of it claimed the GUID within the last hour; a holder taken down, or whose publish never finished, gives its GUID up. A track’s GUID and a release’s are kept apart, as an item GUID and a feed GUID are in a podcast app. Scheduled releases are held to the same rule when they go out. For new music, Wavlake writes the GUID as a version 5 UUID of the event’s coordinate (<code>&#x3C;kind>:&#x3C;pubkey>:&#x3C;d-tag></code>) in the namespace <code>ead4c236-bf58-58c6-a2c6-a6b28d128cb6</code>; music moved from the earlier site keeps the GUID its old feed published, and an edit carries the live event’s.</p>
+<h3 id="values-wavlake-writes"><a href="#values-wavlake-writes">Values Wavlake writes</a></h3>
+<ul>
+<li><code>audio</code> is <code>https://stream.wavlake.com/v1/audio/&#x3C;d-tag></code> with <code>audio/mpeg</code> and no bitrate, beside <code>["format", "mp3"]</code>. A d-tag with characters a URL path cannot hold is percent-escaped there. A track signed before Wavlake stopped writing the bitrate still carries <code>256</code> until its artist saves it again; that figure is not the encode, so a reader ignores it.</li>
+<li>The audio response’s <code>Content-Type</code> names the file served: <code>audio/mpeg</code> for the MP3 Wavlake streams, whatever type the artist uploaded.</li>
+<li>Wavlake’s apps write <code>access_mode</code> <code>free</code> or <code>paywall</code>; they do not write <code>honor</code> today, and they read an <code>honor</code> track as paid, as they read a <code>paywall</code> one. A free track’s <code>url</code> is its <code>audio</code> URL.</li>
+<li><code>url</code> on a paid track is <code>&#x3C;audio-url>?preview=true</code>, the first 40 seconds, or the whole track when it is shorter. <code>preview_duration</code> is that number when Wavlake knows the track’s length; a paid track whose length Wavlake does not know carries no <code>preview_duration</code>.</li>
+<li><code>price</code> is <code>["price", "0.01", "USD", "play"]</code> on every paid track.</li>
+<li><code>purchase</code> is a USD amount with exactly two decimal places (<code>"1.00"</code>, <code>"5.00"</code>), inside the bounds Wavlake sets for sales, and equal to the price the artist saved with Wavlake. Wavlake’s readers also accept a whole amount or one decimal place. A single’s <code>purchase</code> tag is on its track; a release carries one only when it has two or more tracks.</li>
+<li>The <code>alt</code> of a paid track ends with <code>Full song: </code> and a link to the track’s page on Wavlake’s website, <code>/track/&#x3C;naddr></code>, the <code>naddr</code> carrying the relay hint <code>wss://relay.wavlake.com</code>. Older events may name an earlier address of the website, so a reader takes the path and the <code>naddr</code> from the link, not the host.</li>
+<li>A release’s <code>a</code> entries carry an empty relay hint. Wavlake’s apps publish at most 30 tracks in a release, and a new release names at least one genre. The event sets no limit, so a reader assumes none.</li>
+<li>A track that is taken down can keep its place in its release’s list until the artist edits the release. Its audio then answers 404 to other listeners: a reader skips a listed track whose audio answers 404 and keeps the rest in order.</li>
+<li>Wavlake’s apps list tracks through their releases, so a track with no release pointer is left out of lists, as an orphan is, and the artist’s own studio shows both as needing attention. When an artist drops a track from a release, Wavlake’s apps delete the dropped track (NIP-09) after the edited release is out.</li>
+<li>A scheduled release is signed ahead with <code>created_at</code> set to its go-live time and is sent at that time.</li>
+<li>Every release Wavlake’s apps publish now names a channel in <code>h</code>, and its tracks carry the same <code>h</code>. Music published before that rule may have none, so readers handle both.</li>
+<li>When the artist gives no credit, the channel’s name is the <code>artist</code>. Wavlake writes no <code>p</code> identity links, and no <code>track_number</code> or <code>video</code> tags; a track carries <code>language</code> when its artist named the release’s language (one code for every track of the release), and none for a release with no words or no answer; a track carries its release’s title in <code>album</code> and the release’s full date, when it has one, in <code>released</code>.</li>
+<li>A track’s <code>content</code> is its lyrics, or empty: Wavlake writes credits as <code>artist</code> tags, never into <code>content</code>. A release’s <code>content</code> is its description.</li>
+<li>Every event carries <code>["client", "wavlake"]</code>, with no NIP-89 handler address.</li>
+<li>Zap tags carry no Wavlake leg: Wavlake’s fee is taken where Wavlake settles money, never written into the event. For money Wavlake settles (plays, memberships, purchases), Wavlake’s own split record is the source and the <code>zap</code> tags are its public copy. A collaborator invited without a key yet stays on the owner’s weight until they claim. A zap sent from another app follows the tags. Wavlake’s own tip does not read them: it pays the person who signed the track or release, at the Lightning address (<code>lud16</code>) on their own profile.</li>
+</ul>
+<h3 id="drafts-kind-31234"><a href="#drafts-kind-31234">Drafts (kind 31234)</a></h3>
+<p>Unfinished work, including audio-less tracks, is stored as NIP-37 draft envelopes, never as public events: <code>["d", &#x3C;draft-id>]</code>, <code>["k", "&#x3C;target-kind>"]</code> (36787 or 34139), <code>["a", "&#x3C;target-kind>:&#x3C;pubkey>:&#x3C;draft-id>"]</code>, with <code>.content</code> NIP-44-encrypted to the author. <strong>Divergence from NIP-37:</strong> the encrypted payload is a Wavlake draft document (form state, upload references), not a serialised unsigned event, and no <code>expiration</code> is set. Other NIP-37 apps cannot render these drafts, by design.</p></article><nav class="pager" aria-label="Previous and next page"><a class="pager-previous" href="/protocol/guide/" rel="prev"><span>Previous</span>Build a client on Wavlake</a><a class="pager-next" href="/protocol/paid-media/" rel="next"><span>Next</span>Paid media</a></nav></main><div class="frame-contents"><nav aria-label="On this page"><p class="contents-label">On this page</p><ul class="contents"><li class="depth-2"><a href="#at-a-glance">At a glance</a></li><li class="depth-2"><a href="#common-mistakes">Common mistakes</a></li><li class="depth-2"><a href="#conventions">Conventions</a></li><li class="depth-2"><a href="#kind-36787-track">Kind 36787: track</a></li><li class="depth-2"><a href="#kind-34139-with-talbum-release">Kind 34139 with t=album: release</a></li><li class="depth-2"><a href="#orphans">Orphans</a></li><li class="depth-2"><a href="#a-minimal-reader">A minimal reader</a></li><li class="depth-2"><a href="#rationale">Rationale</a></li><li class="depth-2"><a href="#wavlake-notes">Wavlake notes</a></li><li class="depth-3"><a href="#which-tracks-are-wavlakes">Which tracks are Wavlake’s</a></li><li class="depth-3"><a href="#values-wavlake-writes">Values Wavlake writes</a></li><li class="depth-3"><a href="#drafts-kind-31234">Drafts (kind 31234)</a></li></ul></nav></div></div><script type="module">var e=document.documentElement;function t(){let t=document.querySelector(`[data-theme-toggle]`);if(!t)return;let n=()=>{let n=e.dataset.theme===`light`;t.setAttribute(`aria-label`,(n?t.dataset.toDark:t.dataset.toLight)??``)};n(),t.addEventListener(`click`,()=>{let t=e.dataset.theme===`light`?`dark`:`light`;t===`light`?e.dataset.theme=`light`:delete e.dataset.theme;try{localStorage.setItem(`wavlake-dev-theme`,t)}catch{}n()})}function n(){let e=document.querySelector(`#search-panel`),t=e?.querySelector(`[data-search-input]`),n=e?.querySelector(`[data-search-empty]`);if(!e||!t||!n)return;let r=[...e.querySelectorAll(`[data-search-item]`)],i=document.querySelector(`[data-other-hint]`);i&&!/mac|iphone|ipad/i.test(navigator.userAgent)&&(i.textContent=i.dataset.otherHint??``),document.addEventListener(`keydown`,t=>{(t.metaKey||t.ctrlKey)&&t.key.toLowerCase()===`k`&&(t.preventDefault(),e.togglePopover())}),e.addEventListener(`toggle`,e=>{e.newState===`open`&&t.focus()}),t.addEventListener(`input`,()=>{let e=t.value.trim().toLowerCase(),i=0;for(let t of r){let n=(t.dataset.searchItem??``).includes(e);t.hidden=!n,n&&(i+=1)}n.hidden=i>0}),t.addEventListener(`keydown`,e=>{e.key===`Enter`&&(e.preventDefault(),r.find(e=>!e.hidden)?.querySelector(`a`)?.click())})}async function r(e){let t=fetch(e).then(e=>{if(!e.ok)throw Error(String(e.status));return e.text()});if(typeof ClipboardItem==`function`&&navigator.clipboard?.write){let e=t.then(e=>new Blob([e],{type:`text/plain`}));await navigator.clipboard.write([new ClipboardItem({"text/plain":e})])}else await navigator.clipboard.writeText(await t)}function i(){for(let e of document.querySelectorAll(`[data-markdown]`)){let t=e.parentElement?.querySelector(`[data-copy-status]`);e.addEventListener(`click`,()=>{r(e.dataset.markdown??``).then(()=>{t&&(t.textContent=e.dataset.copied??``)},()=>{t&&(t.textContent=e.dataset.failed??``)})})}}t(),n(),i();</script></body></html>

@@ -1,0 +1,11 @@
+{
+  "kind": 30003,
+  "pubkey": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+  "created_at": 1764547200,
+  "tags": [
+    ["d", "music-library"],
+    ["a", "36787:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:3f2b8c1e-7a4d-4e9b-9c21-5d6e7f8a9b01", "wss://relay.wavlake.com"],
+    ["a", "36787:c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5:c5d4e3f2-a1b0-4c9d-8e7f-6a5b4c3d2e03", "wss://relay.wavlake.com"]
+  ],
+  "content": ""
+}

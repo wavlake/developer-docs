@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Profiles, tips and activity | Wavlake developers</title><meta name="description" content="How Wavlake uses profiles, names, follows, tips, the verified check and show dates, and which of them are live."><link rel="canonical" href="https://dev.wavlake.com/protocol/social/"><link rel="alternate" type="text/markdown" href="/protocol/social.md"><link rel="llms-txt" href="/llms.txt"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#000000"><script>
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('wavlake-dev-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch {
+        /* No storage: stay on the default theme. */
+      }
+    </script><link rel="stylesheet" href="/_astro/Base.C6kOuaXw.css"></head><body><a class="skip" href="#content">Skip to content</a><header class="top"><a class="brand" href="/"><img src="/wavlake-icon-128.png" alt="Wavlake" width="28" height="28"><span>Wavlake developers</span></a><div class="top-tools"><button class="search-button" type="button" popovertarget="search-panel"><span>Search</span><kbd class="js-only" data-other-hint="Ctrl K">⌘K</kbd></button><button class="theme-button js-only" type="button" aria-label="Switch to light theme" data-theme-toggle data-to-light="Switch to light theme" data-to-dark="Switch to dark theme"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"></path></svg></button></div><div id="search-panel" class="search" popover role="dialog" aria-label="Search this site"><input class="search-input js-only" type="search" placeholder="Find a page" aria-label="Search this site" autocomplete="off" data-search-input><ul class="search-list"><li data-search-item="build on wavlake wavlake is a music platform on nostr. its catalog is open events on its relay, and its http api publishes music, charges for a play and runs accounts. these docs are for people and the coding agents they work with."><a href="/"><span class="search-title">Build on Wavlake</span><span class="search-summary">Wavlake is a music platform on Nostr. Its catalog is open events on its relay, and its HTTP API publishes music, charges for a play and runs accounts. These docs are for people and the coding agents they work with.</span></a></li><li data-search-item="quickstart fetch a track from the relay and play it, in three steps."><a href="/quickstart/"><span class="search-title">Quickstart</span><span class="search-summary">Fetch a track from the relay and play it, in three steps.</span></a></li><li data-search-item="the wavlake protocol what wavlake publishes as open nostr events, on which relay, the order to read these pages in, and where the machine-readable files are."><a href="/protocol/"><span class="search-title">The Wavlake protocol</span><span class="search-summary">What Wavlake publishes as open Nostr events, on which relay, the order to read these pages in, and where the machine-readable files are.</span></a></li><li data-search-item="build a client on wavlake how a player, library tool or agent reads wavlake's catalog from its relay, plays and pays for tracks with signed requests, and reads tips and receipts."><a href="/protocol/guide/"><span class="search-title">Build a client on Wavlake</span><span class="search-summary">How a player, library tool or agent reads Wavlake&#39;s catalog from its relay, plays and pays for tracks with signed requests, and reads tips and receipts.</span></a></li><li data-search-item="music: tracks and releases tracks on kind 36787 and releases on kind 34139 with t=album: the tags, the track order, colon-safe coordinates and how to read them from wavlake's relay."><a href="/protocol/music/"><span class="search-title">Music: tracks and releases</span><span class="search-summary">Tracks on kind 36787 and releases on kind 34139 with t=album: the tags, the track order, colon-safe coordinates and how to read them from Wavlake&#39;s relay.</span></a></li><li data-search-item="paid media how a nostr event says its media file costs money, how any client plays the free sample, and how a client pays the host for the full file."><a href="/protocol/paid-media/"><span class="search-title">Paid media</span><span class="search-summary">How a Nostr event says its media file costs money, how any client plays the free sample, and how a client pays the host for the full file.</span></a></li><li data-search-item="spend contract v1 the http calls a client makes to play a paid wavlake track with the listener's own key: the 402, the signed debit, the full file, the free sample and the play confirm."><a href="/protocol/spend-contract-v1/"><span class="search-title">Spend contract v1</span><span class="search-summary">The HTTP calls a client makes to play a paid Wavlake track with the listener&#39;s own key: the 402, the signed debit, the full file, the free sample and the play confirm.</span></a></li><li data-search-item="settlement receipts kind 9444 is a host-signed public receipt for a play, a purchase or a distribution: who signs it, every tag, how to query it, and what it does not prove."><a href="/protocol/receipts/"><span class="search-title">Settlement receipts</span><span class="search-summary">Kind 9444 is a host-signed public receipt for a play, a purchase or a distribution: who signs it, every tag, how to query it, and what it does not prove.</span></a></li><li data-search-item="channels as nip-29 groups how a wavlake channel works as a plain nip-29 group: who signs each event, where to read it, its extra metadata, its catalog and its posts, comments, likes and follows."><a href="/protocol/channels/"><span class="search-title">Channels as NIP-29 groups</span><span class="search-summary">How a Wavlake channel works as a plain NIP-29 group: who signs each event, where to read it, its extra metadata, its catalog and its posts, comments, likes and follows.</span></a></li><li data-search-item="library sets and playlists how wavlake stores saved songs, saved releases, followed playlists and playlists as nip-51 sets and kind 34139 events."><a href="/protocol/lists/"><span class="search-title">Library sets and playlists</span><span class="search-summary">How Wavlake stores saved songs, saved releases, followed playlists and playlists as NIP-51 sets and kind 34139 events.</span></a></li><li data-search-item="profiles, tips and activity how wavlake uses profiles, names, follows, tips, the verified check and show dates, and which of them are live."><a href="/protocol/social/"><span class="search-title">Profiles, tips and activity</span><span class="search-summary">How Wavlake uses profiles, names, follows, tips, the verified check and show dates, and which of them are live.</span></a></li><li data-search-item="every kind wavlake uses each nostr event kind wavlake reads or writes, with its status, who signs it and the document that specifies it."><a href="/protocol/kinds/"><span class="search-title">Every kind Wavlake uses</span><span class="search-summary">Each Nostr event kind Wavlake reads or writes, with its status, who signs it and the document that specifies it.</span></a></li><li data-search-item="standard nips wavlake uses which standard nips wavlake uses, how, where it differs from the nip text, and the status of each."><a href="/protocol/standard-nips/"><span class="search-title">Standard NIPs Wavlake uses</span><span class="search-summary">Which standard NIPs Wavlake uses, how, where it differs from the NIP text, and the status of each.</span></a></li><li data-search-item="the wavlake relay what wss://relay.wavlake.com accepts from anyone, what only through wavlake's api, what it signs itself, and its exact refusal messages."><a href="/protocol/relay/"><span class="search-title">The Wavlake relay</span><span class="search-summary">What wss://relay.wavlake.com accepts from anyone, what only through Wavlake&#39;s API, what it signs itself, and its exact refusal messages.</span></a></li><li data-search-item="concepts keys, the catalog, credits, paid plays, purchases and tips, in a few lines each."><a href="/concepts/"><span class="search-title">Concepts</span><span class="search-summary">Keys, the catalog, credits, paid plays, purchases and tips, in a few lines each.</span></a></li><li data-search-item="api reference what wavlake's http api does, how to sign a request, and the openapi file."><a href="/api-reference/"><span class="search-title">API reference</span><span class="search-summary">What Wavlake&#39;s HTTP API does, how to sign a request, and the OpenAPI file.</span></a></li><li data-search-item="publishing music how an app publishes a track or a release that wavlake hosts, with one signed call."><a href="/guides/publishing-music/"><span class="search-title">Publishing music</span><span class="search-summary">How an app publishes a track or a release that Wavlake hosts, with one signed call.</span></a></li><li data-search-item="agents and mcp how a coding agent reads this site and works with wavlake."><a href="/agents-and-mcp/"><span class="search-title">Agents and MCP</span><span class="search-summary">How a coding agent reads this site and works with Wavlake.</span></a></li><li data-search-item="changelog what changed on this site."><a href="/changelog/"><span class="search-title">Changelog</span><span class="search-summary">What changed on this site.</span></a></li></ul><p class="search-empty" hidden data-search-empty>No page matches that.</p></div></header><div class="frame"><div class="frame-side"><nav aria-label="Sections"><ul class="side"><li><a href="/quickstart/">Quickstart</a></li><li><a href="/protocol/">Protocol</a><ul><li><a href="/protocol/guide/">Build a client on Wavlake</a></li><li><a href="/protocol/music/">Music: tracks and releases</a></li><li><a href="/protocol/paid-media/">Paid media</a></li><li><a href="/protocol/spend-contract-v1/">Spend contract v1</a></li><li><a href="/protocol/receipts/">Settlement receipts</a></li><li><a href="/protocol/channels/">Channels as NIP-29 groups</a></li><li><a href="/protocol/lists/">Library sets and playlists</a></li><li><a href="/protocol/social/" aria-current="page">Profiles, tips and activity</a></li><li><a href="/protocol/kinds/">Every kind Wavlake uses</a></li><li><a href="/protocol/standard-nips/">Standard NIPs Wavlake uses</a></li><li><a href="/protocol/relay/">The Wavlake relay</a></li></ul></li><li><a href="/concepts/">Concepts</a></li><li><a href="/api-reference/">API reference</a><ul><li><a href="/guides/publishing-music/">Publishing music</a></li></ul></li><li><a href="/agents-and-mcp/">Agents and MCP</a></li><li><a href="/changelog/">Changelog</a></li></ul></nav></div><main id="content" class="frame-main"><details class="fold"><summary>Menu</summary><nav aria-label="Sections"><ul class="side"><li><a href="/quickstart/">Quickstart</a></li><li><a href="/protocol/">Protocol</a><ul><li><a href="/protocol/guide/">Build a client on Wavlake</a></li><li><a href="/protocol/music/">Music: tracks and releases</a></li><li><a href="/protocol/paid-media/">Paid media</a></li><li><a href="/protocol/spend-contract-v1/">Spend contract v1</a></li><li><a href="/protocol/receipts/">Settlement receipts</a></li><li><a href="/protocol/channels/">Channels as NIP-29 groups</a></li><li><a href="/protocol/lists/">Library sets and playlists</a></li><li><a href="/protocol/social/" aria-current="page">Profiles, tips and activity</a></li><li><a href="/protocol/kinds/">Every kind Wavlake uses</a></li><li><a href="/protocol/standard-nips/">Standard NIPs Wavlake uses</a></li><li><a href="/protocol/relay/">The Wavlake relay</a></li></ul></li><li><a href="/concepts/">Concepts</a></li><li><a href="/api-reference/">API reference</a><ul><li><a href="/guides/publishing-music/">Publishing music</a></li></ul></li><li><a href="/agents-and-mcp/">Agents and MCP</a></li><li><a href="/changelog/">Changelog</a></li></ul></nav></details><header class="article-head"><h1>Profiles, tips and activity</h1><p class="article-summary">How Wavlake uses profiles, names, follows, tips, the verified check and show dates, and which of them are live.</p><div class="actions"><button class="action js-only" type="button" data-markdown="/protocol/social.md" data-copied="Copied" data-failed="Could not copy. Open the Markdown page instead.">Copy as Markdown</button><a class="action" href="/protocol/social.md">View Markdown</a><span class="action-status" role="status" data-copy-status></span></div></header><details class="fold"><summary>On this page</summary><nav aria-label="On this page"><ul class="contents"><li class="depth-2"><a href="#at-a-glance">At a glance</a></li><li class="depth-2"><a href="#profiles-kind-0">Profiles (kind 0)</a></li><li class="depth-3"><a href="#fields-wavlake-writes">Fields Wavlake writes</a></li><li class="depth-3"><a href="#example">Example</a></li><li class="depth-3"><a href="#reading-a-profile">Reading a profile</a></li><li class="depth-3"><a href="#writing-a-profile">Writing a profile</a></li><li class="depth-2"><a href="#names">Names</a></li><li class="depth-3"><a href="#nip-05-at-wavlakecom">NIP-05 at wavlake.com</a></li><li class="depth-3"><a href="#resolving-a-name-with-the-api">Resolving a name with the API</a></li><li class="depth-3"><a href="#lightning-addresses">Lightning addresses</a></li><li class="depth-2"><a href="#following-people-kind-3">Following people (kind 3)</a></li><li class="depth-2"><a href="#tips-nip-57">Tips (NIP-57)</a></li><li class="depth-3"><a href="#who-gets-paid">Who gets paid</a></li><li class="depth-3"><a href="#the-tip-request-kind-9734">The tip request (kind 9734)</a></li><li class="depth-3"><a href="#receipts-kind-9735">Receipts (kind 9735)</a></li><li class="depth-2"><a href="#the-verified-check-nip-58">The verified check (NIP-58)</a></li><li class="depth-2"><a href="#show-dates-kind-31922">Show dates (kind 31922)</a></li><li class="depth-2"><a href="#now-playing-kind-30315">Now playing (kind 30315)</a></li><li class="depth-2"><a href="#live-streams-chat-and-statuses">Live streams, chat and statuses</a></li><li class="depth-2"><a href="#mistakes-clients-make">Mistakes clients make</a></li></ul></nav></details><article class="prose"><p>This page covers what a client can read about a person or a channel on Wavlake beyond their music: profiles and names, follows, tips, the verified check, show dates and what a person is playing. All of these are live, including Wavlake’s own tip button and tips that name a track or a comment; the live-stream features are built but not switched on in Wavlake’s apps.</p>
+<h2 id="at-a-glance"><a href="#at-a-glance">At a glance</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Kind</th><th>What it is</th><th>Signed by</th><th>Where it lives</th><th>Status</th></tr></thead><tbody><tr><td>0</td><td>Profile (name, picture, bio, NIP-05 name, Lightning address)</td><td>the person</td><td><code>wss://relay.wavlake.com</code> and other relays</td><td>live</td></tr><tr><td>3</td><td>Who a person follows (NIP-02)</td><td>the person</td><td><code>wss://relay.wavlake.com</code></td><td>live</td></tr><tr><td>9734</td><td>Tip request (NIP-57): signed, sent to the payee’s pay endpoint, never published</td><td>the person, or a one-time key</td><td>not on a relay</td><td>live</td></tr><tr><td>9735</td><td>Tip receipt (NIP-57)</td><td>the payee’s address server</td><td>the relays the request names</td><td>live</td></tr><tr><td>30009</td><td>Verified check: one badge definition per artist (NIP-58)</td><td>Wavlake’s badge key</td><td><code>wss://relay.wavlake.com</code></td><td>live</td></tr><tr><td>8</td><td>Verified check: one award per grant of an artist’s name or per staff verification (NIP-58)</td><td>Wavlake’s badge key</td><td><code>wss://relay.wavlake.com</code></td><td>live</td></tr><tr><td>31922</td><td>A channel’s show date (NIP-52)</td><td>the channel owner</td><td><code>wss://relay.wavlake.com</code></td><td>live</td></tr><tr><td>30311, 1311, 31923, 30315</td><td>Live streams, their chat, scheduled streams, a watching status</td><td>various</td><td><code>wss://relay.wavlake.com</code></td><td>built but not switched on</td></tr><tr><td>30315</td><td>What a person is playing (NIP-38 <code>music</code> status), only when they turned it on</td><td>the person</td><td><code>wss://relay.wavlake.com</code></td><td>live</td></tr></tbody></table>
+<p>HTTP endpoints on this page answer at <code>https://stream.wavlake.com/api/v1</code>, or at <code>https://wavlake.com/.well-known/</code> for names. Do not call <code>https://wavlake.com/api/v1/</code>: that path belongs to Wavlake’s older site.</p>
+<h2 id="profiles-kind-0"><a href="#profiles-kind-0">Profiles (kind 0)</a></h2>
+<p>A profile is a standard NIP-01 kind 0 event: replaceable, its <code>content</code> a JSON object. Wavlake’s apps always write it to <code>wss://relay.wavlake.com</code>. They read it from there, and may also read other public relays, taking the newest signed copy (on a tie of <code>created_at</code>, the lower event id).</p>
+<h3 id="fields-wavlake-writes"><a href="#fields-wavlake-writes">Fields Wavlake writes</a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Meaning on Wavlake</th></tr></thead><tbody><tr><td><code>name</code></td><td>The name shown. Wavlake writes the same value to <code>display_name</code>. Wavlake’s apps cut a name past 128 characters when they show it.</td></tr><tr><td><code>display_name</code></td><td>Same as <code>name</code> when Wavlake wrote it. Profiles other apps wrote may carry two different values: Wavlake’s apps show <code>name</code>, and fall back to <code>display_name</code> only when <code>name</code> is missing or blank.</td></tr><tr><td><code>about</code></td><td>The bio. Wavlake’s apps cut it past 512 characters when they show it.</td></tr><tr><td><code>picture</code>, <code>banner</code></td><td>Image URLs.</td></tr><tr><td><code>website</code></td><td>A link.</td></tr><tr><td><code>nip05</code></td><td>The person’s name, as <code>&#x3C;name>@wavlake.com</code> when it is a Wavlake name (see <a href="#names">Names</a>).</td></tr><tr><td><code>lud16</code></td><td>The Lightning address tips go to (see <a href="#tips-nip-57">Tips</a>).</td></tr></tbody></table>
+<p>Wavlake keeps every other key and every tag already on the profile (for example NIP-39 identity tags another app wrote). A field the person clears is removed from the object, never written as an empty string. A profile with no fields written over one that has some is refused by Wavlake’s apps.</p>
+<h3 id="example"><a href="#example">Example</a></h3>
+<p>A synthetic artist profile. The <code>nip05</code> and <code>lud16</code> values use <code>example.com</code>; on Wavlake they would read <code>&#x3C;name>@wavlake.com</code>:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "kind"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">0</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "pubkey"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "created_at"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1764547200</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "tags"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [],</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "content"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"{\"name\":\"Synth Explorer\",\"display_name\":\"Synth Explorer\",\"about\":\"Synthwave from a small studio by the sea.\",\"picture\":\"https://media.example.com/synth-explorer.jpg\",\"banner\":\"https://media.example.com/synth-explorer-banner.jpg\",\"website\":\"https://synthexplorer.example.com\",\"nip05\":\"synthexplorer@example.com\",\"lud16\":\"synthexplorer@example.com\"}"</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span></code></pre>
+<p>Every example on this site is an unsigned template: it has no <code>id</code> or <code>sig</code>, so nothing about it verifies until you sign it with your own key.</p>
+<h3 id="reading-a-profile"><a href="#reading-a-profile">Reading a profile</a></h3>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">0</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;person-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p>Take the newest event. A read that failed, timed out or was refused is not “no profile”. Wavlake’s web app has a page for a person at <code>https://wavlake.com/profile/</code> followed by their hex key or <code>npub</code>, but it opens only for a visitor who is signed in to Wavlake, so it is not a link to hand to everyone.</p>
+<h3 id="writing-a-profile"><a href="#writing-a-profile">Writing a profile</a></h3>
+<p>A kind 0 replaces the whole profile, so a write that names only the changed field deletes all the others. Read the newest profile first (and wait until the relay has finished answering), change only the fields the person changed, keep every other key and tag, and publish the whole object. Include <code>wss://relay.wavlake.com</code> among the relays you send it to: Wavlake reads a person’s tip address there first.</p>
+<h2 id="names"><a href="#names">Names</a></h2>
+<p>A Wavlake name is a short lowercase handle: 1 to 40 characters from <code>a-z</code>, <code>0-9</code>, <code>_</code> and <code>-</code>, starting and ending with a letter or digit. The same string is the person’s NIP-05 name, a page address (<code>https://wavlake.com/</code> followed by the name) and a Lightning address. Names can be renamed and given up, and a name that is given up can later be taken by someone else.</p>
+<p>When a person takes a Wavlake name, Wavlake’s apps put <code>&#x3C;name>@wavlake.com</code> in their profile’s <code>nip05</code>, unless the profile already shows a name from somewhere else; that one stays until the person replaces it.</p>
+<h3 id="nip-05-at-wavlakecom"><a href="#nip-05-at-wavlakecom">NIP-05 at wavlake.com</a></h3>
+<p>Ask the standard NIP-05 address, <code>https://wavlake.com/.well-known/nostr.json?name=&#x3C;name></code>, with a GET. The answer is the standard NIP-05 document:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="jsonc"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "names"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: { </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;name>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;64-hex pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> },</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "relays"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: { </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;64-hex pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"wss://relay.wavlake.com"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span></code></pre>
+<ul>
+<li>The name is matched in lowercase, and the key in <code>names</code> is the lowercase name: asking for <code>Synth</code> answers under <code>synth</code>. Lowercase the local part before you ask and before you compare.</li>
+<li>A name nobody holds answers <code>200</code> with empty <code>names</code> and <code>relays</code>. So does a request with no <code>name</code>: the directory is never listed.</li>
+<li>A channel’s name answers with empty maps too. A channel has no key of its own and no NIP-05; read a channel from the relay instead.</li>
+<li>A lookup that failed on Wavlake’s side also answers with empty maps, almost always with <code>200</code> (rarely <code>500</code>). Treat empty as “not confirmed”, never as proof that the name is free.</li>
+<li><code>relays</code> lists relays for the key; read it rather than assuming its contents. It can be empty.</li>
+<li><code>_</code> (<code>_@wavlake.com</code>, shown as plain <code>wavlake.com</code>) is Wavlake’s official public account; it answers with the production relay, <code>wss://relay.wavlake.com</code>, in <code>relays</code>. <code>_</code> does not follow the name pattern above, so it answers from a fixed map, never the API.</li>
+<li>Two names carried over from Wavlake’s older site (<code>music</code> and <code>tickets</code>) still answer, with an empty <code>relays</code>.</li>
+</ul>
+<h3 id="resolving-a-name-with-the-api"><a href="#resolving-a-name-with-the-api">Resolving a name with the API</a></h3>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="http"><code><span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">GET</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> https://stream.wavlake.com/api/v1/nip05/resolve</span></span></code></pre>
+<p>Pass the name as the query parameter <code>username</code>. This tells a client what a name points at, including channels:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="jsonc"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "success"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">true</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "data"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: {</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">    "pubkey"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;64-hex pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">    "type"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"personal"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,            </span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// "personal", "community" (a channel), or "artist" (older names)</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">    "communityId"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;32-hex id>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,  </span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// only when type is "community": the channel id</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">    "pointsToCommunityId"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;32-hex id>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// optional: this person's page opens that channel</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">    "canonicalAccountName"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;name>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,     </span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// optional, channels only: the owner's name this channel's address redirects to</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">    "redirectedFrom"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;old-name>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,       </span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// only when the name asked for was a channel's old name</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">    "username"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;name>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,          </span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// the name this answer belongs to</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">    "relays"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: []</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">  },</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "timestamp"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;RFC 3339 time>"</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span></code></pre>
+<ul>
+<li><code>404</code> with <code>NOT_FOUND</code>: no such name.</li>
+<li><code>400</code> with <code>INVALID_REQUEST</code>: no <code>username</code> given. <code>400</code> with <code>INVALID_VALUE</code>: not a valid name.</li>
+<li><code>500</code> with <code>DATABASE_ERROR</code>: the lookup failed on Wavlake’s side. Retry later; it says nothing about the name.</li>
+<li>For a channel, <code>pubkey</code> is a registration record, not proof of ownership. Read who owns the channel from the relay (the relay-signed member list): see <a href="/protocol/channels/#where-to-read-a-channel">where to read a channel</a>.</li>
+</ul>
+<h3 id="lightning-addresses"><a href="#lightning-addresses">Lightning addresses</a></h3>
+<p><code>&#x3C;name>@wavlake.com</code> is a standard LUD-16 Lightning address, so its pay endpoint is <code>https://wavlake.com/.well-known/lnurlp/&#x3C;name></code>, asked with a GET. Whether it can be paid depends on its holder. An address that cannot be paid answers <code>200</code> with an LNURL error body (<code>{"status":"ERROR","reason":"..."}</code>), as LUD-06 says. For tips, read <code>allowsNostr</code> and <code>nostrPubkey</code> from this answer as NIP-57 describes.</p>
+<h2 id="following-people-kind-3"><a href="#following-people-kind-3">Following people (kind 3)</a></h2>
+<p>Follows are a standard NIP-02 contact list: one <code>["p", "&#x3C;pubkey>", "&#x3C;relay-hint>"]</code> tag per person followed. Wavlake’s apps read and write it on <code>wss://relay.wavlake.com</code> only. Every app a person uses shares this one event, so Wavlake writes it as a merge over a finished read: it adds or removes one <code>p</code> tag, keeps every other tag (relay hints and petnames from other apps included) and keeps <code>content</code> as it was. A new entry carries the hint <code>wss://relay.wavlake.com</code>; an existing entry is never rewritten.</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">3</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;person-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p><a href="/protocol/examples/lists-and-social/follow-list.json">A follow list</a> with two entries. Following a channel is a different event (kind 10009): see <a href="/protocol/channels/#joining-following-and-leaving">joining, following and leaving</a>.</p>
+<h2 id="tips-nip-57"><a href="#tips-nip-57">Tips (NIP-57)</a></h2>
+<p>A tip on Wavlake is an ordinary NIP-57 zap. There is nothing Wavlake-specific to the payment: any NIP-57 client can tip a Wavlake artist, and Wavlake takes no part of a tip.</p>
+<h3 id="who-gets-paid"><a href="#who-gets-paid">Who gets paid</a></h3>
+<p>The tip goes to the <code>lud16</code> on the newest kind 0 profile signed by the <strong>signer</strong>: the key that signed the release or track; for a channel, the channel’s owner; for a comment, its author. Never take a Lightning address from anywhere else (a channel’s description, a copy kept by an app, a credit on a track). Wavlake keeps no record of tip addresses: it reads the address from the signed profile. Wavlake’s tip sheet reads it fresh each time it opens; the endpoint below may answer from a cache a few minutes old.</p>
+<p>To ask Wavlake whether someone can be tipped right now:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="http"><code><span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">GET</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> https://stream.wavlake.com/api/v1/creators/{pubkey}/destination</span></span></code></pre>
+<p><code>{pubkey}</code> is 64 lowercase hex. A payable person answers <code>200</code>:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="jsonc"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "success"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">true</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "data"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: {</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">    "address"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;name>@wavlake.com"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,  </span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// the lud16 on the person's newest profile</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">    "min_sendable_msat"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1000</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,        </span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// the address's own advertised range;</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">    "max_sendable_msat"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">100000000</span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">    // Wavlake adds no limits of its own</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">  },</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "timestamp"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;RFC 3339 time>"</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span></code></pre>
+<p>Every reason a person cannot be tipped (no profile, no address, an address that does not answer, a malformed key) answers <code>404</code> with <code>DESTINATION_NOT_FOUND</code>. The endpoint is rate limited per caller address and answers <code>429</code> with <code>RATE_LIMITED</code> past the limit. It answers whether to show a tip button; build the invoice from a fresh read of the profile and the pay endpoint, never from this answer.</p>
+<h3 id="the-tip-request-kind-9734"><a href="#the-tip-request-kind-9734">The tip request (kind 9734)</a></h3>
+<p>The request is signed and sent to the payee’s pay endpoint callback, as NIP-57 says. It is never published to a relay.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tag</th><th>Required</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>relays</code></td><td>required</td><td>Relay URLs</td><td>Where the receipt is published. Wavlake’s apps put <code>wss://relay.wavlake.com</code> first, then the tipper’s own write relays (only <code>wss://relay.wavlake.com</code> for an anonymous tip).</td></tr><tr><td><code>amount</code></td><td>recommended; Wavlake always writes it</td><td>Millisats, as a string</td><td>The amount. When present, it must match the invoice. A reader must accept a request without it, as NIP-57 allows.</td></tr><tr><td><code>lnurl</code></td><td>recommended; Wavlake always writes it</td><td>The payee’s bech32 <code>lnurl</code></td><td>The pay endpoint.</td></tr><tr><td><code>p</code></td><td>required, exactly one</td><td>The payee’s hex key</td><td>Who is tipped.</td></tr><tr><td><code>a</code></td><td>optional</td><td>A release: <code>34139:&#x3C;pubkey>:&#x3C;d-tag></code>. A channel: <code>39000:&#x3C;relay-pubkey>:&#x3C;channel-id></code>. A track: the track’s <code>36787:&#x3C;pubkey>:&#x3C;d-tag></code> first, then its release’s when known.</td><td>What the tip is for.</td></tr><tr><td><code>e</code>, <code>k</code></td><td>optional, together</td><td><code>e</code>: a comment’s event id. <code>k</code>: <code>1111</code>.</td><td>A tip on a comment, paid to the comment’s author. A request with no <code>a</code> and no <code>e</code> is a tip to the person.</td></tr><tr><td><code>anon</code></td><td>optional</td><td>No value</td><td>An anonymous tip. Wavlake signs one with a fresh one-time key.</td></tr><tr><td><code>timestamp</code></td><td>optional</td><td>Whole seconds into the track, 0 to 21600</td><td>The moment of the track the tip was made at (track tips only).</td></tr></tbody></table>
+<p><code>content</code> is the tipper’s optional public note, as in any NIP-57 request. Wavlake’s apps show the notes left with tips on a song among that song’s comments, with no amount, and a note with a <code>timestamp</code> also at that moment on the player’s timeline. A tip is never for a playlist: Wavlake’s apps read an <code>a</code> naming a kind 34139 as a release. In a channel’s address, <code>&#x3C;relay-pubkey></code> is the relay’s own key, which its NIP-11 document gives as <code>self</code>: see <a href="/protocol/relay/#the-relay-information-document">the relay information document</a>.</p>
+<p>A tip for a release, with a note, as any NIP-57 app may send it:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "kind"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">9734</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "pubkey"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "created_at"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1764547200</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "tags"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"relays"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"wss://relay.wavlake.com"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"wss://relay.example.com"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"amount"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"21000"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"lnurl"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"lnurl1dp68gurn8ghj7etcv9khqmr99e3k7mf09emk2mrv944kummhdchkcmn4wfk8qtmn09h8g6r90pcxcmmjv4eqw4v6c8"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"p"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"a"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"34139:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:1e2d3c4b-5a69-4788-9a6b-5c4d3e2f1a10"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">]</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">  ],</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "content"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Love this record."</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span></code></pre>
+<p>Two more: <a href="/protocol/examples/lists-and-social/tip-request-track.json">a tip for a track</a>, which names the track and then its release and carries a <code>timestamp</code>, and <a href="/protocol/examples/lists-and-social/tip-request-channel.json">an anonymous tip for a channel</a>. The anonymous example uses a placeholder key; a real anonymous request is signed by a key made for that one request and then forgotten.</p>
+<h3 id="receipts-kind-9735"><a href="#receipts-kind-9735">Receipts (kind 9735)</a></h3>
+<p>The payee’s address server publishes the receipt. For <code>&#x3C;name>@wavlake.com</code> addresses that is one of Wavlake’s own servers, so Wavlake can see those tips. A receipt is not guaranteed: an address server may publish none, or publish it late or to other relays, so “no 9735” never means “no tip”. Count a receipt as a tip only when all of these hold:</p>
+<ul>
+<li>it is signed, validly, by the <code>nostrPubkey</code> the payee’s pay endpoint advertises (anyone can publish a receipt);</li>
+<li>it has exactly one <code>p</code>, the payee;</li>
+<li>its <code>description</code> is a valid signed kind 9734 whose one <code>p</code> is the same payee;</li>
+<li>its <code>bolt11</code> invoice’s description hash is the SHA-256 of that <code>description</code>, and its amount equals the request’s <code>amount</code> when one is given;</li>
+<li>its <code>P</code>, when present, is the request’s author.</li>
+</ul>
+<p>What the tip was for, the note and the <code>timestamp</code> come from the request inside <code>description</code>, which the tipper signed, never from the receipt’s own tags. Take an <code>a</code> only when it names one of the payee’s own releases or tracks, or a channel the payee owns, and an <code>e</code> only when it names a comment the payee wrote. Tips sent to a channel before channels became plain NIP-29 groups name it <code>30445:&#x3C;owner-pubkey>:&#x3C;channel-id></code> instead of its group address: read both forms as that channel.</p>
+<p>Every tip to a person. <code>&#x3C;address-server-pubkey></code> is the <code>nostrPubkey</code> from the payee’s pay endpoint:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">9735</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;address-server-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#p"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;payee-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"limit"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">100</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> }</span></span></code></pre>
+<p>The relay answers at most 100 events per filter (the <code>max_limit</code> in <a href="/protocol/relay/#the-relay-information-document">the relay information document</a>), so page backwards with <code>until</code>, as <a href="/protocol/relay/#paging">the relay page</a> says.</p>
+<p>Receipts whose own tags name a release or a track. An address server may copy only the request’s first <code>a</code> into the receipt, and a track tip names the track first, so a release’s filter finds tips for the release itself but can miss the tips for its tracks. Ask for each track’s coordinate too, or read every tip to the person and sort them by the request inside <code>description</code>:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">9735</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;address-server-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#a"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"34139:&#x3C;artist-pubkey>:&#x3C;release-d-tag>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">9735</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;address-server-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#a"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"36787:&#x3C;artist-pubkey>:&#x3C;track-d-tag>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p>Wavlake’s apps show who tipped and, for a song, the note, never how much. That is Wavlake’s choice for its own screens, not part of the protocol. A tip receipt (9735) is not a play receipt: plays settle as kind 9444, on <a href="/protocol/receipts/">settlement receipts</a>.</p>
+<h2 id="the-verified-check-nip-58"><a href="#the-verified-check-nip-58">The verified check (NIP-58)</a></h2>
+<p>Wavlake shows a verified check beside the account that holds a well-known artist’s name, or that Wavlake staff verified by hand as an artist. It is a standard NIP-58 badge, published on <code>wss://relay.wavlake.com</code> only by Wavlake’s badge key, <code>51d3e6b66dd1a872c174cafcbac2536ceaf474832706a03762c4d953609aaf67</code> (hex). A check means Wavlake confirmed the account is run by that artist or their team; it is not an endorsement.</p>
+<ul>
+<li><strong>Definition (kind 30009):</strong> one per artist. <code>d</code> is <code>verified-</code> followed by a UUID for an artist on Wavlake’s reserved list, or <code>verified-account-</code> followed by the account’s hex key for an artist staff verified by hand; <code>name</code> is the artist’s name; <code>description</code> says what the check means; <code>alt</code> is NIP-31 text. Three tags are not always there: <code>image</code> (the check image, <code>1024x1024</code>); <code>variant</code> (Wavlake’s own tag, any number), another name of the same artist that the check may also show beside; and <code>handle</code> (Wavlake’s own tag), the account name a reserved artist’s name was released as, which the check no longer uses. See <a href="/protocol/examples/lists-and-social/verified-badge-definition.json">a definition</a>.</li>
+<li><strong>Award (kind 8):</strong> one per grant of an artist’s name, or per verification staff gave, so an account that holds two artists’ names has two awards. Exactly one <code>a</code>, naming the definition, and one <code>p</code>, the account, each with the relay hint <code>wss://relay.wavlake.com</code>. See <a href="/protocol/examples/lists-and-social/verified-badge-award.json">an award</a>.</li>
+<li><strong>Removal:</strong> Wavlake deletes the award with a NIP-09 kind 5 that names it by <code>e</code> (never the definition’s <code>a</code>) and carries <code>["k", "8"]</code>. A deleted award means no check. A deleted award cannot come back: if the same grant is owed a check again, Wavlake publishes a new award with a new id.</li>
+<li>Wavlake never publishes a person’s profile badges list (kind 10008). Other apps show the check only if the person adds it there.</li>
+</ul>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">8</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;wavlake-badge-issuer-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#p"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;person-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p>Trust an award, a definition and a removal only when Wavlake’s badge key above signed it, and an award only when its <code>a</code> names a definition the same key signed. The relay accepts badges from any key, so a badge from any other key is not Wavlake’s check. Show the check only beside a name of the awarded account (its profile name, or the name of a channel it owns) that matches the definition’s <code>name</code> or one of its <code>variant</code>s, each reduced the same way: accents and other marks dropped, lowercase, <code>&#x26;</code> read as <code>and</code>, only letters and digits kept. Nothing closer than an exact match counts, and a channel’s web address plays no part.</p>
+<h2 id="show-dates-kind-31922"><a href="#show-dates-kind-31922">Show dates (kind 31922)</a></h2>
+<p>A channel’s upcoming shows are NIP-52 date-based calendar events, signed by the channel’s owner and homed on the channel with an <code>h</code> tag. Wavlake’s channel editor writes them and keeps at most 50 per channel.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tag</th><th>Required</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>d</code></td><td>required</td><td>Wavlake writes <code>show-</code> then the date and a slug of the venue; a show whose date or venue is still to come gets <code>tbd</code> there and a random four-character suffix; a new show that would land on an existing id gets <code>-2</code>, <code>-3</code> and so on</td><td>The show’s id. Kept on every edit. Treat it as opaque: never parse a date or venue out of it.</td></tr><tr><td><code>start</code></td><td>required</td><td><code>YYYY-MM-DD</code>, or <code>9999-12-31</code> for a date still to come</td><td>The date.</td></tr><tr><td><code>title</code></td><td>required</td><td>Plain text, for example the channel’s name “at” the venue; ends <code>(TBD)</code> when the date is still to come</td><td>The show’s title.</td></tr><tr><td><code>alt</code></td><td>optional</td><td><code>Live show: &#x3C;title></code></td><td>NIP-31 fallback text.</td></tr><tr><td><code>location</code></td><td>optional</td><td><code>&#x3C;venue>, &#x3C;city></code>; a city alone is written <code>, &#x3C;city></code></td><td>Where. Split on the first comma.</td></tr><tr><td><code>r</code></td><td>optional</td><td>An <code>https</code> URL</td><td>Where to buy tickets.</td></tr><tr><td><code>t</code></td><td>optional</td><td><code>tbd</code></td><td>Present when the date is still to come.</td></tr><tr><td><code>h</code></td><td>required on Wavlake</td><td>The channel id (32 lowercase hex)</td><td>The channel the show belongs to.</td></tr></tbody></table>
+<p><code>content</code> is optional detail text (500 characters at most in Wavlake’s editor).</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "kind"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">31922</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "pubkey"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "created_at"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1764547200</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "tags"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"show-2026-03-14-the-blue-room"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"start"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"2026-03-14"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"title"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Synth Explorer at The Blue Room"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"alt"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Live show: Synth Explorer at The Blue Room"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"location"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"The Blue Room, Springfield"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"r"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"https://tickets.example.com/synth-explorer-blue-room"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"h"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"a1b2c3d4e5f60718293a4b5c6d7e8f90"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">]</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">  ],</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "content"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Doors at eight. All ages."</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span></code></pre>
+<p>See also <a href="/protocol/examples/lists-and-social/show-date-to-come.json">a show whose date is still to come</a>.</p>
+<p>Read a channel’s shows by its owner <strong>and</strong> its id. The relay does not check who signs a show that carries an <code>h</code>, so a filter without <code>authors</code> can return anyone’s:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">31922</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;channel-owner-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#h"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;channel-id>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p>Take the newest event per <code>d</code> tag, check each one’s <code>h</code> and author again, and drop shows the owner deleted (a kind 5 naming <code>31922:&#x3C;owner-pubkey>:&#x3C;d-tag></code>). Read who owns the channel from the relay first: see <a href="/protocol/channels/#where-to-read-a-channel">where to read a channel</a>.</p>
+<h2 id="now-playing-kind-30315"><a href="#now-playing-kind-30315">Now playing (kind 30315)</a></h2>
+<p>A person can turn on “Share what you’re playing” in their settings. It is off unless they do. While it is on and a song plays, Wavlake publishes their NIP-38 status in the <code>music</code> slot:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "kind"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">30315</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "content"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Intergalactic - Ana Beat"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "tags"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"music"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"r"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"https://wavlake.com/&#x3C;song address>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"a"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"36787:&#x3C;artist-pubkey>:&#x3C;song d-tag>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"wss://relay.wavlake.com"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"expiration"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;unix time the song ends>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">]</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">  ]</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span></code></pre>
+<p><code>a</code> names the song event and <code>r</code> its page. <code>expiration</code> (NIP-40) is when the song would end, so a status nobody cleared stops showing by itself. A pause, a stop or the setting turned off publishes the same address with empty <code>content</code>, which NIP-38 reads as no status. A song whose length is unknown is said for ten minutes at a time. Watching a live stream uses the same slot (below), so check <code>r</code> before you show a song. Wavlake does not publish listening history (scrobbles).</p>
+<h2 id="live-streams-chat-and-statuses"><a href="#live-streams-chat-and-statuses">Live streams, chat and statuses</a></h2>
+<p>Wavlake has built live streaming but has not switched it on in its apps: Wavlake’s API runs streams only for artists it invites, and Wavlake’s apps do not show them. The events it would use are NIP-53 live events (kind 30311) and their chat (kind 1311), NIP-52 time-based calendar events for a scheduled stream (kind 31923), an opt-in NIP-38 status while watching a stream (kind 30315), NIP-51 mute lists and NIP-56 reports for the chat. Do not build on Wavlake’s use of them. The watching status, if it is switched on, would use <code>["d", "music"]</code>, the NIP-38 music slot, with an <code>r</code> tag naming the stream: a client that reads that slot as “now playing” should check <code>r</code> before it shows a song.</p>
+<h2 id="mistakes-clients-make"><a href="#mistakes-clients-make">Mistakes clients make</a></h2>
+<ul>
+<li><strong>Writing part of a profile.</strong> A kind 0 with only the changed field erases the rest, payment address included. Merge onto the newest copy.</li>
+<li><strong>Treating a failed read as empty.</strong> A timeout or a refusal is not “no profile”, “no follows” or “no shows”. Never write over data you could not read.</li>
+<li><strong>Taking a tip address from the wrong place.</strong> Only the signer’s own newest kind 0 names where their tips go.</li>
+<li><strong>Counting unchecked receipts.</strong> Validate every 9735 against the payee’s advertised <code>nostrPubkey</code>, the embedded request and the invoice.</li>
+<li><strong>Trusting a receipt’s own <code>a</code>, or its absence.</strong> The request inside <code>description</code> says what the tip was for, and a missing receipt does not mean no tip was paid.</li>
+<li><strong>Reading one page and stopping.</strong> The relay returns at most 100 events per filter; page with <code>until</code>.</li>
+<li><strong>Treating empty NIP-05 maps as “name is free”.</strong> They also mean the lookup failed.</li>
+<li><strong>Comparing NIP-05 names case-sensitively.</strong> Wavlake answers under the lowercase name.</li>
+<li><strong>Taking a name’s <code>pubkey</code> as a channel’s owner.</strong> Read the owner from the relay-signed channel state.</li>
+<li><strong>Reading shows without the owner’s key.</strong> Anyone can sign a 31922 with a channel’s <code>h</code>.</li>
+<li><strong>Showing a verified check from any key.</strong> Only Wavlake’s badge key counts, and only beside a name that matches the definition’s <code>name</code> or a <code>variant</code>.</li>
+<li><strong>Calling <code>wavlake.com/api/v1/</code>.</strong> Wavlake’s API answers at <code>https://stream.wavlake.com/api/v1/</code>.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="pager-previous" href="/protocol/lists/" rel="prev"><span>Previous</span>Library sets and playlists</a><a class="pager-next" href="/protocol/kinds/" rel="next"><span>Next</span>Every kind Wavlake uses</a></nav></main><div class="frame-contents"><nav aria-label="On this page"><p class="contents-label">On this page</p><ul class="contents"><li class="depth-2"><a href="#at-a-glance">At a glance</a></li><li class="depth-2"><a href="#profiles-kind-0">Profiles (kind 0)</a></li><li class="depth-3"><a href="#fields-wavlake-writes">Fields Wavlake writes</a></li><li class="depth-3"><a href="#example">Example</a></li><li class="depth-3"><a href="#reading-a-profile">Reading a profile</a></li><li class="depth-3"><a href="#writing-a-profile">Writing a profile</a></li><li class="depth-2"><a href="#names">Names</a></li><li class="depth-3"><a href="#nip-05-at-wavlakecom">NIP-05 at wavlake.com</a></li><li class="depth-3"><a href="#resolving-a-name-with-the-api">Resolving a name with the API</a></li><li class="depth-3"><a href="#lightning-addresses">Lightning addresses</a></li><li class="depth-2"><a href="#following-people-kind-3">Following people (kind 3)</a></li><li class="depth-2"><a href="#tips-nip-57">Tips (NIP-57)</a></li><li class="depth-3"><a href="#who-gets-paid">Who gets paid</a></li><li class="depth-3"><a href="#the-tip-request-kind-9734">The tip request (kind 9734)</a></li><li class="depth-3"><a href="#receipts-kind-9735">Receipts (kind 9735)</a></li><li class="depth-2"><a href="#the-verified-check-nip-58">The verified check (NIP-58)</a></li><li class="depth-2"><a href="#show-dates-kind-31922">Show dates (kind 31922)</a></li><li class="depth-2"><a href="#now-playing-kind-30315">Now playing (kind 30315)</a></li><li class="depth-2"><a href="#live-streams-chat-and-statuses">Live streams, chat and statuses</a></li><li class="depth-2"><a href="#mistakes-clients-make">Mistakes clients make</a></li></ul></nav></div></div><script type="module">var e=document.documentElement;function t(){let t=document.querySelector(`[data-theme-toggle]`);if(!t)return;let n=()=>{let n=e.dataset.theme===`light`;t.setAttribute(`aria-label`,(n?t.dataset.toDark:t.dataset.toLight)??``)};n(),t.addEventListener(`click`,()=>{let t=e.dataset.theme===`light`?`dark`:`light`;t===`light`?e.dataset.theme=`light`:delete e.dataset.theme;try{localStorage.setItem(`wavlake-dev-theme`,t)}catch{}n()})}function n(){let e=document.querySelector(`#search-panel`),t=e?.querySelector(`[data-search-input]`),n=e?.querySelector(`[data-search-empty]`);if(!e||!t||!n)return;let r=[...e.querySelectorAll(`[data-search-item]`)],i=document.querySelector(`[data-other-hint]`);i&&!/mac|iphone|ipad/i.test(navigator.userAgent)&&(i.textContent=i.dataset.otherHint??``),document.addEventListener(`keydown`,t=>{(t.metaKey||t.ctrlKey)&&t.key.toLowerCase()===`k`&&(t.preventDefault(),e.togglePopover())}),e.addEventListener(`toggle`,e=>{e.newState===`open`&&t.focus()}),t.addEventListener(`input`,()=>{let e=t.value.trim().toLowerCase(),i=0;for(let t of r){let n=(t.dataset.searchItem??``).includes(e);t.hidden=!n,n&&(i+=1)}n.hidden=i>0}),t.addEventListener(`keydown`,e=>{e.key===`Enter`&&(e.preventDefault(),r.find(e=>!e.hidden)?.querySelector(`a`)?.click())})}async function r(e){let t=fetch(e).then(e=>{if(!e.ok)throw Error(String(e.status));return e.text()});if(typeof ClipboardItem==`function`&&navigator.clipboard?.write){let e=t.then(e=>new Blob([e],{type:`text/plain`}));await navigator.clipboard.write([new ClipboardItem({"text/plain":e})])}else await navigator.clipboard.writeText(await t)}function i(){for(let e of document.querySelectorAll(`[data-markdown]`)){let t=e.parentElement?.querySelector(`[data-copy-status]`);e.addEventListener(`click`,()=>{r(e.dataset.markdown??``).then(()=>{t&&(t.textContent=e.dataset.copied??``)},()=>{t&&(t.textContent=e.dataset.failed??``)})})}}t(),n(),i();</script></body></html>

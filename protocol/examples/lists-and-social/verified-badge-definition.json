@@ -1,0 +1,14 @@
+{
+  "kind": 30009,
+  "pubkey": "e493dbf1c10d80f3581e4904930b1404cc6c13900ee0758474fa94abe8c4cd13",
+  "created_at": 1764547200,
+  "tags": [
+    ["d", "verified-4d3c2b1a-0f9e-4d8c-b7a6-958473625140"],
+    ["name", "Synth Explorer"],
+    ["description", "Verified artist. Wavlake confirmed this account is run by Synth Explorer or their team. It doesn't mean Wavlake endorses them."],
+    ["image", "https://wavlake.com/badges/verified-artist.png", "1024x1024"],
+    ["handle", "synthexplorer"],
+    ["alt", "Verified artist check: Synth Explorer"]
+  ],
+  "content": ""
+}

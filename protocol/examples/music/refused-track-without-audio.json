@@ -1,0 +1,20 @@
+{
+  "kind": 36787,
+  "pubkey": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+  "created_at": 1764547200,
+  "tags": [
+    ["d", "e1f2a3b4-c5d6-4e7f-8a9b-0c1d2e3f4a5c"],
+    ["title", "Unfinished Demo"],
+    ["a", "34139:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:4b1e6f0a-2c3d-4e5f-8a9b-0c1d2e3f4a5b"],
+    ["access_mode", "free"],
+    ["url", "https://stream.wavlake.com/v1/audio/e1f2a3b4-c5d6-4e7f-8a9b-0c1d2e3f4a5c"],
+    ["format", "mp3"],
+    ["t", "music"],
+    ["artist", "Synth Explorer"],
+    ["alt", "Music track: Unfinished Demo by Synth Explorer"],
+    ["i", "podcast:item:guid:43c810b2-8753-5f9a-8fa2-dbf3f01bf998"],
+    ["k", "podcast:item:guid"],
+    ["client", "wavlake"]
+  ],
+  "content": ""
+}

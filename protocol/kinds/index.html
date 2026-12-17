@@ -1,0 +1,1111 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Every kind Wavlake uses | Wavlake developers</title><meta name="description" content="Each Nostr event kind Wavlake reads or writes, with its status, who signs it and the document that specifies it."><link rel="canonical" href="https://dev.wavlake.com/protocol/kinds/"><link rel="alternate" type="text/markdown" href="/protocol/kinds.md"><link rel="llms-txt" href="/llms.txt"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#000000"><script>
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('wavlake-dev-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch {
+        /* No storage: stay on the default theme. */
+      }
+    </script><link rel="stylesheet" href="/_astro/Base.C6kOuaXw.css"></head><body><a class="skip" href="#content">Skip to content</a><header class="top"><a class="brand" href="/"><img src="/wavlake-icon-128.png" alt="Wavlake" width="28" height="28"><span>Wavlake developers</span></a><div class="top-tools"><button class="search-button" type="button" popovertarget="search-panel"><span>Search</span><kbd class="js-only" data-other-hint="Ctrl K">⌘K</kbd></button><button class="theme-button js-only" type="button" aria-label="Switch to light theme" data-theme-toggle data-to-light="Switch to light theme" data-to-dark="Switch to dark theme"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"></path></svg></button></div><div id="search-panel" class="search" popover role="dialog" aria-label="Search this site"><input class="search-input js-only" type="search" placeholder="Find a page" aria-label="Search this site" autocomplete="off" data-search-input><ul class="search-list"><li data-search-item="build on wavlake wavlake is a music platform on nostr. its catalog is open events on its relay, and its http api publishes music, charges for a play and runs accounts. these docs are for people and the coding agents they work with."><a href="/"><span class="search-title">Build on Wavlake</span><span class="search-summary">Wavlake is a music platform on Nostr. Its catalog is open events on its relay, and its HTTP API publishes music, charges for a play and runs accounts. These docs are for people and the coding agents they work with.</span></a></li><li data-search-item="quickstart fetch a track from the relay and play it, in three steps."><a href="/quickstart/"><span class="search-title">Quickstart</span><span class="search-summary">Fetch a track from the relay and play it, in three steps.</span></a></li><li data-search-item="the wavlake protocol what wavlake publishes as open nostr events, on which relay, the order to read these pages in, and where the machine-readable files are."><a href="/protocol/"><span class="search-title">The Wavlake protocol</span><span class="search-summary">What Wavlake publishes as open Nostr events, on which relay, the order to read these pages in, and where the machine-readable files are.</span></a></li><li data-search-item="build a client on wavlake how a player, library tool or agent reads wavlake's catalog from its relay, plays and pays for tracks with signed requests, and reads tips and receipts."><a href="/protocol/guide/"><span class="search-title">Build a client on Wavlake</span><span class="search-summary">How a player, library tool or agent reads Wavlake&#39;s catalog from its relay, plays and pays for tracks with signed requests, and reads tips and receipts.</span></a></li><li data-search-item="music: tracks and releases tracks on kind 36787 and releases on kind 34139 with t=album: the tags, the track order, colon-safe coordinates and how to read them from wavlake's relay."><a href="/protocol/music/"><span class="search-title">Music: tracks and releases</span><span class="search-summary">Tracks on kind 36787 and releases on kind 34139 with t=album: the tags, the track order, colon-safe coordinates and how to read them from Wavlake&#39;s relay.</span></a></li><li data-search-item="paid media how a nostr event says its media file costs money, how any client plays the free sample, and how a client pays the host for the full file."><a href="/protocol/paid-media/"><span class="search-title">Paid media</span><span class="search-summary">How a Nostr event says its media file costs money, how any client plays the free sample, and how a client pays the host for the full file.</span></a></li><li data-search-item="spend contract v1 the http calls a client makes to play a paid wavlake track with the listener's own key: the 402, the signed debit, the full file, the free sample and the play confirm."><a href="/protocol/spend-contract-v1/"><span class="search-title">Spend contract v1</span><span class="search-summary">The HTTP calls a client makes to play a paid Wavlake track with the listener&#39;s own key: the 402, the signed debit, the full file, the free sample and the play confirm.</span></a></li><li data-search-item="settlement receipts kind 9444 is a host-signed public receipt for a play, a purchase or a distribution: who signs it, every tag, how to query it, and what it does not prove."><a href="/protocol/receipts/"><span class="search-title">Settlement receipts</span><span class="search-summary">Kind 9444 is a host-signed public receipt for a play, a purchase or a distribution: who signs it, every tag, how to query it, and what it does not prove.</span></a></li><li data-search-item="channels as nip-29 groups how a wavlake channel works as a plain nip-29 group: who signs each event, where to read it, its extra metadata, its catalog and its posts, comments, likes and follows."><a href="/protocol/channels/"><span class="search-title">Channels as NIP-29 groups</span><span class="search-summary">How a Wavlake channel works as a plain NIP-29 group: who signs each event, where to read it, its extra metadata, its catalog and its posts, comments, likes and follows.</span></a></li><li data-search-item="library sets and playlists how wavlake stores saved songs, saved releases, followed playlists and playlists as nip-51 sets and kind 34139 events."><a href="/protocol/lists/"><span class="search-title">Library sets and playlists</span><span class="search-summary">How Wavlake stores saved songs, saved releases, followed playlists and playlists as NIP-51 sets and kind 34139 events.</span></a></li><li data-search-item="profiles, tips and activity how wavlake uses profiles, names, follows, tips, the verified check and show dates, and which of them are live."><a href="/protocol/social/"><span class="search-title">Profiles, tips and activity</span><span class="search-summary">How Wavlake uses profiles, names, follows, tips, the verified check and show dates, and which of them are live.</span></a></li><li data-search-item="every kind wavlake uses each nostr event kind wavlake reads or writes, with its status, who signs it and the document that specifies it."><a href="/protocol/kinds/"><span class="search-title">Every kind Wavlake uses</span><span class="search-summary">Each Nostr event kind Wavlake reads or writes, with its status, who signs it and the document that specifies it.</span></a></li><li data-search-item="standard nips wavlake uses which standard nips wavlake uses, how, where it differs from the nip text, and the status of each."><a href="/protocol/standard-nips/"><span class="search-title">Standard NIPs Wavlake uses</span><span class="search-summary">Which standard NIPs Wavlake uses, how, where it differs from the NIP text, and the status of each.</span></a></li><li data-search-item="the wavlake relay what wss://relay.wavlake.com accepts from anyone, what only through wavlake's api, what it signs itself, and its exact refusal messages."><a href="/protocol/relay/"><span class="search-title">The Wavlake relay</span><span class="search-summary">What wss://relay.wavlake.com accepts from anyone, what only through Wavlake&#39;s API, what it signs itself, and its exact refusal messages.</span></a></li><li data-search-item="concepts keys, the catalog, credits, paid plays, purchases and tips, in a few lines each."><a href="/concepts/"><span class="search-title">Concepts</span><span class="search-summary">Keys, the catalog, credits, paid plays, purchases and tips, in a few lines each.</span></a></li><li data-search-item="api reference what wavlake's http api does, how to sign a request, and the openapi file."><a href="/api-reference/"><span class="search-title">API reference</span><span class="search-summary">What Wavlake&#39;s HTTP API does, how to sign a request, and the OpenAPI file.</span></a></li><li data-search-item="publishing music how an app publishes a track or a release that wavlake hosts, with one signed call."><a href="/guides/publishing-music/"><span class="search-title">Publishing music</span><span class="search-summary">How an app publishes a track or a release that Wavlake hosts, with one signed call.</span></a></li><li data-search-item="agents and mcp how a coding agent reads this site and works with wavlake."><a href="/agents-and-mcp/"><span class="search-title">Agents and MCP</span><span class="search-summary">How a coding agent reads this site and works with Wavlake.</span></a></li><li data-search-item="changelog what changed on this site."><a href="/changelog/"><span class="search-title">Changelog</span><span class="search-summary">What changed on this site.</span></a></li></ul><p class="search-empty" hidden data-search-empty>No page matches that.</p></div></header><div class="frame"><div class="frame-side"><nav aria-label="Sections"><ul class="side"><li><a href="/quickstart/">Quickstart</a></li><li><a href="/protocol/">Protocol</a><ul><li><a href="/protocol/guide/">Build a client on Wavlake</a></li><li><a href="/protocol/music/">Music: tracks and releases</a></li><li><a href="/protocol/paid-media/">Paid media</a></li><li><a href="/protocol/spend-contract-v1/">Spend contract v1</a></li><li><a href="/protocol/receipts/">Settlement receipts</a></li><li><a href="/protocol/channels/">Channels as NIP-29 groups</a></li><li><a href="/protocol/lists/">Library sets and playlists</a></li><li><a href="/protocol/social/">Profiles, tips and activity</a></li><li><a href="/protocol/kinds/" aria-current="page">Every kind Wavlake uses</a></li><li><a href="/protocol/standard-nips/">Standard NIPs Wavlake uses</a></li><li><a href="/protocol/relay/">The Wavlake relay</a></li></ul></li><li><a href="/concepts/">Concepts</a></li><li><a href="/api-reference/">API reference</a><ul><li><a href="/guides/publishing-music/">Publishing music</a></li></ul></li><li><a href="/agents-and-mcp/">Agents and MCP</a></li><li><a href="/changelog/">Changelog</a></li></ul></nav></div><main id="content" class="frame-main"><details class="fold"><summary>Menu</summary><nav aria-label="Sections"><ul class="side"><li><a href="/quickstart/">Quickstart</a></li><li><a href="/protocol/">Protocol</a><ul><li><a href="/protocol/guide/">Build a client on Wavlake</a></li><li><a href="/protocol/music/">Music: tracks and releases</a></li><li><a href="/protocol/paid-media/">Paid media</a></li><li><a href="/protocol/spend-contract-v1/">Spend contract v1</a></li><li><a href="/protocol/receipts/">Settlement receipts</a></li><li><a href="/protocol/channels/">Channels as NIP-29 groups</a></li><li><a href="/protocol/lists/">Library sets and playlists</a></li><li><a href="/protocol/social/">Profiles, tips and activity</a></li><li><a href="/protocol/kinds/" aria-current="page">Every kind Wavlake uses</a></li><li><a href="/protocol/standard-nips/">Standard NIPs Wavlake uses</a></li><li><a href="/protocol/relay/">The Wavlake relay</a></li></ul></li><li><a href="/concepts/">Concepts</a></li><li><a href="/api-reference/">API reference</a><ul><li><a href="/guides/publishing-music/">Publishing music</a></li></ul></li><li><a href="/agents-and-mcp/">Agents and MCP</a></li><li><a href="/changelog/">Changelog</a></li></ul></nav></details><header class="article-head"><h1>Every kind Wavlake uses</h1><p class="article-summary">Each Nostr event kind Wavlake reads or writes, with its status, who signs it and the document that specifies it.</p><div class="actions"><button class="action js-only" type="button" data-markdown="/protocol/kinds.md" data-copied="Copied" data-failed="Could not copy. Open the Markdown page instead.">Copy as Markdown</button><a class="action" href="/protocol/kinds.md">View Markdown</a><span class="action-status" role="status" data-copy-status></span></div></header><details class="fold"><summary>On this page</summary><nav aria-label="On this page"><ul class="contents"><li class="depth-2"><a href="#1-conventions">1. Conventions</a></li><li class="depth-2"><a href="#2-tracks-and-releases">2. Tracks and releases</a></li><li class="depth-2"><a href="#3-channels">3. Channels</a></li><li class="depth-2"><a href="#4-every-kind">4. Every kind</a></li><li class="depth-3"><a href="#41-music-channels-and-receipts">4.1 Music, channels and receipts</a></li><li class="depth-3"><a href="#42-channels">4.2 Channels</a></li><li class="depth-3"><a href="#43-people-libraries-and-settings">4.3 People, libraries and settings</a></li><li class="depth-3"><a href="#44-built-but-not-switched-on">4.4 Built but not switched on</a></li><li class="depth-3"><a href="#45-other-media-reserved">4.5 Other media (reserved)</a></li><li class="depth-3"><a href="#46-declared-and-not-in-use">4.6 Declared and not in use</a></li><li class="depth-3"><a href="#47-retired">4.7 Retired</a></li><li class="depth-2"><a href="#5-relay-rules">5. Relay rules</a></li><li class="depth-2"><a href="#6-reading-a-channels-music-start-to-finish">6. Reading a channel’s music, start to finish</a></li></ul></nav></details><article class="prose"><p>This page lists every event kind Wavlake reads or writes, with its status (live, built but not switched on, proposed, retiring, retired or not used), who signs it, and the document that specifies it. The same table is published as JSON at <code>https://dev.wavlake.com/protocol/kinds.json</code>. Wavlake reads and writes no kind that is not on this page; the retired table at the end lists the earlier kinds a client may still find on the relay.</p>
+<p>What an agent needs first:</p>
+<ul>
+<li><strong>Relay.</strong> Wavlake’s events are on <code>wss://relay.wavlake.com</code>. Its rules are on <a href="/protocol/relay/#accepted-from-anyone">the relay page</a>.</li>
+<li><strong>Music.</strong> A release is kind 34139 with <code>["t", "album"]</code>; its tracks are kind 36787, listed in order by the release’s <code>a</code> tags. <a href="#2-tracks-and-releases">Section 2</a>.</li>
+<li><strong>Channels.</strong> A channel is a NIP-29 group. Read it from the relay-signed kind 39000. <a href="#3-channels">Section 3</a>.</li>
+<li><strong>Receipts.</strong> Kind 9444, signed by Wavlake’s receipt key, records a settled play, purchase or distribution.</li>
+<li><strong>Wavlake’s keys.</strong> Trust an event that says it comes from Wavlake only when one of the keys
+in <a href="#1-conventions">section 1</a> signed it.</li>
+</ul>
+<h2 id="1-conventions"><a href="#1-conventions">1. Conventions</a></h2>
+<ul>
+<li><strong>Public keys</strong> are 64 lowercase hex characters.</li>
+<li><strong>Relay.</strong> Wavlake’s events are on <code>wss://relay.wavlake.com</code>. Search for people, channels,
+releases and songs is at <code>wss://search.wavlake.com</code> (NIP-50).</li>
+<li><strong>Wavlake’s keys.</strong> Where this page says an event is signed by one of Wavlake’s keys, trust
+it only from that key:
+<ul>
+<li>the relay key, <code>5627994f40275d3c603bd7517d7cbb2fc80e5418ee3edb204ee04ca50a3ff4c0</code>, which
+is also <code>self</code> in the relay’s information document: channel metadata (39000 to 39003), the
+relay’s answers to joins and leaves, and its deletions of a deleted channel’s metadata;</li>
+<li>the receipt key, <code>cb430f31576d3c6584e2b8684dbe6235e5f47c7679e0db296915d7b530e127e8</code>:
+settlement receipts (9444);</li>
+<li>the badge key, <code>51d3e6b66dd1a872c174cafcbac2536ceaf474832706a03762c4d953609aaf67</code>: the
+verified check (8 and 30009) and its revocation (5);</li>
+<li>tip receipts (9735) have no single Wavlake key: trust one only when signed by the
+<code>nostrPubkey</code> the payee’s own Lightning address (its LNURL pay document) advertises.</li>
+</ul>
+</li>
+<li><strong>Coordinates.</strong> An addressable event is named <code>&#x3C;kind>:&#x3C;pubkey>:&#x3C;d-tag></code>. A d-tag may
+contain colons. Split on the first two colons only and keep the rest as the d-tag:
+<code>36787:&#x3C;pubkey>:my:track:v2</code> has the d-tag <code>my:track:v2</code>. Taking the third field of a
+split on every colon silently cuts such a d-tag short.</li>
+<li><strong>Tags are the contract.</strong> <code>content</code> is plain text: lyrics and credits on a track, the
+description on a release. A private playlist is the one exception among tracks, releases and playlists (<a href="#41-music-channels-and-receipts">section 4.1</a>).</li>
+<li><strong>Channel.</strong> The place a creator publishes is called a <em>channel</em> in everything Wavlake
+shows to people. On the wire it is a NIP-29 <em>group</em>: its id is the <code>h</code> tag on content that
+belongs to it, and the relay describes it in a kind 39000. This page says channel.</li>
+<li><strong>Status words.</strong> <em>live</em>: Wavlake publishes or reads it today. <em>built but not switched on</em>:
+Wavlake’s code has it and it is off. <em>proposed</em>: designed and not built, or reserved for a
+later feature; no proposed NIP on these pages has been submitted anywhere. <em>retiring</em>: still accepted, being replaced. <em>retired</em>: no longer used.
+<em>not used</em>: declared in Wavlake’s code, and neither Wavlake’s services nor its web app
+publish or read it. Do not build on it.</li>
+</ul>
+<h2 id="2-tracks-and-releases"><a href="#2-tracks-and-releases">2. Tracks and releases</a></h2>
+<p>Two addressable kinds carry the music catalog: the kinds other Nostr music apps read, with
+the tags a catalog needs added. The model in one paragraph:
+<strong>a release owns an ordered list of tracks; every track belongs to exactly one release and
+points back at it; when the two disagree, the release wins.</strong> A single is a release with one
+track. There is no stand-alone track.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Event</th><th>Kind</th><th>What it carries</th></tr></thead><tbody><tr><td>Track</td><td>36787</td><td>One piece of music. <code>d</code>, <code>title</code>, <code>artist</code> names, <code>url</code> (what any app plays: the whole file, or on a paid track the free sample), <code>audio</code> (the full stream), <code>["t", "music"]</code>, <code>duration</code>, <code>access_mode</code> (<code>free</code>, <code>honor</code> or <code>paywall</code>), one <code>a</code> tag naming its release</td></tr><tr><td>Release</td><td>34139 with <code>["t", "album"]</code></td><td>An album, EP, single or compilation. <code>d</code>, <code>title</code>, <code>["t", "album"]</code>, <code>artist</code> names, and one <code>a</code> tag per track, in track order</td></tr></tbody></table>
+<p>A 34139 without <code>["t", "album"]</code> is a listener’s playlist (<a href="#41-music-channels-and-receipts">section 4.1</a>).</p>
+<p>The rules a reader and a writer must follow:</p>
+<ol>
+<li><strong>A track always has audio.</strong> <code>["audio", "&#x3C;url>", "&#x3C;mime>", "&#x3C;bitrate kbps>"]</code>, the bitrate optional (Wavlake writes none). Wavlake
+refuses a track without it. Unfinished tracks are private drafts (kind 31234), never
+public tracks.</li>
+<li><strong>A track names its release.</strong> <code>["a", "34139:&#x3C;pubkey>:&#x3C;release d-tag>"]</code>. Wavlake refuses
+a track without it. This pointer is a hint for getting from a track to its release in one
+step. It is not the authority.</li>
+<li><strong>A release lists its tracks in order.</strong>
+<code>["a", "36787:&#x3C;pubkey>:&#x3C;track d-tag>", "&#x3C;relay hint>"]</code>, one per track, in track order.
+Tag order is the order; there is no position value.</li>
+<li><strong>The release is the authority</strong> for which tracks it contains, in what order, and which
+channel they are published in.</li>
+<li><strong>Publish the release first, then its tracks.</strong> The relay looks up a track’s release to
+check that the two agree about their channel.</li>
+<li><strong>Orphans.</strong> A track whose release cannot be found is an orphan. Leave orphans out of
+browse, search and channel pages. A direct link to one should still open and play.</li>
+<li><strong>Credits are names.</strong> <code>["artist", "&#x3C;name>"]</code>, repeatable, on tracks and releases. A
+credit is never a key and needs no profile. An optional
+<code>["p", "&#x3C;pubkey>", "&#x3C;relay or empty>", "artist"]</code> links a credit to a key. Anyone can
+write that link, so do not show it as the credited person’s own until they confirm it.</li>
+<li><strong>Price tags are hints.</strong> <code>["price", "0.01", "USD", "play"]</code> on a track says what a
+stream costs, in NIP-99’s shape; the price actually charged is the one in the server’s
+<code>402</code> answer. <code>["purchase", "5.00", "USD"]</code> on a track or a release says it can be bought
+to own, and for how much, in decimal USD; absent means not for sale.</li>
+<li><strong>Splits.</strong> <code>["zap", "&#x3C;pubkey>", "&#x3C;relay hint>", "&#x3C;weight>"]</code> tags, as in NIP-57
+Appendix G, say how money for this event is shared. Read one event’s own tags and inherit
+nothing. No <code>zap</code> tags means everything goes to the author.</li>
+<li><strong>Only through Wavlake’s API.</strong> Wavlake’s relay accepts a track or release only when
+Wavlake’s API writes it, after checking it. An app sends the artist-signed event to
+<code>POST https://stream.wavlake.com/api/v1/music/publish</code>, as the
+<a href="/guides/publishing-music/">Publishing music guide</a> describes.</li>
+</ol>
+<p>Kind 36787 is for music only. Other media use their own standard kinds
+(<a href="#45-other-media-reserved">section 4.5</a>). The full tag tables are in
+<a href="/protocol/music/#kind-36787-track">Wavlake music events</a> and
+<a href="/protocol/paid-media/#tags-on-the-media-event">paid media</a>.</p>
+<h2 id="3-channels"><a href="#3-channels">3. Channels</a></h2>
+<p>A channel is a plain NIP-29 group on <code>wss://relay.wavlake.com</code>, live: a solo artist, a band,
+a label. One person may own several. Releases published by Wavlake’s apps name one in their
+<code>h</code> tag. Readers must still accept a release with no <code>h</code>: a track or release with no <code>h</code> is
+the signer’s own.</p>
+<p>What makes up a channel:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Piece</th><th>Kind</th><th>Signed by</th><th>Carries</th></tr></thead><tbody><tr><td>Create</td><td>9007</td><td>The owner</td><td><code>h</code> = the channel id: 32 lowercase hex characters, permanent. No metadata</td></tr><tr><td>Metadata edit</td><td>9002</td><td>The owner</td><td><code>h</code>, <code>name</code>, <code>slug</code> and the page details. Every field each time: a field left out is cleared</td></tr><tr><td>Metadata</td><td>39000</td><td>The relay</td><td><code>d</code> = the channel id, the owner’s latest metadata, a <code>catalog</code> tag naming the catalog set, and <code>supported_kinds</code></td></tr><tr><td>Admins</td><td>39001</td><td>The relay</td><td>One <code>p</code> per privileged key with its roles. The owner is the <code>p</code> whose roles include <code>owner</code></td></tr><tr><td>Members, roles</td><td>39002, 39003</td><td>The relay</td><td>The members, and the role names with a description of each (a description may lag the rules in this section)</td></tr><tr><td>Catalog</td><td>30004</td><td>The owner</td><td><code>d</code> = the channel id, and one <code>a</code> tag per release in display order. Up to 300 entries</td></tr><tr><td>Content</td><td>36787, 34139 and others</td><td>The owner</td><td><code>["h", "&#x3C;channel id>"]</code>. There is no other pointer to the channel</td></tr><tr><td>Membership</td><td>9021, 9022, 9000, 9001</td><td>Listeners, the owner and the relay</td><td>Joining, leaving, allowing and removing people</td></tr><tr><td>Conversation</td><td>11, 1111</td><td>The owner; members</td><td>The owner’s updates, and comments on them</td></tr><tr><td>Featured song</td><td>9010</td><td>The owner</td><td><code>h</code> and one <code>a</code> coordinate</td></tr><tr><td>Follow list</td><td>10009</td><td>Each listener</td><td><code>["group", "&#x3C;channel id>", "&#x3C;relay>", "&#x3C;name>"]</code> per channel followed</td></tr></tbody></table>
+<p>The rules:</p>
+<ol>
+<li><strong>The owner’s 9007 creates a channel; the relay describes it.</strong> The signer of the 9007
+becomes its owner. Name and slug can change; the id cannot. Read the channel from the
+39000 signed by the relay’s key, which is <code>self</code> in the relay’s information document, and
+never from another key.</li>
+<li><strong>The catalog set is the authority for what is in a channel.</strong> A release is in the
+channel’s catalog when the owner’s 30004 set lists it. A track is in the catalog when its
+release is. Reading by <code>#h</code> on Wavlake’s relay is a faster path to the same answer; where
+they disagree, the set wins.</li>
+<li><strong>At most one <code>h</code>.</strong> A release that appears in several channels is listed by several
+catalog sets. It never carries two <code>h</code> tags. Cross-listing is live in Wavlake’s apps: a
+release offers itself to another channel with <code>["listing", "&#x3C;channel id>"]</code> and tells
+that channel’s owner with <code>["p", "&#x3C;owner pubkey>", "", "listing"]</code> (Wavlake’s apps offer a release to at
+most 10 channels); the owner accepts by adding the release to their set. A channel shows a release signed by
+another key only while the release still offers itself there.</li>
+<li><strong>A track’s channel is its release’s channel</strong>, including when neither has one.</li>
+<li><strong>Only the owner publishes into a channel.</strong> The owner is the channel’s one <code>publisher</code>.
+The relay refuses a 9000 that gives <code>publisher</code> to any other key, with
+<code>restricted: a channel has one publisher, its owner</code>, unless the same 9000 offers <code>owner</code>
+(a hand-over); a hand-over moves the role with ownership.</li>
+<li><strong>Membership.</strong> A person’s join request (9021) makes them a member at once, and the relay
+answers it with a 9000. An owner’s removal (9001) of someone is lasting: that person’s
+later join requests are refused until the owner allows them back with a 9000. A 9022 is
+leaving, never a block.</li>
+<li><strong>Members comment; the owner posts.</strong> An update is a kind 11 event with the channel’s
+<code>h</code>, from the owner. A comment is a kind 1111 event with the same <code>h</code>, replying to an
+update, from a member or the owner.</li>
+<li><strong>Money follows the signer.</strong> Royalties go to the key that signed the content, never to
+the channel. A channel has no payment address; a creator’s tip address is the <code>lud16</code> on
+their own kind 0 profile.</li>
+<li><strong>Pointing at a channel.</strong> A tip or a comment names a channel by its group address,
+<code>39000:&#x3C;relay pubkey>:&#x3C;channel id></code>. Match on the id.</li>
+</ol>
+<p>The tags, the extra 39000 fields and the event order are in
+<a href="/protocol/channels/#create-edit-read">Wavlake’s NIP-29 profile</a>.</p>
+<h2 id="4-every-kind"><a href="#4-every-kind">4. Every kind</a></h2>
+<p>Each table below has the same columns: the kind, its name, its status, who signs it, and the
+document that specifies it.</p>
+<h3 id="41-music-channels-and-receipts"><a href="#41-music-channels-and-receipts">4.1 Music, channels and receipts</a></h3>
+<p>36787 and 34139 are the music kinds other Nostr music apps share; 9444 is Wavlake’s own.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Kind</th><th>Name</th><th>Status</th><th>Signed by</th><th>Spec</th><th>Carries</th></tr></thead><tbody><tr><td>36787</td><td>Track</td><td>live</td><td>the person</td><td><a href="/protocol/music/#kind-36787-track">Music</a>, <a href="/protocol/paid-media/#tags-on-the-media-event">Paid media</a></td><td>Section 2. Signed by the artist and written to the relay by Wavlake’s API</td></tr><tr><td>34139</td><td>Release (with <code>t=album</code>) or playlist (without)</td><td>live</td><td>the person</td><td><a href="/protocol/music/#kind-34139-with-talbum-release">Music</a>, <a href="/protocol/lists/#playlists-kind-34139">Playlists</a></td><td>A release: section 2, signed by the artist and written by Wavlake’s API. A playlist: <code>d</code>, <code>title</code>, <code>alt</code> and one <code>a</code> tag per track in order, sent straight to the relay. Wavlake’s apps cap a playlist at 500 tracks. A private playlist’s only public tags are <code>d</code> and <code>["alt", "Private playlist"]</code>: its title, description, cover and <code>a</code> tags are a NIP-51 list of tags in <code>content</code>, encrypted with NIP-44 to its author, at most 250 tracks</td></tr><tr><td>9444</td><td>Settlement receipt</td><td>live</td><td>Wavlake</td><td><a href="/protocol/receipts/#kind-9444">Receipts</a></td><td>A public record that a play, a purchase or a distribution settled, who was paid and how the amount split. Signed by Wavlake’s receipt key (section 1); trust no other</td></tr><tr><td>30445</td><td>Channel definition (earlier form)</td><td>retiring</td><td>the channel owner</td><td><a href="/protocol/channels/#kind-30445-is-retiring">Channels</a></td><td>The relay still accepts one: at an unused id it creates the channel, and from the owner it replaces the whole metadata. Do not publish it: use 9007 and 9002</td></tr></tbody></table>
+<h3 id="42-channels"><a href="#42-channels">4.2 Channels</a></h3>
+<p>Plain <a href="https://github.com/nostr-protocol/nips/blob/master/29.md">NIP-29</a>, with the NIP-51
+catalog set and NIP-7D updates. The relay’s rules for each kind are on
+<a href="/protocol/relay/#channels">the relay page</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Kind</th><th>Name</th><th>Status</th><th>Signed by</th><th>Spec</th><th>Carries</th></tr></thead><tbody><tr><td>9007</td><td>Create group</td><td>live</td><td>the channel owner</td><td><a href="/protocol/channels/#create-edit-read">Channels</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/29.md">NIP-29</a></td><td><code>h</code> = a new channel id. The signer becomes <code>owner</code> and <code>publisher</code></td></tr><tr><td>9002</td><td>Edit metadata</td><td>live</td><td>the channel owner</td><td><a href="/protocol/channels/#create-edit-read">Channels</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/29.md">NIP-29</a></td><td><code>h</code> and every metadata field. Replaces the whole metadata. Also how a new owner accepts a hand-over</td></tr><tr><td>39000</td><td>Group metadata</td><td>live</td><td>the relay</td><td><a href="/protocol/channels/#where-to-read-a-channel">Channels</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/29.md">NIP-29</a></td><td><code>d</code> = the channel id, the owner’s latest metadata, <code>catalog</code> and <code>supported_kinds</code>. Trust 39000 to 39003 only from the relay key (section 1)</td></tr><tr><td>39001</td><td>Group admins</td><td>live</td><td>the relay</td><td><a href="/protocol/channels/#where-to-read-a-channel">Channels</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/29.md">NIP-29</a></td><td><code>p</code> per privileged key, with its roles. The owner is the <code>p</code> with <code>owner</code></td></tr><tr><td>39002</td><td>Group members</td><td>live</td><td>the relay</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/29.md">NIP-29</a></td><td><code>p</code> per member</td></tr><tr><td>39003</td><td>Group roles</td><td>live</td><td>the relay</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/29.md">NIP-29</a></td><td><code>role</code> tags: <code>owner</code>, <code>admin</code>, <code>moderator</code>, <code>publisher</code>, <code>member</code>. Their signed descriptions may lag the rules; the <a href="/protocol/channels/#create-edit-read">channels page</a> gives the rules</td></tr><tr><td>39004</td><td>Group participants</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/29.md">NIP-29</a></td><td>Reserved for the relay. The relay does not publish it</td></tr><tr><td>39005</td><td>Group pins</td><td>live</td><td>the relay</td><td><a href="/protocol/channels/#featured-song-and-hiding">Channels</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/29.md">NIP-29</a></td><td><code>d</code> = the channel id; the <code>a</code> tags of the newest accepted 9010, in order. Only for a channel that has set a featured song</td></tr><tr><td>9021</td><td>Join request</td><td>live</td><td>the person</td><td><a href="/protocol/channels/#joining-following-and-leaving">Channels</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/29.md">NIP-29</a></td><td><code>h</code>. The request is the admission. On screen, a listener follows a channel</td></tr><tr><td>9022</td><td>Leave request</td><td>live</td><td>the person</td><td><a href="/protocol/channels/#joining-following-and-leaving">Channels</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/29.md">NIP-29</a></td><td><code>h</code></td></tr><tr><td>9000</td><td>Put user</td><td>live</td><td>the channel owner, the relay</td><td><a href="/protocol/channels/#handing-a-channel-over">Channels</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/29.md">NIP-29</a></td><td><code>h</code>, <code>p</code> and roles. The owner allowing a person back, or granting ownership; the relay’s answer to a join</td></tr><tr><td>9001</td><td>Remove user</td><td>live</td><td>the channel owner, the person, the relay</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/29.md">NIP-29</a></td><td><code>h</code>, <code>p</code>. The owner removing someone (lasting), a person removing themselves, or the relay’s answer to a leave</td></tr><tr><td>9005</td><td>Delete event</td><td>live</td><td>the channel owner, the relay</td><td><a href="/protocol/channels/#featured-song-and-hiding">Channels</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/29.md">NIP-29</a></td><td><code>h</code>, <code>e</code>. The owner hiding a comment. The relay keeps the target; clients hide it</td></tr><tr><td>9008</td><td>Delete group</td><td>live</td><td>the channel owner, the relay</td><td><a href="/protocol/channels/#deleting-a-channel">Channels</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/29.md">NIP-29</a></td><td><code>h</code>. Deletes the channel for good; its id cannot be used again</td></tr><tr><td>9009</td><td>Create invite</td><td>not used</td><td>—</td><td><a href="/protocol/relay/#refused-everywhere">The relay</a></td><td>The relay refuses it</td></tr><tr><td>9010</td><td>Update pin list</td><td>live</td><td>the channel owner</td><td><a href="/protocol/channels/#featured-song-and-hiding">Channels</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/29.md">NIP-29</a></td><td><code>h</code> and <code>a</code> coordinates only: the channel’s featured song</td></tr><tr><td>11</td><td>Thread</td><td>live</td><td>the channel owner</td><td><a href="/protocol/channels/#posts-comments-and-likes">Channels</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/7D.md">NIP-7D</a></td><td>An update from the channel’s owner: <code>h</code>, text in <code>content</code>, and optionally a one-line <code>title</code></td></tr><tr><td>1111</td><td>Comment</td><td>live</td><td>the person</td><td><a href="/protocol/channels/#posts-comments-and-likes">Channels</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/22.md">NIP-22</a></td><td>A comment in a channel (<code>h</code> plus NIP-22 reply tags), or an ordinary comment on a track or release (no <code>h</code>)</td></tr><tr><td>30004</td><td>Curation set</td><td>live</td><td>the channel owner</td><td><a href="/protocol/channels/#the-catalog-set">Channels</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/51.md">NIP-51</a></td><td>A channel’s catalog: <code>d</code> = the channel id, one <code>a</code> per release, in display order</td></tr><tr><td>10009</td><td>Simple groups list</td><td>live</td><td>the person</td><td><a href="/protocol/channels/#joining-following-and-leaving">Channels</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/51.md">NIP-51</a></td><td>The channels a person follows: <code>["group", "&#x3C;channel id>", "&#x3C;relay>", "&#x3C;name>"]</code></td></tr><tr><td>31922</td><td>Calendar event (date)</td><td>live</td><td>the channel owner</td><td><a href="/protocol/social/#show-dates-kind-31922">Social</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/52.md">NIP-52</a></td><td>A show date. Carries the channel’s <code>h</code> when it belongs to one</td></tr></tbody></table>
+<h3 id="43-people-libraries-and-settings"><a href="#43-people-libraries-and-settings">4.3 People, libraries and settings</a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Kind</th><th>Name</th><th>Status</th><th>Signed by</th><th>Spec</th><th>Carries</th></tr></thead><tbody><tr><td>0</td><td>Profile</td><td>live</td><td>the person</td><td><a href="/protocol/social/#profiles-kind-0">Social</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/01.md">NIP-01</a></td><td>Name, picture, bio. <code>lud16</code> is where the person’s tips go; Wavlake reads it from the person’s own signed profile</td></tr><tr><td>3</td><td>Follow list</td><td>live</td><td>the person</td><td><a href="/protocol/social/#following-people-kind-3">Social</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/02.md">NIP-02</a></td><td>The people a person follows. Wavlake adds and removes entries and keeps other apps’</td></tr><tr><td>5</td><td>Deletion request</td><td>live</td><td>the person, the relay, Wavlake</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/09.md">NIP-09</a></td><td>A person deleting their own events, including tracks and releases (sent straight to the relay; taking a release down on Wavlake also needs <code>POST /api/v1/releases/unpublish</code>, see the <a href="/guides/publishing-music/">Publishing music guide</a>). The relay key deleting a deleted channel’s metadata. Wavlake’s badge key revoking a verified check (section 1)</td></tr><tr><td>7</td><td>Reaction</td><td>live</td><td>the person</td><td><a href="/protocol/channels/#posts-comments-and-likes">Channels</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/25.md">NIP-25</a></td><td>A like on an update or a comment</td></tr><tr><td>10000</td><td>Mute list</td><td>live</td><td>the person</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/51.md">NIP-51</a></td><td>People a person muted. Wavlake reads it to leave them out of notifications</td></tr><tr><td>10002</td><td>Relay list</td><td>live</td><td>the person</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/65.md">NIP-65</a></td><td>Read to choose relays. Wavlake does not write it</td></tr><tr><td>30003</td><td>Bookmark set</td><td>live</td><td>the person</td><td><a href="/protocol/lists/#library-sets-kind-30003">Library sets</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/51.md">NIP-51</a></td><td>A person’s saved music. <code>d</code> is <code>music-library</code> (tracks), <code>favorite-albums</code> (releases) or <code>followed-playlists</code>; one <code>a</code> tag per item</td></tr><tr><td>30078</td><td>Application data</td><td>live</td><td>the person</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/78.md">NIP-78</a></td><td>A person’s settings for Wavlake’s own apps, for example the event whose <code>d</code> is <code>wavlake:preferences</code>. Not content</td></tr><tr><td>31234</td><td>Draft</td><td>live</td><td>the person</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/37.md">NIP-37</a></td><td>Unpublished tracks and releases, encrypted to their author (NIP-44). Not readable by other clients, by design</td></tr><tr><td>27235</td><td>HTTP auth</td><td>live</td><td>the person, over HTTP only</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/98.md">NIP-98</a></td><td>Signed for one HTTP request to Wavlake’s API and never published</td></tr><tr><td>24133</td><td>Nostr Connect</td><td>live</td><td>the person</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/46.md">NIP-46</a></td><td>Encrypted requests and answers between Wavlake’s apps and a person’s remote signer, over the relays the connection names. Short-lived: Wavlake’s relay carries it and stores nothing</td></tr><tr><td>9734</td><td>Zap request</td><td>live</td><td>the person</td><td><a href="/protocol/social/#the-tip-request-kind-9734">Social</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/57.md">NIP-57</a></td><td>Signed for one tip and sent to the payee’s address server, never to a relay. Wavlake’s apps send tips to people, channels, releases, songs and comments</td></tr><tr><td>9735</td><td>Zap receipt</td><td>live</td><td>the payee’s address server</td><td><a href="/protocol/social/#receipts-kind-9735">Social</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/57.md">NIP-57</a></td><td>Published after a tip. For an <code>@wavlake.com</code> address the server is Wavlake’s. Trust a receipt only from the <code>nostrPubkey</code> the payee’s pay endpoint (LNURL) advertises</td></tr><tr><td>30315</td><td>User status</td><td>live</td><td>the person</td><td><a href="/protocol/social/#now-playing-kind-30315">Social</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/38.md">NIP-38</a></td><td>Opt-in, off until a person turns it on in their settings: a <code>music</code> status (<code>d</code> = <code>music</code>) naming the song they are playing, with an <code>a</code> tag for the track, an <code>r</code> link to it and an <code>expiration</code> when the song ends. The same slot names a live stream they watch, when live streaming is switched on</td></tr><tr><td>30402</td><td>Classified listing</td><td>live</td><td>the person</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/99.md">NIP-99</a></td><td>A product in an artist’s store, in NIP-99’s shape. Signed by the artist and written to the relay by Wavlake’s API, which holds the price, shipping and stock; the relay refuses one sent directly. The relay also holds older listings other apps sent before it refused them; a Wavlake listing is signed by the artist and its <code>d</code> is its product id</td></tr><tr><td>8</td><td>Badge award</td><td>live</td><td>Wavlake</td><td><a href="/protocol/social/#the-verified-check-nip-58">Social</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/58.md">NIP-58</a></td><td>The verified check: <code>a</code> = the badge definition, <code>p</code> = the artist’s key. Trust it only from Wavlake’s badge key (section 1)</td></tr><tr><td>30009</td><td>Badge definition</td><td>live</td><td>Wavlake</td><td><a href="/protocol/social/#the-verified-check-nip-58">Social</a>, <a href="https://github.com/nostr-protocol/nips/blob/master/58.md">NIP-58</a></td><td>One per verified name: <code>d</code> (<code>verified-</code> and an id), <code>name</code>, <code>description</code>, <code>image</code>, <code>variant</code>, <code>handle</code>, <code>alt</code> (shown only beside a matching name). Signed by Wavlake’s badge key (section 1)</td></tr><tr><td>13194</td><td>Wallet connect info</td><td>live</td><td>the connected wallet</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/47.md">NIP-47</a></td><td>Paying from a wallet a person connects from another app. Signed by the wallet service the connection code names; Wavlake’s apps read it and trust it only from that wallet key</td></tr><tr><td>23194</td><td>Wallet connect request</td><td>live</td><td>the person</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/47.md">NIP-47</a></td><td>Sent by Wavlake’s apps to the person’s connected wallet, signed with the connection code’s own secret, not the person’s profile key</td></tr><tr><td>23195</td><td>Wallet connect response</td><td>live</td><td>the connected wallet</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/47.md">NIP-47</a></td><td>The connected wallet’s answer, signed by the wallet. As 13194</td></tr><tr><td>23196</td><td>Wallet connect notification (older encryption)</td><td>live</td><td>the connected wallet</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/47.md">NIP-47</a></td><td>Read from a connected wallet that sends only the older form. As 13194</td></tr><tr><td>23197</td><td>Wallet connect notification</td><td>live</td><td>the connected wallet</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/47.md">NIP-47</a></td><td>A connected wallet’s notice of a payment. As 13194</td></tr></tbody></table>
+<h3 id="44-built-but-not-switched-on"><a href="#44-built-but-not-switched-on">4.4 Built but not switched on</a></h3>
+<p>Standard shapes Wavlake’s apps can write, behind features that are off in those apps. Listed so that their
+presence under Wavlake users’ keys is not a surprise.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Kind</th><th>Name</th><th>Status</th><th>Signed by</th><th>Spec</th><th>Carries</th></tr></thead><tbody><tr><td>1</td><td>Text note</td><td>built but not switched on</td><td>the person</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/01.md">NIP-01</a></td><td>An artist’s note that a live stream started</td></tr><tr><td>30311</td><td>Live event</td><td>built but not switched on</td><td>Wavlake, the channel owner</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/53.md">NIP-53</a></td><td>A live stream, signed by Wavlake’s live service. In a channel, carries its <code>h</code>. Wavlake’s API runs streams only for artists it invites</td></tr><tr><td>1311</td><td>Live chat message</td><td>built but not switched on</td><td>the person</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/53.md">NIP-53</a></td><td>Chat on a live stream</td></tr><tr><td>31923</td><td>Calendar event (time)</td><td>built but not switched on</td><td>the person</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/52.md">NIP-52</a></td><td>A scheduled live stream</td></tr><tr><td>9041</td><td>Zap goal</td><td>built but not switched on</td><td>the person</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/75.md">NIP-75</a></td><td>A tip goal on a live stream</td></tr><tr><td>30007</td><td>Kind mute set</td><td>built but not switched on</td><td>the person</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/51.md">NIP-51</a></td><td>People hidden in a live chat</td></tr><tr><td>1984</td><td>Report</td><td>built but not switched on</td><td>the person</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/56.md">NIP-56</a></td><td>A report from a live chat</td></tr><tr><td>31990</td><td>Handler information</td><td>built but not switched on</td><td>Wavlake</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/89.md">NIP-89</a></td><td>An advertisement of the kinds Wavlake’s apps can open. Not published</td></tr></tbody></table>
+<h3 id="45-other-media-reserved"><a href="#45-other-media-reserved">4.5 Other media (reserved)</a></h3>
+<p>Wavlake’s server can store these standard kinds. No Wavlake app publishes them, and
+Wavlake’s apps do not play them. They never use 36787 or 34139.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Kind</th><th>Name</th><th>Status</th><th>Signed by</th><th>Spec</th><th>Carries</th></tr></thead><tbody><tr><td>54</td><td>Podcast episode</td><td>proposed</td><td>the person</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/F4.md">NIP-F4</a></td><td>No Wavlake app writes one. Wavlake’s RSS feed service can read a show and its episodes from Wavlake’s relay. The relay applies the channel rules to one with an <code>h</code></td></tr><tr><td>10154</td><td>Podcast show</td><td>proposed</td><td>the person</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/F4.md">NIP-F4</a></td><td>As 54</td></tr><tr><td>30023</td><td>Long-form article</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/23.md">NIP-23</a></td><td>Reserved</td></tr><tr><td>21</td><td>Video</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/71.md">NIP-71</a></td><td>Reserved</td></tr><tr><td>22</td><td>Short video</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/71.md">NIP-71</a></td><td>Reserved</td></tr><tr><td>34235</td><td>Addressable video</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/71.md">NIP-71</a></td><td>Reserved</td></tr><tr><td>34236</td><td>Addressable short video</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/71.md">NIP-71</a></td><td>Reserved</td></tr></tbody></table>
+<h3 id="46-declared-and-not-in-use"><a href="#46-declared-and-not-in-use">4.6 Declared and not in use</a></h3>
+<p>Declared in Wavlake’s code. Neither Wavlake’s services nor its web app publish or read them.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Kind</th><th>Name</th><th>Status</th><th>Signed by</th><th>Spec</th><th>Carries</th></tr></thead><tbody><tr><td>4</td><td>Encrypted direct message</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/04.md">NIP-04</a></td><td>Private messages</td></tr><tr><td>6</td><td>Repost</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/18.md">NIP-18</a></td><td>Reposts</td></tr><tr><td>16</td><td>Generic repost</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/18.md">NIP-18</a></td><td>As 6</td></tr><tr><td>13</td><td>Seal</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/59.md">NIP-59</a></td><td>Private messages</td></tr><tr><td>14</td><td>Private direct message</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/17.md">NIP-17</a></td><td>As 13. Never published bare</td></tr><tr><td>15</td><td>File message</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/17.md">NIP-17</a></td><td>As 13. Never published bare</td></tr><tr><td>1059</td><td>Gift wrap</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/59.md">NIP-59</a></td><td>As 13</td></tr><tr><td>10050</td><td>Private message relay list</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/17.md">NIP-17</a></td><td>As 13</td></tr><tr><td>1063</td><td>File metadata</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/94.md">NIP-94</a></td><td>Nothing uses it</td></tr><tr><td>7375</td><td>Cashu proofs</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/60.md">NIP-60</a></td><td>Wavlake has no bearer-token wallet. Credits are a balance Wavlake’s server holds</td></tr><tr><td>7376</td><td>Cashu wallet history</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/60.md">NIP-60</a></td><td>As 7375</td></tr><tr><td>17375</td><td>Cashu wallet info</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/60.md">NIP-60</a></td><td>As 7375</td></tr><tr><td>9321</td><td>Nutzap</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/61.md">NIP-61</a></td><td>As 7375</td></tr><tr><td>10019</td><td>Nutzap info</td><td>not used</td><td>—</td><td><a href="https://github.com/nostr-protocol/nips/blob/master/61.md">NIP-61</a></td><td>As 7375</td></tr></tbody></table>
+<h3 id="47-retired"><a href="#47-retired">4.7 Retired</a></h3>
+<p>Do not publish these and do not build readers for them. Wavlake’s relay accepts them like any
+kind it does not know; that is not support, Wavlake reads none of them, and the relay may
+delete them once they are 30 days old.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Kind</th><th>Name</th><th>Status</th><th>Signed by</th><th>Spec</th><th>Carries</th></tr></thead><tbody><tr><td>30442</td><td>Artist profile</td><td>retired</td><td>—</td><td>—</td><td>Replaced by channels and <code>artist</code> name tags</td></tr><tr><td>30440</td><td>Track (earlier kind)</td><td>retired</td><td>—</td><td>—</td><td>Replaced by 36787. The earliest play receipts on Wavlake’s relay name a track by this kind (<a href="/protocol/receipts/#wavlake-notes">Receipts</a>)</td></tr><tr><td>30444</td><td>Payment split</td><td>retired</td><td>—</td><td>—</td><td>Replaced by <code>zap</code> tags on tracks and releases</td></tr><tr><td>1112</td><td>Community announcement</td><td>retired</td><td>—</td><td>—</td><td>Replaced by kind 11 updates</td></tr><tr><td>4550</td><td>Community post approval</td><td>retired</td><td>—</td><td>—</td><td>NIP-72, no longer used</td></tr><tr><td>4551</td><td>Community post removal</td><td>retired</td><td>—</td><td>—</td><td>NIP-72, no longer used</td></tr><tr><td>4552</td><td>Community join request</td><td>retired</td><td>—</td><td>—</td><td>Replaced by 9021</td></tr><tr><td>4553</td><td>Community leave request</td><td>retired</td><td>—</td><td>—</td><td>Replaced by 9022</td></tr><tr><td>4554</td><td>Community close report</td><td>retired</td><td>—</td><td>—</td><td>NIP-72, no longer used</td></tr><tr><td>34551</td><td>Approved members list</td><td>retired</td><td>—</td><td>—</td><td>NIP-72, no longer used</td></tr><tr><td>34552</td><td>Declined members list</td><td>retired</td><td>—</td><td>—</td><td>NIP-72, no longer used</td></tr><tr><td>34553</td><td>Banned members list</td><td>retired</td><td>—</td><td>—</td><td>NIP-72, no longer used</td></tr><tr><td>34554</td><td>Pinned posts list</td><td>retired</td><td>—</td><td>—</td><td>NIP-72, no longer used</td></tr><tr><td>34555</td><td>Pinned groups list</td><td>retired</td><td>—</td><td>—</td><td>NIP-72, no longer used</td></tr></tbody></table>
+<h2 id="5-relay-rules"><a href="#5-relay-rules">5. Relay rules</a></h2>
+<p>What <code>wss://relay.wavlake.com</code> accepts, refuses and signs, with its exact refusal messages,
+is on <a href="/protocol/relay/#refusal-messages">the relay page</a>.</p>
+<h2 id="6-reading-a-channels-music-start-to-finish"><a href="#6-reading-a-channels-music-start-to-finish">6. Reading a channel’s music, start to finish</a></h2>
+<p>All reads go to <code>wss://relay.wavlake.com</code>. <code>&#x3C;relay-self-pubkey></code> is the <code>self</code> value in the
+relay’s information document.</p>
+<p><strong>Step 1.</strong> Read the channel’s metadata, signed by the relay:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">39000</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;relay-self-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;channel-id>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p><strong>Step 2.</strong> Its <code>catalog</code> tag names the owner’s catalog set,
+<code>30004:&#x3C;owner-pubkey>:&#x3C;channel-id></code>. Fetch it:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">30004</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;owner-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;channel-id>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p><strong>Step 3.</strong> For each <code>a</code> entry starting <code>34139:</code>, in tag order, fetch the release, and keep
+it only if it carries <code>["t", "album"]</code>:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">34139</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;artist-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;release-d-tag>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p><strong>Step 4.</strong> For each release, take its <code>a</code> entries starting <code>36787:</code>, in tag order, and fetch
+the tracks:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">36787</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;artist-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;track-d-tag>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p><strong>Step 5.</strong> Play a track through the URL in its <code>audio</code> tag, as the
+<a href="/protocol/guide/#5-playing-a-track">developer guide</a> describes.</p>
+<p>A faster read of the same releases, which the catalog set overrules when they disagree:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">34139</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#h"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;channel-id>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#t"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"album"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"limit"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">100</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> }</span></span></code></pre>
+<p>The channels a person owns: their key in a 39001 from the relay, with the role <code>owner</code>.</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">39001</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;relay-self-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#p"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;person-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p>Mistakes clients make:</p>
+<ul>
+<li>Reading a channel from a 30445. It is retiring; read the 39000.</li>
+<li>Trusting a 39000 from any key other than the relay’s <code>self</code>.</li>
+<li>Treating a 34139 without <code>["t", "album"]</code> as a release. It is a playlist.</li>
+<li>Ordering tracks by anything but the release’s tag order.</li>
+<li>Splitting a coordinate on every colon.</li>
+<li>Showing a deleted item: honour kind 5 deletions from the item’s own signer, and a
+relay-signed kind 5 for a channel’s metadata.</li>
+</ul></article><nav class="pager" aria-label="Previous and next page"><a class="pager-previous" href="/protocol/social/" rel="prev"><span>Previous</span>Profiles, tips and activity</a><a class="pager-next" href="/protocol/standard-nips/" rel="next"><span>Next</span>Standard NIPs Wavlake uses</a></nav></main><div class="frame-contents"><nav aria-label="On this page"><p class="contents-label">On this page</p><ul class="contents"><li class="depth-2"><a href="#1-conventions">1. Conventions</a></li><li class="depth-2"><a href="#2-tracks-and-releases">2. Tracks and releases</a></li><li class="depth-2"><a href="#3-channels">3. Channels</a></li><li class="depth-2"><a href="#4-every-kind">4. Every kind</a></li><li class="depth-3"><a href="#41-music-channels-and-receipts">4.1 Music, channels and receipts</a></li><li class="depth-3"><a href="#42-channels">4.2 Channels</a></li><li class="depth-3"><a href="#43-people-libraries-and-settings">4.3 People, libraries and settings</a></li><li class="depth-3"><a href="#44-built-but-not-switched-on">4.4 Built but not switched on</a></li><li class="depth-3"><a href="#45-other-media-reserved">4.5 Other media (reserved)</a></li><li class="depth-3"><a href="#46-declared-and-not-in-use">4.6 Declared and not in use</a></li><li class="depth-3"><a href="#47-retired">4.7 Retired</a></li><li class="depth-2"><a href="#5-relay-rules">5. Relay rules</a></li><li class="depth-2"><a href="#6-reading-a-channels-music-start-to-finish">6. Reading a channel’s music, start to finish</a></li></ul></nav></div></div><script type="module">var e=document.documentElement;function t(){let t=document.querySelector(`[data-theme-toggle]`);if(!t)return;let n=()=>{let n=e.dataset.theme===`light`;t.setAttribute(`aria-label`,(n?t.dataset.toDark:t.dataset.toLight)??``)};n(),t.addEventListener(`click`,()=>{let t=e.dataset.theme===`light`?`dark`:`light`;t===`light`?e.dataset.theme=`light`:delete e.dataset.theme;try{localStorage.setItem(`wavlake-dev-theme`,t)}catch{}n()})}function n(){let e=document.querySelector(`#search-panel`),t=e?.querySelector(`[data-search-input]`),n=e?.querySelector(`[data-search-empty]`);if(!e||!t||!n)return;let r=[...e.querySelectorAll(`[data-search-item]`)],i=document.querySelector(`[data-other-hint]`);i&&!/mac|iphone|ipad/i.test(navigator.userAgent)&&(i.textContent=i.dataset.otherHint??``),document.addEventListener(`keydown`,t=>{(t.metaKey||t.ctrlKey)&&t.key.toLowerCase()===`k`&&(t.preventDefault(),e.togglePopover())}),e.addEventListener(`toggle`,e=>{e.newState===`open`&&t.focus()}),t.addEventListener(`input`,()=>{let e=t.value.trim().toLowerCase(),i=0;for(let t of r){let n=(t.dataset.searchItem??``).includes(e);t.hidden=!n,n&&(i+=1)}n.hidden=i>0}),t.addEventListener(`keydown`,e=>{e.key===`Enter`&&(e.preventDefault(),r.find(e=>!e.hidden)?.querySelector(`a`)?.click())})}async function r(e){let t=fetch(e).then(e=>{if(!e.ok)throw Error(String(e.status));return e.text()});if(typeof ClipboardItem==`function`&&navigator.clipboard?.write){let e=t.then(e=>new Blob([e],{type:`text/plain`}));await navigator.clipboard.write([new ClipboardItem({"text/plain":e})])}else await navigator.clipboard.writeText(await t)}function i(){for(let e of document.querySelectorAll(`[data-markdown]`)){let t=e.parentElement?.querySelector(`[data-copy-status]`);e.addEventListener(`click`,()=>{r(e.dataset.markdown??``).then(()=>{t&&(t.textContent=e.dataset.copied??``)},()=>{t&&(t.textContent=e.dataset.failed??``)})})}}t(),n(),i();</script></body></html>

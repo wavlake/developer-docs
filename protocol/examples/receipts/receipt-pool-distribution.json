@@ -1,0 +1,15 @@
+{
+  "kind": 9444,
+  "pubkey": "e493dbf1c10d80f3581e4904930b1404cc6c13900ee0758474fa94abe8c4cd13",
+  "created_at": 1764547200,
+  "tags": [
+    ["p", "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"],
+    ["amount", "250", "cent"],
+    ["stream_type", "pool_distribution"],
+    ["alt", "Wavlake receipt: a quarterly shared-pool payout to this artist — not a play"],
+    ["fee", "25000", "millicent"],
+    ["net", "225000", "millicent"],
+    ["leg", "1042"]
+  ],
+  "content": ""
+}

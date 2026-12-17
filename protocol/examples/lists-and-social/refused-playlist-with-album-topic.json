@@ -1,0 +1,12 @@
+{
+  "kind": 34139,
+  "pubkey": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+  "created_at": 1764547200,
+  "tags": [
+    ["d", "playlist-6b8e2f4a-9c1d-4e7b-8a3f-2d5c6e7f8a90"],
+    ["title", "Late Night Drive"],
+    ["t", "album"],
+    ["a", "36787:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:3f2b8c1e-7a4d-4e9b-9c21-5d6e7f8a9b01", "wss://relay.wavlake.com"]
+  ],
+  "content": ""
+}

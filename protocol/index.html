@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Wavlake protocol | Wavlake developers</title><meta name="description" content="What Wavlake publishes as open Nostr events, on which relay, the order to read these pages in, and where the machine-readable files are."><link rel="canonical" href="https://dev.wavlake.com/protocol/"><link rel="alternate" type="text/markdown" href="/protocol.md"><link rel="llms-txt" href="/llms.txt"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#000000"><script>
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('wavlake-dev-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch {
+        /* No storage: stay on the default theme. */
+      }
+    </script><link rel="stylesheet" href="/_astro/Base.C6kOuaXw.css"></head><body><a class="skip" href="#content">Skip to content</a><header class="top"><a class="brand" href="/"><img src="/wavlake-icon-128.png" alt="Wavlake" width="28" height="28"><span>Wavlake developers</span></a><div class="top-tools"><button class="search-button" type="button" popovertarget="search-panel"><span>Search</span><kbd class="js-only" data-other-hint="Ctrl K">⌘K</kbd></button><button class="theme-button js-only" type="button" aria-label="Switch to light theme" data-theme-toggle data-to-light="Switch to light theme" data-to-dark="Switch to dark theme"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"></path></svg></button></div><div id="search-panel" class="search" popover role="dialog" aria-label="Search this site"><input class="search-input js-only" type="search" placeholder="Find a page" aria-label="Search this site" autocomplete="off" data-search-input><ul class="search-list"><li data-search-item="build on wavlake wavlake is a music platform on nostr. its catalog is open events on its relay, and its http api publishes music, charges for a play and runs accounts. these docs are for people and the coding agents they work with."><a href="/"><span class="search-title">Build on Wavlake</span><span class="search-summary">Wavlake is a music platform on Nostr. Its catalog is open events on its relay, and its HTTP API publishes music, charges for a play and runs accounts. These docs are for people and the coding agents they work with.</span></a></li><li data-search-item="quickstart fetch a track from the relay and play it, in three steps."><a href="/quickstart/"><span class="search-title">Quickstart</span><span class="search-summary">Fetch a track from the relay and play it, in three steps.</span></a></li><li data-search-item="the wavlake protocol what wavlake publishes as open nostr events, on which relay, the order to read these pages in, and where the machine-readable files are."><a href="/protocol/"><span class="search-title">The Wavlake protocol</span><span class="search-summary">What Wavlake publishes as open Nostr events, on which relay, the order to read these pages in, and where the machine-readable files are.</span></a></li><li data-search-item="build a client on wavlake how a player, library tool or agent reads wavlake's catalog from its relay, plays and pays for tracks with signed requests, and reads tips and receipts."><a href="/protocol/guide/"><span class="search-title">Build a client on Wavlake</span><span class="search-summary">How a player, library tool or agent reads Wavlake&#39;s catalog from its relay, plays and pays for tracks with signed requests, and reads tips and receipts.</span></a></li><li data-search-item="music: tracks and releases tracks on kind 36787 and releases on kind 34139 with t=album: the tags, the track order, colon-safe coordinates and how to read them from wavlake's relay."><a href="/protocol/music/"><span class="search-title">Music: tracks and releases</span><span class="search-summary">Tracks on kind 36787 and releases on kind 34139 with t=album: the tags, the track order, colon-safe coordinates and how to read them from Wavlake&#39;s relay.</span></a></li><li data-search-item="paid media how a nostr event says its media file costs money, how any client plays the free sample, and how a client pays the host for the full file."><a href="/protocol/paid-media/"><span class="search-title">Paid media</span><span class="search-summary">How a Nostr event says its media file costs money, how any client plays the free sample, and how a client pays the host for the full file.</span></a></li><li data-search-item="spend contract v1 the http calls a client makes to play a paid wavlake track with the listener's own key: the 402, the signed debit, the full file, the free sample and the play confirm."><a href="/protocol/spend-contract-v1/"><span class="search-title">Spend contract v1</span><span class="search-summary">The HTTP calls a client makes to play a paid Wavlake track with the listener&#39;s own key: the 402, the signed debit, the full file, the free sample and the play confirm.</span></a></li><li data-search-item="settlement receipts kind 9444 is a host-signed public receipt for a play, a purchase or a distribution: who signs it, every tag, how to query it, and what it does not prove."><a href="/protocol/receipts/"><span class="search-title">Settlement receipts</span><span class="search-summary">Kind 9444 is a host-signed public receipt for a play, a purchase or a distribution: who signs it, every tag, how to query it, and what it does not prove.</span></a></li><li data-search-item="channels as nip-29 groups how a wavlake channel works as a plain nip-29 group: who signs each event, where to read it, its extra metadata, its catalog and its posts, comments, likes and follows."><a href="/protocol/channels/"><span class="search-title">Channels as NIP-29 groups</span><span class="search-summary">How a Wavlake channel works as a plain NIP-29 group: who signs each event, where to read it, its extra metadata, its catalog and its posts, comments, likes and follows.</span></a></li><li data-search-item="library sets and playlists how wavlake stores saved songs, saved releases, followed playlists and playlists as nip-51 sets and kind 34139 events."><a href="/protocol/lists/"><span class="search-title">Library sets and playlists</span><span class="search-summary">How Wavlake stores saved songs, saved releases, followed playlists and playlists as NIP-51 sets and kind 34139 events.</span></a></li><li data-search-item="profiles, tips and activity how wavlake uses profiles, names, follows, tips, the verified check and show dates, and which of them are live."><a href="/protocol/social/"><span class="search-title">Profiles, tips and activity</span><span class="search-summary">How Wavlake uses profiles, names, follows, tips, the verified check and show dates, and which of them are live.</span></a></li><li data-search-item="every kind wavlake uses each nostr event kind wavlake reads or writes, with its status, who signs it and the document that specifies it."><a href="/protocol/kinds/"><span class="search-title">Every kind Wavlake uses</span><span class="search-summary">Each Nostr event kind Wavlake reads or writes, with its status, who signs it and the document that specifies it.</span></a></li><li data-search-item="standard nips wavlake uses which standard nips wavlake uses, how, where it differs from the nip text, and the status of each."><a href="/protocol/standard-nips/"><span class="search-title">Standard NIPs Wavlake uses</span><span class="search-summary">Which standard NIPs Wavlake uses, how, where it differs from the NIP text, and the status of each.</span></a></li><li data-search-item="the wavlake relay what wss://relay.wavlake.com accepts from anyone, what only through wavlake's api, what it signs itself, and its exact refusal messages."><a href="/protocol/relay/"><span class="search-title">The Wavlake relay</span><span class="search-summary">What wss://relay.wavlake.com accepts from anyone, what only through Wavlake&#39;s API, what it signs itself, and its exact refusal messages.</span></a></li><li data-search-item="concepts keys, the catalog, credits, paid plays, purchases and tips, in a few lines each."><a href="/concepts/"><span class="search-title">Concepts</span><span class="search-summary">Keys, the catalog, credits, paid plays, purchases and tips, in a few lines each.</span></a></li><li data-search-item="api reference what wavlake's http api does, how to sign a request, and the openapi file."><a href="/api-reference/"><span class="search-title">API reference</span><span class="search-summary">What Wavlake&#39;s HTTP API does, how to sign a request, and the OpenAPI file.</span></a></li><li data-search-item="publishing music how an app publishes a track or a release that wavlake hosts, with one signed call."><a href="/guides/publishing-music/"><span class="search-title">Publishing music</span><span class="search-summary">How an app publishes a track or a release that Wavlake hosts, with one signed call.</span></a></li><li data-search-item="agents and mcp how a coding agent reads this site and works with wavlake."><a href="/agents-and-mcp/"><span class="search-title">Agents and MCP</span><span class="search-summary">How a coding agent reads this site and works with Wavlake.</span></a></li><li data-search-item="changelog what changed on this site."><a href="/changelog/"><span class="search-title">Changelog</span><span class="search-summary">What changed on this site.</span></a></li></ul><p class="search-empty" hidden data-search-empty>No page matches that.</p></div></header><div class="frame"><div class="frame-side"><nav aria-label="Sections"><ul class="side"><li><a href="/quickstart/">Quickstart</a></li><li><a href="/protocol/" aria-current="page">Protocol</a><ul><li><a href="/protocol/guide/">Build a client on Wavlake</a></li><li><a href="/protocol/music/">Music: tracks and releases</a></li><li><a href="/protocol/paid-media/">Paid media</a></li><li><a href="/protocol/spend-contract-v1/">Spend contract v1</a></li><li><a href="/protocol/receipts/">Settlement receipts</a></li><li><a href="/protocol/channels/">Channels as NIP-29 groups</a></li><li><a href="/protocol/lists/">Library sets and playlists</a></li><li><a href="/protocol/social/">Profiles, tips and activity</a></li><li><a href="/protocol/kinds/">Every kind Wavlake uses</a></li><li><a href="/protocol/standard-nips/">Standard NIPs Wavlake uses</a></li><li><a href="/protocol/relay/">The Wavlake relay</a></li></ul></li><li><a href="/concepts/">Concepts</a></li><li><a href="/api-reference/">API reference</a><ul><li><a href="/guides/publishing-music/">Publishing music</a></li></ul></li><li><a href="/agents-and-mcp/">Agents and MCP</a></li><li><a href="/changelog/">Changelog</a></li></ul></nav></div><main id="content" class="frame-main"><details class="fold"><summary>Menu</summary><nav aria-label="Sections"><ul class="side"><li><a href="/quickstart/">Quickstart</a></li><li><a href="/protocol/" aria-current="page">Protocol</a><ul><li><a href="/protocol/guide/">Build a client on Wavlake</a></li><li><a href="/protocol/music/">Music: tracks and releases</a></li><li><a href="/protocol/paid-media/">Paid media</a></li><li><a href="/protocol/spend-contract-v1/">Spend contract v1</a></li><li><a href="/protocol/receipts/">Settlement receipts</a></li><li><a href="/protocol/channels/">Channels as NIP-29 groups</a></li><li><a href="/protocol/lists/">Library sets and playlists</a></li><li><a href="/protocol/social/">Profiles, tips and activity</a></li><li><a href="/protocol/kinds/">Every kind Wavlake uses</a></li><li><a href="/protocol/standard-nips/">Standard NIPs Wavlake uses</a></li><li><a href="/protocol/relay/">The Wavlake relay</a></li></ul></li><li><a href="/concepts/">Concepts</a></li><li><a href="/api-reference/">API reference</a><ul><li><a href="/guides/publishing-music/">Publishing music</a></li></ul></li><li><a href="/agents-and-mcp/">Agents and MCP</a></li><li><a href="/changelog/">Changelog</a></li></ul></nav></details><header class="article-head"><h1>The Wavlake protocol</h1><p class="article-summary">What Wavlake publishes as open Nostr events, on which relay, the order to read these pages in, and where the machine-readable files are.</p><div class="actions"><button class="action js-only" type="button" data-markdown="/protocol.md" data-copied="Copied" data-failed="Could not copy. Open the Markdown page instead.">Copy as Markdown</button><a class="action" href="/protocol.md">View Markdown</a><span class="action-status" role="status" data-copy-status></span></div></header><details class="fold"><summary>On this page</summary><nav aria-label="On this page"><ul class="contents"><li class="depth-2"><a href="#what-wavlake-publishes">What Wavlake publishes</a></li><li class="depth-2"><a href="#where-to-read-it">Where to read it</a></li><li class="depth-2"><a href="#reading-order">Reading order</a></li><li class="depth-2"><a href="#machine-readable-files">Machine-readable files</a></li><li class="depth-2"><a href="#examples-and-placeholders">Examples and placeholders</a></li><li class="depth-2"><a href="#status-words">Status words</a></li></ul></nav></details><article class="prose"><p>Wavlake’s music, channels and play receipts are public Nostr events on <code>wss://relay.wavlake.com</code>, which is live, and any Nostr client can read them. These pages specify each event, the relay’s rules and the HTTP calls for playing, paying and publishing, and mark every part live, built but not switched on, proposed, retiring or retired.</p>
+<h2 id="what-wavlake-publishes"><a href="#what-wavlake-publishes">What Wavlake publishes</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>What</th><th>Kind</th><th>Signed by</th><th>Page</th></tr></thead><tbody><tr><td>A track</td><td>36787</td><td>The artist, written to the relay by Wavlake’s API</td><td><a href="/protocol/music/#kind-36787-track">Music</a></td></tr><tr><td>A release (album, EP, single), listing its tracks in order</td><td>34139 with <code>["t", "album"]</code></td><td>The artist, written by Wavlake’s API</td><td><a href="/protocol/music/#kind-34139-with-talbum-release">Music</a></td></tr><tr><td>A listener’s playlist</td><td>34139 without <code>["t", "album"]</code></td><td>The listener</td><td><a href="/protocol/lists/#playlists-kind-34139">Lists</a></td></tr><tr><td>A listener’s library</td><td>30003</td><td>The listener</td><td><a href="/protocol/lists/#library-sets-kind-30003">Lists</a></td></tr><tr><td>A channel (an artist, band or label), as a NIP-29 group</td><td>9007, 9002, 39000 to 39003</td><td>The owner, then the relay</td><td><a href="/protocol/channels/#create-edit-read">Channels</a></td></tr><tr><td>A channel’s catalog</td><td>30004</td><td>The owner</td><td><a href="/protocol/channels/#the-catalog-set">Channels</a></td></tr><tr><td>A record that a play, purchase or distribution settled</td><td>9444</td><td>Wavlake</td><td><a href="/protocol/receipts/#kind-9444">Receipts</a></td></tr><tr><td>Profiles, names, tips and the verified check</td><td>0, 9734, 9735, 8, 30009</td><td>The person; the payee’s address server; Wavlake</td><td><a href="/protocol/social/#profiles-kind-0">Profiles, tips and activity</a></td></tr><tr><td>A product in an artist’s store</td><td>30402</td><td>The artist, written to the relay by Wavlake’s API</td><td><a href="/protocol/kinds/#43-people-libraries-and-settings">Every kind</a></td></tr></tbody></table>
+<p>Every kind, with its status and signer, is on <a href="/protocol/kinds/#4-every-kind">the kinds page</a>. Trust an event signed by Wavlake or by the relay only from the keys listed in <a href="/protocol/kinds/#1-conventions">its conventions</a>; trust a tip receipt only from the key the payee’s own pay endpoint advertises.</p>
+<h2 id="where-to-read-it"><a href="#where-to-read-it">Where to read it</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Address</th><th>For</th><th>Status</th></tr></thead><tbody><tr><td><code>wss://relay.wavlake.com</code></td><td>Every event above. Read with ordinary NIP-01 filters; no account or key is needed to read</td><td>live</td></tr><tr><td><code>wss://search.wavlake.com</code></td><td>NIP-50 search for people, channels, releases and songs</td><td>live</td></tr><tr><td><code>https://stream.wavlake.com/api/v1</code></td><td>Playing paid tracks, a listener’s balance, and publishing music. Writes are signed with NIP-98</td><td>live</td></tr><tr><td><code>https://wavlake.com/.well-known/nostr.json</code></td><td>NIP-05 names</td><td>live</td></tr><tr><td><code>https://wavlake.com/.well-known/lnurlp/&#x3C;name></code></td><td>The pay endpoint (LUD-16) of a <code>&#x3C;name>@wavlake.com</code> Lightning address</td><td>live</td></tr><tr><td><code>https://feeds.wavlake.com</code></td><td>RSS feeds, for releases whose artist turned them on</td><td>live</td></tr></tbody></table>
+<p>The relay’s own rules, what it signs and its refusal messages are on <a href="/protocol/relay/#accepted-from-anyone">the relay page</a>.</p>
+<p>A release and its tracks, the shortest useful read:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">34139</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;artist-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#t"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"album"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"limit"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">20</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> }</span></span></code></pre>
+<p>Keep only events that carry <code>["t", "album"]</code>, then fetch each release’s <code>a</code> entries starting <code>36787:</code>, in tag order.</p>
+<h2 id="reading-order"><a href="#reading-order">Reading order</a></h2>
+<ol>
+<li><a href="/protocol/kinds/#1-conventions">Every kind Wavlake uses</a>: the conventions and the full table.</li>
+<li><a href="/protocol/music/#kind-36787-track">Music</a>: tracks and releases.</li>
+<li><a href="/protocol/channels/#create-edit-read">Channels</a>: channels, catalogs, follows and comments.</li>
+<li><a href="/protocol/lists/#library-sets-kind-30003">Lists</a>: libraries and playlists.</li>
+<li><a href="/protocol/social/#profiles-kind-0">Profiles, tips and activity</a>.</li>
+<li><a href="/protocol/guide/#1-words-used-here">Build a client on Wavlake</a>: reading the catalog, signing requests and playing a track.</li>
+<li><a href="/protocol/guide/#15-recipes">Recipes</a>: copy-ready filters and calls for common jobs.</li>
+<li><a href="/protocol/paid-media/#tags-on-the-media-event">Paid media</a> and <a href="/protocol/spend-contract-v1/">Spend contract v1</a>: how a paid track is paid for and played.</li>
+<li><a href="/protocol/receipts/#kind-9444">Settlement receipts</a>.</li>
+<li><a href="/protocol/relay/#refusal-messages">The Wavlake relay</a> and <a href="/protocol/standard-nips/#standard-nip-usage--divergence-matrix">Standard NIPs Wavlake uses</a>.</li>
+</ol>
+<p>Publishing music is in its own guide: <a href="https://dev.wavlake.com/guides/publishing-music/">https://dev.wavlake.com/guides/publishing-music/</a></p>
+<h2 id="machine-readable-files"><a href="#machine-readable-files">Machine-readable files</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>File</th><th>What it holds</th></tr></thead><tbody><tr><td><code>https://dev.wavlake.com/protocol/kinds.json</code></td><td>The kinds table: number, name, status, signer and spec for each kind</td></tr><tr><td><code>https://dev.wavlake.com/protocol/filters.json</code></td><td>Every ready-to-send relay filter on these pages, by id</td></tr><tr><td><code>https://dev.wavlake.com/protocol/examples.json</code></td><td>Every example event, with the pages that use it</td></tr><tr><td><code>https://dev.wavlake.com/protocol/examples/</code></td><td>The example events themselves, one JSON file each</td></tr><tr><td><code>https://dev.wavlake.com/llms.txt</code>, <code>https://dev.wavlake.com/llms-full.txt</code></td><td>Every page, for a coding agent</td></tr></tbody></table>
+<h2 id="examples-and-placeholders"><a href="#examples-and-placeholders">Examples and placeholders</a></h2>
+<p>Example events on these pages are unsigned templates: they have no <code>id</code> and no <code>sig</code>, so nothing about them verifies until you sign your own. Their keys are placeholders whose secret keys are the numbers 1 to 5, so they belong to no one and must never hold anything real:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Role</th><th>Placeholder public key</th></tr></thead><tbody><tr><td>Artist, channel owner</td><td><code>79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798</code></td></tr><tr><td>Second artist</td><td><code>c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5</code></td></tr><tr><td>Listener</td><td><code>f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9</code></td></tr><tr><td>Wavlake’s service key</td><td><code>e493dbf1c10d80f3581e4904930b1404cc6c13900ee0758474fa94abe8c4cd13</code></td></tr><tr><td>The relay’s key</td><td><code>2f8bde4d1a07209355b4a7250a5c5128e88b84bddc619ab7cba8d569b240efe4</code></td></tr></tbody></table>
+<p>Titles and names are made up. An example whose file name starts with <code>refused-</code> is one the relay or a reader must refuse; the page that shows it says why. In a filter, a value like <code>&#x3C;channel-id></code> is a placeholder to replace.</p>
+<h2 id="status-words"><a href="#status-words">Status words</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody><tr><td>live</td><td>Wavlake publishes or reads it today</td></tr><tr><td>built but not switched on</td><td>Wavlake’s code has it, and it is off</td></tr><tr><td>proposed</td><td>Designed and not built, or reserved for a later feature</td></tr><tr><td>retiring</td><td>Still accepted, being replaced</td></tr><tr><td>retired</td><td>No longer used</td></tr><tr><td>not used</td><td>Kinds page only: declared in Wavlake’s code, and neither Wavlake’s services nor its web app publish or read it</td></tr></tbody></table>
+<p>The proposed NIPs on these pages have not been submitted anywhere.</p></article><nav class="pager" aria-label="Previous and next page"><a class="pager-previous" href="/quickstart/" rel="prev"><span>Previous</span>Quickstart</a><a class="pager-next" href="/protocol/guide/" rel="next"><span>Next</span>Build a client on Wavlake</a></nav></main><div class="frame-contents"><nav aria-label="On this page"><p class="contents-label">On this page</p><ul class="contents"><li class="depth-2"><a href="#what-wavlake-publishes">What Wavlake publishes</a></li><li class="depth-2"><a href="#where-to-read-it">Where to read it</a></li><li class="depth-2"><a href="#reading-order">Reading order</a></li><li class="depth-2"><a href="#machine-readable-files">Machine-readable files</a></li><li class="depth-2"><a href="#examples-and-placeholders">Examples and placeholders</a></li><li class="depth-2"><a href="#status-words">Status words</a></li></ul></nav></div></div><script type="module">var e=document.documentElement;function t(){let t=document.querySelector(`[data-theme-toggle]`);if(!t)return;let n=()=>{let n=e.dataset.theme===`light`;t.setAttribute(`aria-label`,(n?t.dataset.toDark:t.dataset.toLight)??``)};n(),t.addEventListener(`click`,()=>{let t=e.dataset.theme===`light`?`dark`:`light`;t===`light`?e.dataset.theme=`light`:delete e.dataset.theme;try{localStorage.setItem(`wavlake-dev-theme`,t)}catch{}n()})}function n(){let e=document.querySelector(`#search-panel`),t=e?.querySelector(`[data-search-input]`),n=e?.querySelector(`[data-search-empty]`);if(!e||!t||!n)return;let r=[...e.querySelectorAll(`[data-search-item]`)],i=document.querySelector(`[data-other-hint]`);i&&!/mac|iphone|ipad/i.test(navigator.userAgent)&&(i.textContent=i.dataset.otherHint??``),document.addEventListener(`keydown`,t=>{(t.metaKey||t.ctrlKey)&&t.key.toLowerCase()===`k`&&(t.preventDefault(),e.togglePopover())}),e.addEventListener(`toggle`,e=>{e.newState===`open`&&t.focus()}),t.addEventListener(`input`,()=>{let e=t.value.trim().toLowerCase(),i=0;for(let t of r){let n=(t.dataset.searchItem??``).includes(e);t.hidden=!n,n&&(i+=1)}n.hidden=i>0}),t.addEventListener(`keydown`,e=>{e.key===`Enter`&&(e.preventDefault(),r.find(e=>!e.hidden)?.querySelector(`a`)?.click())})}async function r(e){let t=fetch(e).then(e=>{if(!e.ok)throw Error(String(e.status));return e.text()});if(typeof ClipboardItem==`function`&&navigator.clipboard?.write){let e=t.then(e=>new Blob([e],{type:`text/plain`}));await navigator.clipboard.write([new ClipboardItem({"text/plain":e})])}else await navigator.clipboard.writeText(await t)}function i(){for(let e of document.querySelectorAll(`[data-markdown]`)){let t=e.parentElement?.querySelector(`[data-copy-status]`);e.addEventListener(`click`,()=>{r(e.dataset.markdown??``).then(()=>{t&&(t.textContent=e.dataset.copied??``)},()=>{t&&(t.textContent=e.dataset.failed??``)})})}}t(),n(),i();</script></body></html>

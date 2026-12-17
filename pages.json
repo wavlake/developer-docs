@@ -1,11 +1,14 @@
 {
   "schema_version": 1,
   "site": "https://dev.wavlake.com",
-  "status": "partial",
   "sections": [
     {
       "id": "quickstart",
       "title": "Quickstart"
+    },
+    {
+      "id": "protocol",
+      "title": "Protocol"
     },
     {
       "id": "concepts",
@@ -14,10 +17,6 @@
     {
       "id": "api-reference",
       "title": "API reference"
-    },
-    {
-      "id": "event-reference",
-      "title": "Event reference"
     },
     {
       "id": "agents-and-mcp",
@@ -33,38 +32,382 @@
       "path": "/",
       "markdown": "/index.md",
       "title": "Build on Wavlake",
-      "summary": "Docs for an open protocol and signed requests, written for people and the coding agents they work with.",
+      "summary": "Wavlake is a music platform on Nostr. Its catalog is open events on its relay, and its HTTP API publishes music, charges for a play and runs accounts. These docs are for people and the coding agents they work with.",
       "section": "home",
       "source": "guide",
-      "status": "coming-soon",
+      "status": "written",
       "anchors": [
+        "what-the-api-is-for",
+        "fetch-a-track-in-3-steps",
+        "releases",
+        "where-a-coding-agent-starts",
         "sections",
-        "for-coding-agents"
+        "files"
       ]
     },
     {
       "path": "/quickstart/",
       "markdown": "/quickstart.md",
       "title": "Quickstart",
-      "summary": "Where a new developer starts.",
+      "summary": "Fetch a track from the relay and play it, in three steps.",
       "section": "quickstart",
       "source": "guide",
-      "status": "coming-soon",
+      "status": "written",
       "anchors": [
-        "status",
+        "fetch-a-track-in-3-steps",
+        "releases",
+        "sign-a-request",
+        "where-to-go-next",
         "read-this-page-as-markdown"
+      ]
+    },
+    {
+      "path": "/protocol/",
+      "markdown": "/protocol.md",
+      "title": "The Wavlake protocol",
+      "summary": "What Wavlake publishes as open Nostr events, on which relay, the order to read these pages in, and where the machine-readable files are.",
+      "section": "protocol",
+      "source": "protocol",
+      "status": "written",
+      "protocol_type": "reference",
+      "anchors": [
+        "what-wavlake-publishes",
+        "where-to-read-it",
+        "reading-order",
+        "machine-readable-files",
+        "examples-and-placeholders",
+        "status-words"
+      ]
+    },
+    {
+      "path": "/protocol/guide/",
+      "markdown": "/protocol/guide.md",
+      "title": "Build a client on Wavlake",
+      "summary": "How a player, library tool or agent reads Wavlake's catalog from its relay, plays and pays for tracks with signed requests, and reads tips and receipts.",
+      "section": "protocol",
+      "source": "protocol",
+      "status": "written",
+      "protocol_type": "guide",
+      "anchors": [
+        "at-a-glance",
+        "mistakes-clients-make",
+        "1-words-used-here",
+        "2-where-things-live",
+        "3-reading-the-catalog",
+        "channels",
+        "4-signing-requests-nip-98",
+        "5-playing-a-track",
+        "51-pay-as-you-go-pay-then-play",
+        "52-members-play-then-pay-at-30-seconds",
+        "53-a-free-sample",
+        "54-confirming-a-play-that-cost-nothing",
+        "55-the-client-tag",
+        "6-endpoint-reference-audio",
+        "get-apiv1audiodtag",
+        "post-apiv1audiodtagpay",
+        "post-apiv1audiodtagconfirm",
+        "7-the-listeners-balance",
+        "get-apiv1listenerbalance",
+        "get-apiv1listenerspending",
+        "get-apiv1listenerstreams",
+        "anonymous-listening",
+        "adding-credits",
+        "8-tips-names-and-receipts",
+        "9-responses-and-errors",
+        "10-limits",
+        "11-publishing-music",
+        "12-not-covered-by-this-guide",
+        "13-before-you-ship",
+        "14-telling-wavlake-something-is-wrong",
+        "15-recipes",
+        "151-find-a-channel-and-its-owner",
+        "152-list-a-channels-releases",
+        "153-resolve-a-release-to-its-tracks-in-order",
+        "154-find-the-stream-url",
+        "155-play-the-free-sample-of-a-paid-track",
+        "156-read-a-402-challenge",
+        "157-pay-then-play",
+        "158-read-a-listeners-balance",
+        "159-read-tips-on-a-track",
+        "1510-read-comments-on-a-track",
+        "1511-read-the-play-receipts-for-a-track"
+      ]
+    },
+    {
+      "path": "/protocol/music/",
+      "markdown": "/protocol/music.md",
+      "title": "Music: tracks and releases",
+      "summary": "Tracks on kind 36787 and releases on kind 34139 with t=album: the tags, the track order, colon-safe coordinates and how to read them from Wavlake's relay.",
+      "section": "protocol",
+      "source": "protocol",
+      "status": "written",
+      "protocol_type": "nip-draft",
+      "anchors": [
+        "at-a-glance",
+        "common-mistakes",
+        "conventions",
+        "kind-36787-track",
+        "kind-34139-with-talbum-release",
+        "orphans",
+        "a-minimal-reader",
+        "rationale",
+        "wavlake-notes",
+        "which-tracks-are-wavlakes",
+        "values-wavlake-writes",
+        "drafts-kind-31234"
+      ]
+    },
+    {
+      "path": "/protocol/paid-media/",
+      "markdown": "/protocol/paid-media.md",
+      "title": "Paid media",
+      "summary": "How a Nostr event says its media file costs money, how any client plays the free sample, and how a client pays the host for the full file.",
+      "section": "protocol",
+      "source": "protocol",
+      "status": "written",
+      "protocol_type": "nip-draft",
+      "anchors": [
+        "at-a-glance",
+        "a-minimal-paid-track",
+        "mistakes-clients-make",
+        "terms",
+        "tags-on-the-media-event",
+        "the-url-tag",
+        "honor-items",
+        "playing-the-full-file",
+        "ledger_debit-a-balance-the-host-holds",
+        "serve-then-debit",
+        "attribution",
+        "auto-pay",
+        "buying-an-item",
+        "clients-that-take-no-payment",
+        "relationship-to-other-nips",
+        "wavlake-as-a-host",
+        "status"
+      ]
+    },
+    {
+      "path": "/protocol/spend-contract-v1/",
+      "markdown": "/protocol/spend-contract-v1.md",
+      "title": "Spend contract v1",
+      "summary": "The HTTP calls a client makes to play a paid Wavlake track with the listener's own key: the 402, the signed debit, the full file, the free sample and the play confirm.",
+      "section": "protocol",
+      "source": "protocol",
+      "status": "written",
+      "protocol_type": "spec",
+      "anchors": [
+        "1-overview",
+        "2-versioning",
+        "3-the-402-challenge",
+        "4-the-debit--post-apiv1audiodtagpay",
+        "the-listeners-balance",
+        "5-serve-semantics-after-payment",
+        "6-explicit-preview-payg-surface",
+        "10-conformance-checklist-for-client-authors"
+      ]
+    },
+    {
+      "path": "/protocol/receipts/",
+      "markdown": "/protocol/receipts.md",
+      "title": "Settlement receipts",
+      "summary": "Kind 9444 is a host-signed public receipt for a play, a purchase or a distribution: who signs it, every tag, how to query it, and what it does not prove.",
+      "section": "protocol",
+      "source": "protocol",
+      "status": "written",
+      "protocol_type": "nip-draft",
+      "anchors": [
+        "quick-start",
+        "mistakes-clients-make",
+        "overview",
+        "when-a-receipt-is-published",
+        "kind-9444",
+        "coordinates",
+        "units",
+        "settlement-classes",
+        "fee-and-net",
+        "semantics",
+        "privacy",
+        "publisher-verification",
+        "querying",
+        "completeness-the-periodic-signed-summary",
+        "rationale",
+        "wavlake-notes"
+      ]
+    },
+    {
+      "path": "/protocol/channels/",
+      "markdown": "/protocol/channels.md",
+      "title": "Channels as NIP-29 groups",
+      "summary": "How a Wavlake channel works as a plain NIP-29 group: who signs each event, where to read it, its extra metadata, its catalog and its posts, comments, likes and follows.",
+      "section": "protocol",
+      "source": "protocol",
+      "status": "written",
+      "protocol_type": "profile",
+      "anchors": [
+        "the-kinds",
+        "where-to-read-a-channel",
+        "what-stays-standard",
+        "create-edit-read",
+        "the-extra-39000-fields",
+        "mistakes-clients-make",
+        "the-catalog-set",
+        "the-h-tag-on-content",
+        "joining-following-and-leaving",
+        "posts-comments-and-likes",
+        "featured-song-and-hiding",
+        "handing-a-channel-over",
+        "deleting-a-channel",
+        "when-the-relay-key-acts",
+        "pointing-at-a-channel",
+        "relay-rules",
+        "kind-30445-is-retiring",
+        "wavlakes-own-apps"
+      ]
+    },
+    {
+      "path": "/protocol/lists/",
+      "markdown": "/protocol/lists.md",
+      "title": "Library sets and playlists",
+      "summary": "How Wavlake stores saved songs, saved releases, followed playlists and playlists as NIP-51 sets and kind 34139 events.",
+      "section": "protocol",
+      "source": "protocol",
+      "status": "written",
+      "protocol_type": "profile",
+      "anchors": [
+        "at-a-glance",
+        "where-to-read-them",
+        "library-sets-kind-30003",
+        "tags",
+        "example",
+        "reading-a-set",
+        "writing-a-set",
+        "playlists-kind-34139",
+        "tags-1",
+        "example-1",
+        "writing-a-playlist",
+        "private-playlists",
+        "deleting-a-playlist",
+        "mistakes-clients-make"
+      ]
+    },
+    {
+      "path": "/protocol/social/",
+      "markdown": "/protocol/social.md",
+      "title": "Profiles, tips and activity",
+      "summary": "How Wavlake uses profiles, names, follows, tips, the verified check and show dates, and which of them are live.",
+      "section": "protocol",
+      "source": "protocol",
+      "status": "written",
+      "protocol_type": "profile",
+      "anchors": [
+        "at-a-glance",
+        "profiles-kind-0",
+        "fields-wavlake-writes",
+        "example",
+        "reading-a-profile",
+        "writing-a-profile",
+        "names",
+        "nip-05-at-wavlakecom",
+        "resolving-a-name-with-the-api",
+        "lightning-addresses",
+        "following-people-kind-3",
+        "tips-nip-57",
+        "who-gets-paid",
+        "the-tip-request-kind-9734",
+        "receipts-kind-9735",
+        "the-verified-check-nip-58",
+        "show-dates-kind-31922",
+        "now-playing-kind-30315",
+        "live-streams-chat-and-statuses",
+        "mistakes-clients-make"
+      ]
+    },
+    {
+      "path": "/protocol/kinds/",
+      "markdown": "/protocol/kinds.md",
+      "title": "Every kind Wavlake uses",
+      "summary": "Each Nostr event kind Wavlake reads or writes, with its status, who signs it and the document that specifies it.",
+      "section": "protocol",
+      "source": "protocol",
+      "status": "written",
+      "protocol_type": "reference",
+      "anchors": [
+        "1-conventions",
+        "2-tracks-and-releases",
+        "3-channels",
+        "4-every-kind",
+        "41-music-channels-and-receipts",
+        "42-channels",
+        "43-people-libraries-and-settings",
+        "44-built-but-not-switched-on",
+        "45-other-media-reserved",
+        "46-declared-and-not-in-use",
+        "47-retired",
+        "5-relay-rules",
+        "6-reading-a-channels-music-start-to-finish"
+      ]
+    },
+    {
+      "path": "/protocol/standard-nips/",
+      "markdown": "/protocol/standard-nips.md",
+      "title": "Standard NIPs Wavlake uses",
+      "summary": "Which standard NIPs Wavlake uses, how, where it differs from the NIP text, and the status of each.",
+      "section": "protocol",
+      "source": "protocol",
+      "status": "written",
+      "protocol_type": "reference",
+      "anchors": [
+        "standard-nip-usage--divergence-matrix",
+        "nips-wavlake-does-not-use"
+      ]
+    },
+    {
+      "path": "/protocol/relay/",
+      "markdown": "/protocol/relay.md",
+      "title": "The Wavlake relay",
+      "summary": "What wss://relay.wavlake.com accepts from anyone, what only through Wavlake's API, what it signs itself, and its exact refusal messages.",
+      "section": "protocol",
+      "source": "protocol",
+      "status": "written",
+      "protocol_type": "reference",
+      "anchors": [
+        "addresses",
+        "the-relay-information-document",
+        "who-signs-what",
+        "accepted-from-anyone",
+        "accepted-only-through-wavlakes-api",
+        "channels",
+        "what-the-relay-signs",
+        "refused-everywhere",
+        "clock-window",
+        "refusal-messages",
+        "any-event",
+        "music-and-listings",
+        "content-in-a-channel",
+        "group-events",
+        "busy-or-starting",
+        "moderation",
+        "paging",
+        "limits",
+        "mistakes-clients-make"
       ]
     },
     {
       "path": "/concepts/",
       "markdown": "/concepts.md",
       "title": "Concepts",
-      "summary": "The ideas behind the open protocol and signed requests.",
+      "summary": "Keys, the catalog, credits, paid plays, purchases and tips, in a few lines each.",
       "section": "concepts",
       "source": "guide",
-      "status": "coming-soon",
+      "status": "written",
       "anchors": [
-        "status",
+        "a-key-is-an-account",
+        "the-catalog-is-open",
+        "credits-and-paid-plays",
+        "buying-music-to-keep",
+        "tips",
+        "how-artists-are-paid",
+        "what-the-api-is-for",
         "read-this-page-as-markdown"
       ]
     },
@@ -72,12 +415,16 @@
       "path": "/api-reference/",
       "markdown": "/api-reference.md",
       "title": "API reference",
-      "summary": "The REST API, call by call.",
+      "summary": "What Wavlake's HTTP API does, how to sign a request, and the OpenAPI file.",
       "section": "api-reference",
       "source": "guide",
-      "status": "coming-soon",
+      "status": "written",
       "anchors": [
-        "status",
+        "the-openapi-file",
+        "the-main-calls",
+        "signing-a-request",
+        "answers-and-errors",
+        "what-to-build-against",
         "read-this-page-as-markdown"
       ]
     },
@@ -101,30 +448,17 @@
       ]
     },
     {
-      "path": "/event-reference/",
-      "markdown": "/event-reference.md",
-      "title": "Event reference",
-      "summary": "Events on the open protocol.",
-      "section": "event-reference",
-      "source": "guide",
-      "status": "coming-soon",
-      "anchors": [
-        "status",
-        "read-this-page-as-markdown"
-      ]
-    },
-    {
       "path": "/agents-and-mcp/",
       "markdown": "/agents-and-mcp.md",
       "title": "Agents and MCP",
-      "summary": "How a coding agent reads this site.",
+      "summary": "How a coding agent reads this site and works with Wavlake.",
       "section": "agents-and-mcp",
       "source": "guide",
-      "status": "coming-soon",
+      "status": "written",
       "anchors": [
-        "status",
+        "where-a-coding-agent-starts",
         "for-coding-agents",
-        "mcp-connection-details",
+        "working-with-a-persons-key",
         "read-this-page-as-markdown"
       ]
     },
@@ -135,11 +469,17 @@
       "summary": "What changed on this site.",
       "section": "changelog",
       "source": "guide",
-      "status": "coming-soon",
+      "status": "written",
       "anchors": [
-        "status",
+        "2026-12-14",
+        "2026-11-04",
         "read-this-page-as-markdown"
       ]
     }
-  ]
+  ],
+  "data": {
+    "kinds": "/protocol/kinds.json",
+    "examples": "/protocol/examples.json",
+    "filters": "/protocol/filters.json"
+  }
 }

@@ -1,0 +1,725 @@
+{
+  "schema_version": 1,
+  "site": "https://dev.wavlake.com",
+  "note_signed": false,
+  "examples": [
+    {
+      "path": "/protocol/examples/channels/block-listener.json",
+      "url": "https://dev.wavlake.com/protocol/examples/channels/block-listener.json",
+      "unit": "channels",
+      "name": "block-listener",
+      "kind": 9001,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "joining-following-and-leaving"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/channels/catalog-set.json",
+      "url": "https://dev.wavlake.com/protocol/examples/channels/catalog-set.json",
+      "unit": "channels",
+      "name": "catalog-set",
+      "kind": 30004,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "the-catalog-set"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/channels/channel-admins.json",
+      "url": "https://dev.wavlake.com/protocol/examples/channels/channel-admins.json",
+      "unit": "channels",
+      "name": "channel-admins",
+      "kind": 39001,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "where-to-read-a-channel"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/channels/channel-create.json",
+      "url": "https://dev.wavlake.com/protocol/examples/channels/channel-create.json",
+      "unit": "channels",
+      "name": "channel-create",
+      "kind": 9007,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "create-edit-read"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/channels/channel-members.json",
+      "url": "https://dev.wavlake.com/protocol/examples/channels/channel-members.json",
+      "unit": "channels",
+      "name": "channel-members",
+      "kind": 39002,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "where-to-read-a-channel"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/channels/channel-metadata-edit.json",
+      "url": "https://dev.wavlake.com/protocol/examples/channels/channel-metadata-edit.json",
+      "unit": "channels",
+      "name": "channel-metadata-edit",
+      "kind": 9002,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "create-edit-read"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/channels/channel-metadata.json",
+      "url": "https://dev.wavlake.com/protocol/examples/channels/channel-metadata.json",
+      "unit": "channels",
+      "name": "channel-metadata",
+      "kind": 39000,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "where-to-read-a-channel"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/channels/channel-post.json",
+      "url": "https://dev.wavlake.com/protocol/examples/channels/channel-post.json",
+      "unit": "channels",
+      "name": "channel-post",
+      "kind": 11,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "posts-comments-and-likes"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/channels/comment-on-post.json",
+      "url": "https://dev.wavlake.com/protocol/examples/channels/comment-on-post.json",
+      "unit": "channels",
+      "name": "comment-on-post",
+      "kind": 1111,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "posts-comments-and-likes"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/channels/featured-song.json",
+      "url": "https://dev.wavlake.com/protocol/examples/channels/featured-song.json",
+      "unit": "channels",
+      "name": "featured-song",
+      "kind": 9010,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "featured-song-and-hiding"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/channels/followed-channels.json",
+      "url": "https://dev.wavlake.com/protocol/examples/channels/followed-channels.json",
+      "unit": "channels",
+      "name": "followed-channels",
+      "kind": 10009,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "joining-following-and-leaving"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/channels/handover-offer.json",
+      "url": "https://dev.wavlake.com/protocol/examples/channels/handover-offer.json",
+      "unit": "channels",
+      "name": "handover-offer",
+      "kind": 9000,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "handing-a-channel-over"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/channels/hide-comment.json",
+      "url": "https://dev.wavlake.com/protocol/examples/channels/hide-comment.json",
+      "unit": "channels",
+      "name": "hide-comment",
+      "kind": 9005,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "featured-song-and-hiding"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/channels/join-answer.json",
+      "url": "https://dev.wavlake.com/protocol/examples/channels/join-answer.json",
+      "unit": "channels",
+      "name": "join-answer",
+      "kind": 9000,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "joining-following-and-leaving"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/channels/join-request.json",
+      "url": "https://dev.wavlake.com/protocol/examples/channels/join-request.json",
+      "unit": "channels",
+      "name": "join-request",
+      "kind": 9021,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "joining-following-and-leaving"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/channels/like-on-post.json",
+      "url": "https://dev.wavlake.com/protocol/examples/channels/like-on-post.json",
+      "unit": "channels",
+      "name": "like-on-post",
+      "kind": 7,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "posts-comments-and-likes"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/channels/refused-pin-by-event-id.json",
+      "url": "https://dev.wavlake.com/protocol/examples/channels/refused-pin-by-event-id.json",
+      "unit": "channels",
+      "name": "refused-pin-by-event-id",
+      "kind": 9010,
+      "valid": false,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "mistakes-clients-make"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/guide/http-auth-audio.json",
+      "url": "https://dev.wavlake.com/protocol/examples/guide/http-auth-audio.json",
+      "unit": "guide",
+      "name": "http-auth-audio",
+      "kind": 27235,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/guide/",
+          "anchor": "4-signing-requests-nip-98"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/guide/http-auth-confirm.json",
+      "url": "https://dev.wavlake.com/protocol/examples/guide/http-auth-confirm.json",
+      "unit": "guide",
+      "name": "http-auth-confirm",
+      "kind": 27235,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/guide/",
+          "anchor": "4-signing-requests-nip-98"
+        },
+        {
+          "page": "/protocol/spend-contract-v1/",
+          "anchor": "5-serve-semantics-after-payment"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/guide/http-auth-pay.json",
+      "url": "https://dev.wavlake.com/protocol/examples/guide/http-auth-pay.json",
+      "unit": "guide",
+      "name": "http-auth-pay",
+      "kind": 27235,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/guide/",
+          "anchor": "4-signing-requests-nip-98"
+        },
+        {
+          "page": "/protocol/paid-media/",
+          "anchor": "ledger_debit-a-balance-the-host-holds"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/lists-and-social/follow-list.json",
+      "url": "https://dev.wavlake.com/protocol/examples/lists-and-social/follow-list.json",
+      "unit": "lists-and-social",
+      "name": "follow-list",
+      "kind": 3,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/social/",
+          "anchor": "following-people-kind-3"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/lists-and-social/followed-playlists.json",
+      "url": "https://dev.wavlake.com/protocol/examples/lists-and-social/followed-playlists.json",
+      "unit": "lists-and-social",
+      "name": "followed-playlists",
+      "kind": 30003,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/lists/",
+          "anchor": "example"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/lists-and-social/library-releases.json",
+      "url": "https://dev.wavlake.com/protocol/examples/lists-and-social/library-releases.json",
+      "unit": "lists-and-social",
+      "name": "library-releases",
+      "kind": 30003,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/lists/",
+          "anchor": "example"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/lists-and-social/library-songs.json",
+      "url": "https://dev.wavlake.com/protocol/examples/lists-and-social/library-songs.json",
+      "unit": "lists-and-social",
+      "name": "library-songs",
+      "kind": 30003,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/lists/",
+          "anchor": "example"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/lists-and-social/playlist-deletion.json",
+      "url": "https://dev.wavlake.com/protocol/examples/lists-and-social/playlist-deletion.json",
+      "unit": "lists-and-social",
+      "name": "playlist-deletion",
+      "kind": 5,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/lists/",
+          "anchor": "deleting-a-playlist"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/lists-and-social/playlist.json",
+      "url": "https://dev.wavlake.com/protocol/examples/lists-and-social/playlist.json",
+      "unit": "lists-and-social",
+      "name": "playlist",
+      "kind": 34139,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/lists/",
+          "anchor": "example-1"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/lists-and-social/profile.json",
+      "url": "https://dev.wavlake.com/protocol/examples/lists-and-social/profile.json",
+      "unit": "lists-and-social",
+      "name": "profile",
+      "kind": 0,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/social/",
+          "anchor": "example"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/lists-and-social/refused-playlist-with-album-topic.json",
+      "url": "https://dev.wavlake.com/protocol/examples/lists-and-social/refused-playlist-with-album-topic.json",
+      "unit": "lists-and-social",
+      "name": "refused-playlist-with-album-topic",
+      "kind": 34139,
+      "valid": false,
+      "pages": [
+        {
+          "page": "/protocol/lists/",
+          "anchor": "mistakes-clients-make"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/lists-and-social/show-date-to-come.json",
+      "url": "https://dev.wavlake.com/protocol/examples/lists-and-social/show-date-to-come.json",
+      "unit": "lists-and-social",
+      "name": "show-date-to-come",
+      "kind": 31922,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/social/",
+          "anchor": "show-dates-kind-31922"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/lists-and-social/show.json",
+      "url": "https://dev.wavlake.com/protocol/examples/lists-and-social/show.json",
+      "unit": "lists-and-social",
+      "name": "show",
+      "kind": 31922,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/social/",
+          "anchor": "show-dates-kind-31922"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/lists-and-social/tip-request-channel.json",
+      "url": "https://dev.wavlake.com/protocol/examples/lists-and-social/tip-request-channel.json",
+      "unit": "lists-and-social",
+      "name": "tip-request-channel",
+      "kind": 9734,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/social/",
+          "anchor": "the-tip-request-kind-9734"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/lists-and-social/tip-request-release.json",
+      "url": "https://dev.wavlake.com/protocol/examples/lists-and-social/tip-request-release.json",
+      "unit": "lists-and-social",
+      "name": "tip-request-release",
+      "kind": 9734,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/social/",
+          "anchor": "the-tip-request-kind-9734"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/lists-and-social/tip-request-track.json",
+      "url": "https://dev.wavlake.com/protocol/examples/lists-and-social/tip-request-track.json",
+      "unit": "lists-and-social",
+      "name": "tip-request-track",
+      "kind": 9734,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/social/",
+          "anchor": "the-tip-request-kind-9734"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/lists-and-social/verified-badge-award.json",
+      "url": "https://dev.wavlake.com/protocol/examples/lists-and-social/verified-badge-award.json",
+      "unit": "lists-and-social",
+      "name": "verified-badge-award",
+      "kind": 8,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/social/",
+          "anchor": "the-verified-check-nip-58"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/lists-and-social/verified-badge-definition.json",
+      "url": "https://dev.wavlake.com/protocol/examples/lists-and-social/verified-badge-definition.json",
+      "unit": "lists-and-social",
+      "name": "verified-badge-definition",
+      "kind": 30009,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/social/",
+          "anchor": "the-verified-check-nip-58"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/music/refused-track-audio-of-another-track.json",
+      "url": "https://dev.wavlake.com/protocol/examples/music/refused-track-audio-of-another-track.json",
+      "unit": "music",
+      "name": "refused-track-audio-of-another-track",
+      "kind": 36787,
+      "valid": false,
+      "pages": [
+        {
+          "page": "/protocol/music/",
+          "anchor": "common-mistakes"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/music/refused-track-without-audio.json",
+      "url": "https://dev.wavlake.com/protocol/examples/music/refused-track-without-audio.json",
+      "unit": "music",
+      "name": "refused-track-without-audio",
+      "kind": 36787,
+      "valid": false,
+      "pages": [
+        {
+          "page": "/protocol/music/",
+          "anchor": "common-mistakes"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/music/release-album.json",
+      "url": "https://dev.wavlake.com/protocol/examples/music/release-album.json",
+      "unit": "music",
+      "name": "release-album",
+      "kind": 34139,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/music/",
+          "anchor": "at-a-glance"
+        },
+        {
+          "page": "/protocol/music/",
+          "anchor": "kind-34139-with-talbum-release"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/music/track-free.json",
+      "url": "https://dev.wavlake.com/protocol/examples/music/track-free.json",
+      "unit": "music",
+      "name": "track-free",
+      "kind": 36787,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/music/",
+          "anchor": "at-a-glance"
+        },
+        {
+          "page": "/protocol/paid-media/",
+          "anchor": "a-minimal-paid-track"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/music/track-paid.json",
+      "url": "https://dev.wavlake.com/protocol/examples/music/track-paid.json",
+      "unit": "music",
+      "name": "track-paid",
+      "kind": 36787,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/music/",
+          "anchor": "at-a-glance"
+        },
+        {
+          "page": "/protocol/music/",
+          "anchor": "kind-36787-track"
+        },
+        {
+          "page": "/protocol/paid-media/",
+          "anchor": "a-minimal-paid-track"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/paid-media/track-paid.json",
+      "url": "https://dev.wavlake.com/protocol/examples/paid-media/track-paid.json",
+      "unit": "paid-media",
+      "name": "track-paid",
+      "kind": 36787,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/paid-media/",
+          "anchor": "a-minimal-paid-track"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/receipts/receipt-free-play.json",
+      "url": "https://dev.wavlake.com/protocol/examples/receipts/receipt-free-play.json",
+      "unit": "receipts",
+      "name": "receipt-free-play",
+      "kind": 9444,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/receipts/",
+          "anchor": "kind-9444"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/receipts/receipt-generous-sweep.json",
+      "url": "https://dev.wavlake.com/protocol/examples/receipts/receipt-generous-sweep.json",
+      "unit": "receipts",
+      "name": "receipt-generous-sweep",
+      "kind": 9444,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/receipts/",
+          "anchor": "kind-9444"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/receipts/receipt-paid-play.json",
+      "url": "https://dev.wavlake.com/protocol/examples/receipts/receipt-paid-play.json",
+      "unit": "receipts",
+      "name": "receipt-paid-play",
+      "kind": 9444,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/receipts/",
+          "anchor": "quick-start"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/receipts/receipt-pool-distribution.json",
+      "url": "https://dev.wavlake.com/protocol/examples/receipts/receipt-pool-distribution.json",
+      "unit": "receipts",
+      "name": "receipt-pool-distribution",
+      "kind": 9444,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/receipts/",
+          "anchor": "kind-9444"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/receipts/receipt-purchase.json",
+      "url": "https://dev.wavlake.com/protocol/examples/receipts/receipt-purchase.json",
+      "unit": "receipts",
+      "name": "receipt-purchase",
+      "kind": 9444,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/receipts/",
+          "anchor": "kind-9444"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/vocabulary/deletion-release-and-tracks.json",
+      "url": "https://dev.wavlake.com/protocol/examples/vocabulary/deletion-release-and-tracks.json",
+      "unit": "vocabulary",
+      "name": "deletion-release-and-tracks",
+      "kind": 5,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/relay/",
+          "anchor": "accepted-from-anyone"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/vocabulary/refused-create-invite.json",
+      "url": "https://dev.wavlake.com/protocol/examples/vocabulary/refused-create-invite.json",
+      "unit": "vocabulary",
+      "name": "refused-create-invite",
+      "kind": 9009,
+      "valid": false,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "mistakes-clients-make"
+        },
+        {
+          "page": "/protocol/relay/",
+          "anchor": "refused-everywhere"
+        }
+      ]
+    },
+    {
+      "path": "/protocol/examples/vocabulary/refused-group-metadata-from-artist.json",
+      "url": "https://dev.wavlake.com/protocol/examples/vocabulary/refused-group-metadata-from-artist.json",
+      "unit": "vocabulary",
+      "name": "refused-group-metadata-from-artist",
+      "kind": 39000,
+      "valid": false,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "relay-rules"
+        },
+        {
+          "page": "/protocol/relay/",
+          "anchor": "refused-everywhere"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "kind": 39000,
+  "pubkey": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+  "created_at": 1764547200,
+  "tags": [
+    ["d", "9f2c41ab7d0e4c6180b35ea9c7d21f08"],
+    ["name", "Synth Explorer"],
+    ["slug", "synth-explorer"],
+    ["catalog", "30004:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:9f2c41ab7d0e4c6180b35ea9c7d21f08", ""],
+    ["supported_kinds", "11", "1111", "36787", "34139", "54", "10154", "30311"]
+  ],
+  "content": ""
+}

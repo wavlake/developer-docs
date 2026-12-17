@@ -1,0 +1,1256 @@
+{
+  "schema_version": 1,
+  "site": "https://dev.wavlake.com",
+  "relay": "wss://relay.wavlake.com",
+  "filters": [
+    {
+      "id": "overview-releases-by-artist",
+      "title": "Where to read it",
+      "anchor": "where-to-read-it",
+      "page": "/protocol/",
+      "url": "https://dev.wavlake.com/protocol/#where-to-read-it",
+      "filter": {
+        "kinds": [
+          34139
+        ],
+        "authors": [
+          "<artist-pubkey>"
+        ],
+        "#t": [
+          "album"
+        ],
+        "limit": 20
+      },
+      "params": [
+        "artist-pubkey"
+      ]
+    },
+    {
+      "id": "guide-channel-metadata",
+      "title": "15.1 Find a channel and its owner",
+      "anchor": "151-find-a-channel-and-its-owner",
+      "page": "/protocol/guide/",
+      "url": "https://dev.wavlake.com/protocol/guide/#151-find-a-channel-and-its-owner",
+      "filter": {
+        "kinds": [
+          39000
+        ],
+        "authors": [
+          "<relay-pubkey>"
+        ],
+        "#d": [
+          "<channel-id>"
+        ]
+      },
+      "params": [
+        "relay-pubkey",
+        "channel-id"
+      ]
+    },
+    {
+      "id": "guide-channel-roles",
+      "title": "15.1 Find a channel and its owner",
+      "anchor": "151-find-a-channel-and-its-owner",
+      "page": "/protocol/guide/",
+      "url": "https://dev.wavlake.com/protocol/guide/#151-find-a-channel-and-its-owner",
+      "filter": {
+        "kinds": [
+          39001
+        ],
+        "authors": [
+          "<relay-pubkey>"
+        ],
+        "#d": [
+          "<channel-id>"
+        ]
+      },
+      "params": [
+        "relay-pubkey",
+        "channel-id"
+      ]
+    },
+    {
+      "id": "guide-channel-catalog-set",
+      "title": "15.2 List a channel’s releases",
+      "anchor": "152-list-a-channels-releases",
+      "page": "/protocol/guide/",
+      "url": "https://dev.wavlake.com/protocol/guide/#152-list-a-channels-releases",
+      "filter": {
+        "kinds": [
+          30004
+        ],
+        "authors": [
+          "<owner-pubkey>"
+        ],
+        "#d": [
+          "<channel-id>"
+        ]
+      },
+      "params": [
+        "owner-pubkey",
+        "channel-id"
+      ]
+    },
+    {
+      "id": "guide-channel-releases-by-h",
+      "title": "15.2 List a channel’s releases",
+      "anchor": "152-list-a-channels-releases",
+      "page": "/protocol/guide/",
+      "url": "https://dev.wavlake.com/protocol/guide/#152-list-a-channels-releases",
+      "filter": {
+        "kinds": [
+          34139
+        ],
+        "#h": [
+          "<channel-id>"
+        ],
+        "#t": [
+          "album"
+        ],
+        "limit": 100
+      },
+      "params": [
+        "channel-id"
+      ]
+    },
+    {
+      "id": "guide-release-by-address",
+      "title": "15.3 Resolve a release to its tracks, in order",
+      "anchor": "153-resolve-a-release-to-its-tracks-in-order",
+      "page": "/protocol/guide/",
+      "url": "https://dev.wavlake.com/protocol/guide/#153-resolve-a-release-to-its-tracks-in-order",
+      "filter": {
+        "kinds": [
+          34139
+        ],
+        "authors": [
+          "<artist-pubkey>"
+        ],
+        "#d": [
+          "<release-d-tag>"
+        ]
+      },
+      "params": [
+        "artist-pubkey",
+        "release-d-tag"
+      ]
+    },
+    {
+      "id": "guide-release-tracks",
+      "title": "15.3 Resolve a release to its tracks, in order",
+      "anchor": "153-resolve-a-release-to-its-tracks-in-order",
+      "page": "/protocol/guide/",
+      "url": "https://dev.wavlake.com/protocol/guide/#153-resolve-a-release-to-its-tracks-in-order",
+      "filter": {
+        "kinds": [
+          36787
+        ],
+        "authors": [
+          "<artist-pubkey>"
+        ],
+        "#d": [
+          "<first-track-d-tag>",
+          "<second-track-d-tag>"
+        ]
+      },
+      "params": [
+        "artist-pubkey",
+        "first-track-d-tag",
+        "second-track-d-tag"
+      ]
+    },
+    {
+      "id": "guide-tracks-pointing-at-release",
+      "title": "15.3 Resolve a release to its tracks, in order",
+      "anchor": "153-resolve-a-release-to-its-tracks-in-order",
+      "page": "/protocol/guide/",
+      "url": "https://dev.wavlake.com/protocol/guide/#153-resolve-a-release-to-its-tracks-in-order",
+      "filter": {
+        "kinds": [
+          36787
+        ],
+        "#a": [
+          "34139:<artist-pubkey>:<release-d-tag>"
+        ]
+      },
+      "params": [
+        "artist-pubkey",
+        "release-d-tag"
+      ]
+    },
+    {
+      "id": "guide-track-tips",
+      "title": "15.9 Read tips on a track",
+      "anchor": "159-read-tips-on-a-track",
+      "page": "/protocol/guide/",
+      "url": "https://dev.wavlake.com/protocol/guide/#159-read-tips-on-a-track",
+      "filter": {
+        "kinds": [
+          9735
+        ],
+        "authors": [
+          "<address-server-pubkey>"
+        ],
+        "#a": [
+          "36787:<artist-pubkey>:<track-d-tag>"
+        ]
+      },
+      "params": [
+        "address-server-pubkey",
+        "artist-pubkey",
+        "track-d-tag"
+      ]
+    },
+    {
+      "id": "guide-channel-tips",
+      "title": "15.9 Read tips on a track",
+      "anchor": "159-read-tips-on-a-track",
+      "page": "/protocol/guide/",
+      "url": "https://dev.wavlake.com/protocol/guide/#159-read-tips-on-a-track",
+      "filter": {
+        "kinds": [
+          9735
+        ],
+        "authors": [
+          "<address-server-pubkey>"
+        ],
+        "#a": [
+          "39000:<relay-pubkey>:<channel-id>",
+          "30445:<owner-pubkey>:<channel-id>"
+        ]
+      },
+      "params": [
+        "address-server-pubkey",
+        "relay-pubkey",
+        "channel-id",
+        "owner-pubkey"
+      ]
+    },
+    {
+      "id": "guide-creator-tips",
+      "title": "15.9 Read tips on a track",
+      "anchor": "159-read-tips-on-a-track",
+      "page": "/protocol/guide/",
+      "url": "https://dev.wavlake.com/protocol/guide/#159-read-tips-on-a-track",
+      "filter": {
+        "kinds": [
+          9735
+        ],
+        "authors": [
+          "<address-server-pubkey>"
+        ],
+        "#p": [
+          "<artist-pubkey>"
+        ]
+      },
+      "params": [
+        "address-server-pubkey",
+        "artist-pubkey"
+      ]
+    },
+    {
+      "id": "guide-track-comments",
+      "title": "15.10 Read comments on a track",
+      "anchor": "1510-read-comments-on-a-track",
+      "page": "/protocol/guide/",
+      "url": "https://dev.wavlake.com/protocol/guide/#1510-read-comments-on-a-track",
+      "filter": {
+        "kinds": [
+          1111
+        ],
+        "#A": [
+          "36787:<artist-pubkey>:<track-d-tag>"
+        ],
+        "limit": 50
+      },
+      "params": [
+        "artist-pubkey",
+        "track-d-tag"
+      ]
+    },
+    {
+      "id": "guide-track-comments-lowercase",
+      "title": "15.10 Read comments on a track",
+      "anchor": "1510-read-comments-on-a-track",
+      "page": "/protocol/guide/",
+      "url": "https://dev.wavlake.com/protocol/guide/#1510-read-comments-on-a-track",
+      "filter": {
+        "kinds": [
+          1111
+        ],
+        "#a": [
+          "36787:<artist-pubkey>:<track-d-tag>"
+        ],
+        "limit": 50
+      },
+      "params": [
+        "artist-pubkey",
+        "track-d-tag"
+      ]
+    },
+    {
+      "id": "guide-comment-deletions",
+      "title": "15.10 Read comments on a track",
+      "anchor": "1510-read-comments-on-a-track",
+      "page": "/protocol/guide/",
+      "url": "https://dev.wavlake.com/protocol/guide/#1510-read-comments-on-a-track",
+      "filter": {
+        "kinds": [
+          5
+        ],
+        "#e": [
+          "<comment-event-id>"
+        ]
+      },
+      "params": [
+        "comment-event-id"
+      ]
+    },
+    {
+      "id": "guide-track-receipts",
+      "title": "15.11 Read the play receipts for a track",
+      "anchor": "1511-read-the-play-receipts-for-a-track",
+      "page": "/protocol/guide/",
+      "url": "https://dev.wavlake.com/protocol/guide/#1511-read-the-play-receipts-for-a-track",
+      "filter": {
+        "kinds": [
+          9444
+        ],
+        "authors": [
+          "<receipt-pubkey>"
+        ],
+        "#a": [
+          "36787:<artist-pubkey>:<track-d-tag>"
+        ]
+      },
+      "params": [
+        "receipt-pubkey",
+        "artist-pubkey",
+        "track-d-tag"
+      ]
+    },
+    {
+      "id": "music-release-by-address",
+      "title": "At a glance",
+      "anchor": "at-a-glance",
+      "page": "/protocol/music/",
+      "url": "https://dev.wavlake.com/protocol/music/#at-a-glance",
+      "filter": {
+        "kinds": [
+          34139
+        ],
+        "authors": [
+          "<artist-pubkey>"
+        ],
+        "#d": [
+          "<release-d-tag>"
+        ]
+      },
+      "params": [
+        "artist-pubkey",
+        "release-d-tag"
+      ]
+    },
+    {
+      "id": "music-releases-by-artist",
+      "title": "At a glance",
+      "anchor": "at-a-glance",
+      "page": "/protocol/music/",
+      "url": "https://dev.wavlake.com/protocol/music/#at-a-glance",
+      "filter": {
+        "kinds": [
+          34139
+        ],
+        "authors": [
+          "<artist-pubkey>"
+        ],
+        "#t": [
+          "album"
+        ],
+        "limit": 100
+      },
+      "params": [
+        "artist-pubkey"
+      ]
+    },
+    {
+      "id": "music-tracks-by-address",
+      "title": "At a glance",
+      "anchor": "at-a-glance",
+      "page": "/protocol/music/",
+      "url": "https://dev.wavlake.com/protocol/music/#at-a-glance",
+      "filter": {
+        "kinds": [
+          36787
+        ],
+        "authors": [
+          "<artist-pubkey>"
+        ],
+        "#d": [
+          "<first-track-d-tag>",
+          "<second-track-d-tag>"
+        ]
+      },
+      "params": [
+        "artist-pubkey",
+        "first-track-d-tag",
+        "second-track-d-tag"
+      ]
+    },
+    {
+      "id": "music-tracks-naming-release",
+      "title": "At a glance",
+      "anchor": "at-a-glance",
+      "page": "/protocol/music/",
+      "url": "https://dev.wavlake.com/protocol/music/#at-a-glance",
+      "filter": {
+        "kinds": [
+          36787
+        ],
+        "#a": [
+          "34139:<artist-pubkey>:<release-d-tag>"
+        ]
+      },
+      "params": [
+        "artist-pubkey",
+        "release-d-tag"
+      ]
+    },
+    {
+      "id": "music-releases-in-channel",
+      "title": "At a glance",
+      "anchor": "at-a-glance",
+      "page": "/protocol/music/",
+      "url": "https://dev.wavlake.com/protocol/music/#at-a-glance",
+      "filter": {
+        "kinds": [
+          34139
+        ],
+        "#h": [
+          "<channel-id>"
+        ],
+        "#t": [
+          "album"
+        ]
+      },
+      "params": [
+        "channel-id"
+      ]
+    },
+    {
+      "id": "paid-media-track-by-address",
+      "title": "At a glance",
+      "anchor": "at-a-glance",
+      "page": "/protocol/paid-media/",
+      "url": "https://dev.wavlake.com/protocol/paid-media/#at-a-glance",
+      "filter": {
+        "kinds": [
+          36787
+        ],
+        "authors": [
+          "<artist-pubkey>"
+        ],
+        "#d": [
+          "<track-d-tag>"
+        ]
+      },
+      "params": [
+        "artist-pubkey",
+        "track-d-tag"
+      ]
+    },
+    {
+      "id": "paid-media-artist-tracks",
+      "title": "At a glance",
+      "anchor": "at-a-glance",
+      "page": "/protocol/paid-media/",
+      "url": "https://dev.wavlake.com/protocol/paid-media/#at-a-glance",
+      "filter": {
+        "kinds": [
+          36787
+        ],
+        "authors": [
+          "<artist-pubkey>"
+        ],
+        "limit": 100
+      },
+      "params": [
+        "artist-pubkey"
+      ]
+    },
+    {
+      "id": "receipts-for-a-track",
+      "title": "Quick start",
+      "anchor": "quick-start",
+      "page": "/protocol/receipts/",
+      "url": "https://dev.wavlake.com/protocol/receipts/#quick-start",
+      "filter": {
+        "kinds": [
+          9444
+        ],
+        "authors": [
+          "cb430f31576d3c6584e2b8684dbe6235e5f47c7679e0db296915d7b530e127e8"
+        ],
+        "#a": [
+          "36787:<artist-pubkey>:<track-d-tag>"
+        ],
+        "limit": 100
+      },
+      "params": [
+        "artist-pubkey",
+        "track-d-tag"
+      ]
+    },
+    {
+      "id": "receipts-for-an-artist",
+      "title": "Quick start",
+      "anchor": "quick-start",
+      "page": "/protocol/receipts/",
+      "url": "https://dev.wavlake.com/protocol/receipts/#quick-start",
+      "filter": {
+        "kinds": [
+          9444
+        ],
+        "authors": [
+          "cb430f31576d3c6584e2b8684dbe6235e5f47c7679e0db296915d7b530e127e8"
+        ],
+        "#p": [
+          "<artist-pubkey>"
+        ],
+        "limit": 100
+      },
+      "params": [
+        "artist-pubkey"
+      ]
+    },
+    {
+      "id": "receipts-by-a-listener",
+      "title": "Quick start",
+      "anchor": "quick-start",
+      "page": "/protocol/receipts/",
+      "url": "https://dev.wavlake.com/protocol/receipts/#quick-start",
+      "filter": {
+        "kinds": [
+          9444
+        ],
+        "authors": [
+          "cb430f31576d3c6584e2b8684dbe6235e5f47c7679e0db296915d7b530e127e8"
+        ],
+        "#P": [
+          "<listener-pubkey>"
+        ],
+        "limit": 100
+      },
+      "params": [
+        "listener-pubkey"
+      ]
+    },
+    {
+      "id": "receipts-latest",
+      "title": "Quick start",
+      "anchor": "quick-start",
+      "page": "/protocol/receipts/",
+      "url": "https://dev.wavlake.com/protocol/receipts/#quick-start",
+      "filter": {
+        "kinds": [
+          9444
+        ],
+        "authors": [
+          "cb430f31576d3c6584e2b8684dbe6235e5f47c7679e0db296915d7b530e127e8"
+        ],
+        "limit": 20
+      },
+      "params": []
+    },
+    {
+      "id": "channel-description-by-id",
+      "title": "Where to read a channel",
+      "anchor": "where-to-read-a-channel",
+      "page": "/protocol/channels/",
+      "url": "https://dev.wavlake.com/protocol/channels/#where-to-read-a-channel",
+      "filter": {
+        "kinds": [
+          39000,
+          39001
+        ],
+        "authors": [
+          "<relay-pubkey>"
+        ],
+        "#d": [
+          "<channel-id>"
+        ]
+      },
+      "params": [
+        "relay-pubkey",
+        "channel-id"
+      ]
+    },
+    {
+      "id": "channels-of-a-person",
+      "title": "Where to read a channel",
+      "anchor": "where-to-read-a-channel",
+      "page": "/protocol/channels/",
+      "url": "https://dev.wavlake.com/protocol/channels/#where-to-read-a-channel",
+      "filter": {
+        "kinds": [
+          39001
+        ],
+        "authors": [
+          "<relay-pubkey>"
+        ],
+        "#p": [
+          "<person-pubkey>"
+        ]
+      },
+      "params": [
+        "relay-pubkey",
+        "person-pubkey"
+      ]
+    },
+    {
+      "id": "all-channel-descriptions",
+      "title": "Where to read a channel",
+      "anchor": "where-to-read-a-channel",
+      "page": "/protocol/channels/",
+      "url": "https://dev.wavlake.com/protocol/channels/#where-to-read-a-channel",
+      "filter": {
+        "kinds": [
+          39000
+        ],
+        "authors": [
+          "<relay-pubkey>"
+        ],
+        "limit": 100
+      },
+      "params": [
+        "relay-pubkey"
+      ]
+    },
+    {
+      "id": "channel-catalog-set",
+      "title": "The catalog set",
+      "anchor": "the-catalog-set",
+      "page": "/protocol/channels/",
+      "url": "https://dev.wavlake.com/protocol/channels/#the-catalog-set",
+      "filter": {
+        "kinds": [
+          30004
+        ],
+        "authors": [
+          "<owner-pubkey>"
+        ],
+        "#d": [
+          "<channel-id>"
+        ],
+        "limit": 1
+      },
+      "params": [
+        "owner-pubkey",
+        "channel-id"
+      ]
+    },
+    {
+      "id": "channel-releases-by-h",
+      "title": "The catalog set",
+      "anchor": "the-catalog-set",
+      "page": "/protocol/channels/",
+      "url": "https://dev.wavlake.com/protocol/channels/#the-catalog-set",
+      "filter": {
+        "kinds": [
+          34139
+        ],
+        "authors": [
+          "<owner-pubkey>"
+        ],
+        "#h": [
+          "<channel-id>"
+        ],
+        "#t": [
+          "album"
+        ]
+      },
+      "params": [
+        "owner-pubkey",
+        "channel-id"
+      ]
+    },
+    {
+      "id": "followed-channels-of-a-person",
+      "title": "Joining, following and leaving",
+      "anchor": "joining-following-and-leaving",
+      "page": "/protocol/channels/",
+      "url": "https://dev.wavlake.com/protocol/channels/#joining-following-and-leaving",
+      "filter": {
+        "kinds": [
+          10009
+        ],
+        "authors": [
+          "<person-pubkey>"
+        ],
+        "limit": 1
+      },
+      "params": [
+        "person-pubkey"
+      ]
+    },
+    {
+      "id": "channel-membership-chain",
+      "title": "Joining, following and leaving",
+      "anchor": "joining-following-and-leaving",
+      "page": "/protocol/channels/",
+      "url": "https://dev.wavlake.com/protocol/channels/#joining-following-and-leaving",
+      "filter": {
+        "kinds": [
+          9007,
+          9002,
+          9000,
+          9001,
+          9005,
+          9008,
+          9010,
+          9021,
+          9022
+        ],
+        "#h": [
+          "<channel-id>"
+        ]
+      },
+      "params": [
+        "channel-id"
+      ]
+    },
+    {
+      "id": "channel-posts",
+      "title": "Posts, comments and likes",
+      "anchor": "posts-comments-and-likes",
+      "page": "/protocol/channels/",
+      "url": "https://dev.wavlake.com/protocol/channels/#posts-comments-and-likes",
+      "filter": {
+        "kinds": [
+          11
+        ],
+        "authors": [
+          "<owner-pubkey>"
+        ],
+        "#h": [
+          "<channel-id>"
+        ]
+      },
+      "params": [
+        "owner-pubkey",
+        "channel-id"
+      ]
+    },
+    {
+      "id": "channel-comments",
+      "title": "Posts, comments and likes",
+      "anchor": "posts-comments-and-likes",
+      "page": "/protocol/channels/",
+      "url": "https://dev.wavlake.com/protocol/channels/#posts-comments-and-likes",
+      "filter": {
+        "kinds": [
+          1111
+        ],
+        "#h": [
+          "<channel-id>"
+        ]
+      },
+      "params": [
+        "channel-id"
+      ]
+    },
+    {
+      "id": "likes-on-channel-items",
+      "title": "Posts, comments and likes",
+      "anchor": "posts-comments-and-likes",
+      "page": "/protocol/channels/",
+      "url": "https://dev.wavlake.com/protocol/channels/#posts-comments-and-likes",
+      "filter": {
+        "kinds": [
+          7
+        ],
+        "#e": [
+          "<post-or-comment-id>"
+        ]
+      },
+      "params": [
+        "post-or-comment-id"
+      ]
+    },
+    {
+      "id": "channel-featured-song",
+      "title": "Featured song and hiding",
+      "anchor": "featured-song-and-hiding",
+      "page": "/protocol/channels/",
+      "url": "https://dev.wavlake.com/protocol/channels/#featured-song-and-hiding",
+      "filter": {
+        "kinds": [
+          9010
+        ],
+        "authors": [
+          "<owner-pubkey>"
+        ],
+        "#h": [
+          "<channel-id>"
+        ],
+        "limit": 1
+      },
+      "params": [
+        "owner-pubkey",
+        "channel-id"
+      ]
+    },
+    {
+      "id": "channel-hides",
+      "title": "Featured song and hiding",
+      "anchor": "featured-song-and-hiding",
+      "page": "/protocol/channels/",
+      "url": "https://dev.wavlake.com/protocol/channels/#featured-song-and-hiding",
+      "filter": {
+        "kinds": [
+          9005
+        ],
+        "authors": [
+          "<owner-pubkey>",
+          "<relay-pubkey>"
+        ],
+        "#h": [
+          "<channel-id>"
+        ]
+      },
+      "params": [
+        "owner-pubkey",
+        "relay-pubkey",
+        "channel-id"
+      ]
+    },
+    {
+      "id": "lists-saved-songs",
+      "title": "Where to read them",
+      "anchor": "where-to-read-them",
+      "page": "/protocol/lists/",
+      "url": "https://dev.wavlake.com/protocol/lists/#where-to-read-them",
+      "filter": {
+        "kinds": [
+          30003
+        ],
+        "authors": [
+          "<listener-pubkey>"
+        ],
+        "#d": [
+          "music-library"
+        ]
+      },
+      "params": [
+        "listener-pubkey"
+      ]
+    },
+    {
+      "id": "lists-saved-releases",
+      "title": "Where to read them",
+      "anchor": "where-to-read-them",
+      "page": "/protocol/lists/",
+      "url": "https://dev.wavlake.com/protocol/lists/#where-to-read-them",
+      "filter": {
+        "kinds": [
+          30003
+        ],
+        "authors": [
+          "<listener-pubkey>"
+        ],
+        "#d": [
+          "favorite-albums"
+        ]
+      },
+      "params": [
+        "listener-pubkey"
+      ]
+    },
+    {
+      "id": "lists-followed-playlists",
+      "title": "Where to read them",
+      "anchor": "where-to-read-them",
+      "page": "/protocol/lists/",
+      "url": "https://dev.wavlake.com/protocol/lists/#where-to-read-them",
+      "filter": {
+        "kinds": [
+          30003
+        ],
+        "authors": [
+          "<listener-pubkey>"
+        ],
+        "#d": [
+          "followed-playlists"
+        ]
+      },
+      "params": [
+        "listener-pubkey"
+      ]
+    },
+    {
+      "id": "lists-playlists-by-person",
+      "title": "Where to read them",
+      "anchor": "where-to-read-them",
+      "page": "/protocol/lists/",
+      "url": "https://dev.wavlake.com/protocol/lists/#where-to-read-them",
+      "filter": {
+        "kinds": [
+          34139
+        ],
+        "authors": [
+          "<listener-pubkey>"
+        ]
+      },
+      "params": [
+        "listener-pubkey"
+      ]
+    },
+    {
+      "id": "lists-playlist-by-address",
+      "title": "Where to read them",
+      "anchor": "where-to-read-them",
+      "page": "/protocol/lists/",
+      "url": "https://dev.wavlake.com/protocol/lists/#where-to-read-them",
+      "filter": {
+        "kinds": [
+          34139
+        ],
+        "authors": [
+          "<playlist-author-pubkey>"
+        ],
+        "#d": [
+          "<playlist-d-tag>"
+        ]
+      },
+      "params": [
+        "playlist-author-pubkey",
+        "playlist-d-tag"
+      ]
+    },
+    {
+      "id": "lists-playlist-deletions",
+      "title": "Where to read them",
+      "anchor": "where-to-read-them",
+      "page": "/protocol/lists/",
+      "url": "https://dev.wavlake.com/protocol/lists/#where-to-read-them",
+      "filter": {
+        "kinds": [
+          5
+        ],
+        "authors": [
+          "<playlist-author-pubkey>"
+        ],
+        "#a": [
+          "34139:<playlist-author-pubkey>:<playlist-d-tag>"
+        ]
+      },
+      "params": [
+        "playlist-author-pubkey",
+        "playlist-d-tag"
+      ]
+    },
+    {
+      "id": "social-profile",
+      "title": "Reading a profile",
+      "anchor": "reading-a-profile",
+      "page": "/protocol/social/",
+      "url": "https://dev.wavlake.com/protocol/social/#reading-a-profile",
+      "filter": {
+        "kinds": [
+          0
+        ],
+        "authors": [
+          "<person-pubkey>"
+        ]
+      },
+      "params": [
+        "person-pubkey"
+      ]
+    },
+    {
+      "id": "social-follows",
+      "title": "Following people (kind 3)",
+      "anchor": "following-people-kind-3",
+      "page": "/protocol/social/",
+      "url": "https://dev.wavlake.com/protocol/social/#following-people-kind-3",
+      "filter": {
+        "kinds": [
+          3
+        ],
+        "authors": [
+          "<person-pubkey>"
+        ]
+      },
+      "params": [
+        "person-pubkey"
+      ]
+    },
+    {
+      "id": "social-tips-received",
+      "title": "Receipts (kind 9735)",
+      "anchor": "receipts-kind-9735",
+      "page": "/protocol/social/",
+      "url": "https://dev.wavlake.com/protocol/social/#receipts-kind-9735",
+      "filter": {
+        "kinds": [
+          9735
+        ],
+        "authors": [
+          "<address-server-pubkey>"
+        ],
+        "#p": [
+          "<payee-pubkey>"
+        ],
+        "limit": 100
+      },
+      "params": [
+        "address-server-pubkey",
+        "payee-pubkey"
+      ]
+    },
+    {
+      "id": "social-tips-for-release",
+      "title": "Receipts (kind 9735)",
+      "anchor": "receipts-kind-9735",
+      "page": "/protocol/social/",
+      "url": "https://dev.wavlake.com/protocol/social/#receipts-kind-9735",
+      "filter": {
+        "kinds": [
+          9735
+        ],
+        "authors": [
+          "<address-server-pubkey>"
+        ],
+        "#a": [
+          "34139:<artist-pubkey>:<release-d-tag>"
+        ]
+      },
+      "params": [
+        "address-server-pubkey",
+        "artist-pubkey",
+        "release-d-tag"
+      ]
+    },
+    {
+      "id": "social-tips-for-track",
+      "title": "Receipts (kind 9735)",
+      "anchor": "receipts-kind-9735",
+      "page": "/protocol/social/",
+      "url": "https://dev.wavlake.com/protocol/social/#receipts-kind-9735",
+      "filter": {
+        "kinds": [
+          9735
+        ],
+        "authors": [
+          "<address-server-pubkey>"
+        ],
+        "#a": [
+          "36787:<artist-pubkey>:<track-d-tag>"
+        ]
+      },
+      "params": [
+        "address-server-pubkey",
+        "artist-pubkey",
+        "track-d-tag"
+      ]
+    },
+    {
+      "id": "social-verified-awards",
+      "title": "The verified check (NIP-58)",
+      "anchor": "the-verified-check-nip-58",
+      "page": "/protocol/social/",
+      "url": "https://dev.wavlake.com/protocol/social/#the-verified-check-nip-58",
+      "filter": {
+        "kinds": [
+          8
+        ],
+        "authors": [
+          "<wavlake-badge-issuer-pubkey>"
+        ],
+        "#p": [
+          "<person-pubkey>"
+        ]
+      },
+      "params": [
+        "wavlake-badge-issuer-pubkey",
+        "person-pubkey"
+      ]
+    },
+    {
+      "id": "social-channel-shows",
+      "title": "Show dates (kind 31922)",
+      "anchor": "show-dates-kind-31922",
+      "page": "/protocol/social/",
+      "url": "https://dev.wavlake.com/protocol/social/#show-dates-kind-31922",
+      "filter": {
+        "kinds": [
+          31922
+        ],
+        "authors": [
+          "<channel-owner-pubkey>"
+        ],
+        "#h": [
+          "<channel-id>"
+        ]
+      },
+      "params": [
+        "channel-owner-pubkey",
+        "channel-id"
+      ]
+    },
+    {
+      "id": "kinds-channel-metadata",
+      "title": "6. Reading a channel’s music, start to finish",
+      "anchor": "6-reading-a-channels-music-start-to-finish",
+      "page": "/protocol/kinds/",
+      "url": "https://dev.wavlake.com/protocol/kinds/#6-reading-a-channels-music-start-to-finish",
+      "filter": {
+        "kinds": [
+          39000
+        ],
+        "authors": [
+          "<relay-self-pubkey>"
+        ],
+        "#d": [
+          "<channel-id>"
+        ]
+      },
+      "params": [
+        "relay-self-pubkey",
+        "channel-id"
+      ]
+    },
+    {
+      "id": "kinds-channel-catalog",
+      "title": "6. Reading a channel’s music, start to finish",
+      "anchor": "6-reading-a-channels-music-start-to-finish",
+      "page": "/protocol/kinds/",
+      "url": "https://dev.wavlake.com/protocol/kinds/#6-reading-a-channels-music-start-to-finish",
+      "filter": {
+        "kinds": [
+          30004
+        ],
+        "authors": [
+          "<owner-pubkey>"
+        ],
+        "#d": [
+          "<channel-id>"
+        ]
+      },
+      "params": [
+        "owner-pubkey",
+        "channel-id"
+      ]
+    },
+    {
+      "id": "kinds-release-by-address",
+      "title": "6. Reading a channel’s music, start to finish",
+      "anchor": "6-reading-a-channels-music-start-to-finish",
+      "page": "/protocol/kinds/",
+      "url": "https://dev.wavlake.com/protocol/kinds/#6-reading-a-channels-music-start-to-finish",
+      "filter": {
+        "kinds": [
+          34139
+        ],
+        "authors": [
+          "<artist-pubkey>"
+        ],
+        "#d": [
+          "<release-d-tag>"
+        ]
+      },
+      "params": [
+        "artist-pubkey",
+        "release-d-tag"
+      ]
+    },
+    {
+      "id": "kinds-tracks-by-address",
+      "title": "6. Reading a channel’s music, start to finish",
+      "anchor": "6-reading-a-channels-music-start-to-finish",
+      "page": "/protocol/kinds/",
+      "url": "https://dev.wavlake.com/protocol/kinds/#6-reading-a-channels-music-start-to-finish",
+      "filter": {
+        "kinds": [
+          36787
+        ],
+        "authors": [
+          "<artist-pubkey>"
+        ],
+        "#d": [
+          "<track-d-tag>"
+        ]
+      },
+      "params": [
+        "artist-pubkey",
+        "track-d-tag"
+      ]
+    },
+    {
+      "id": "kinds-releases-in-channel",
+      "title": "6. Reading a channel’s music, start to finish",
+      "anchor": "6-reading-a-channels-music-start-to-finish",
+      "page": "/protocol/kinds/",
+      "url": "https://dev.wavlake.com/protocol/kinds/#6-reading-a-channels-music-start-to-finish",
+      "filter": {
+        "kinds": [
+          34139
+        ],
+        "#h": [
+          "<channel-id>"
+        ],
+        "#t": [
+          "album"
+        ],
+        "limit": 100
+      },
+      "params": [
+        "channel-id"
+      ]
+    },
+    {
+      "id": "kinds-channels-a-person-owns",
+      "title": "6. Reading a channel’s music, start to finish",
+      "anchor": "6-reading-a-channels-music-start-to-finish",
+      "page": "/protocol/kinds/",
+      "url": "https://dev.wavlake.com/protocol/kinds/#6-reading-a-channels-music-start-to-finish",
+      "filter": {
+        "kinds": [
+          39001
+        ],
+        "authors": [
+          "<relay-self-pubkey>"
+        ],
+        "#p": [
+          "<person-pubkey>"
+        ]
+      },
+      "params": [
+        "relay-self-pubkey",
+        "person-pubkey"
+      ]
+    },
+    {
+      "id": "relay-channel-metadata",
+      "title": "What the relay signs",
+      "anchor": "what-the-relay-signs",
+      "page": "/protocol/relay/",
+      "url": "https://dev.wavlake.com/protocol/relay/#what-the-relay-signs",
+      "filter": {
+        "kinds": [
+          39000
+        ],
+        "authors": [
+          "<relay-self-pubkey>"
+        ],
+        "#d": [
+          "<channel-id>"
+        ]
+      },
+      "params": [
+        "relay-self-pubkey",
+        "channel-id"
+      ]
+    }
+  ]
+}

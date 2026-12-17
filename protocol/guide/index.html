@@ -1,0 +1,1491 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Build a client on Wavlake | Wavlake developers</title><meta name="description" content="How a player, library tool or agent reads Wavlake's catalog from its relay, plays and pays for tracks with signed requests, and reads tips and receipts."><link rel="canonical" href="https://dev.wavlake.com/protocol/guide/"><link rel="alternate" type="text/markdown" href="/protocol/guide.md"><link rel="llms-txt" href="/llms.txt"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#000000"><script>
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('wavlake-dev-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch {
+        /* No storage: stay on the default theme. */
+      }
+    </script><link rel="stylesheet" href="/_astro/Base.C6kOuaXw.css"></head><body><a class="skip" href="#content">Skip to content</a><header class="top"><a class="brand" href="/"><img src="/wavlake-icon-128.png" alt="Wavlake" width="28" height="28"><span>Wavlake developers</span></a><div class="top-tools"><button class="search-button" type="button" popovertarget="search-panel"><span>Search</span><kbd class="js-only" data-other-hint="Ctrl K">⌘K</kbd></button><button class="theme-button js-only" type="button" aria-label="Switch to light theme" data-theme-toggle data-to-light="Switch to light theme" data-to-dark="Switch to dark theme"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"></path></svg></button></div><div id="search-panel" class="search" popover role="dialog" aria-label="Search this site"><input class="search-input js-only" type="search" placeholder="Find a page" aria-label="Search this site" autocomplete="off" data-search-input><ul class="search-list"><li data-search-item="build on wavlake wavlake is a music platform on nostr. its catalog is open events on its relay, and its http api publishes music, charges for a play and runs accounts. these docs are for people and the coding agents they work with."><a href="/"><span class="search-title">Build on Wavlake</span><span class="search-summary">Wavlake is a music platform on Nostr. Its catalog is open events on its relay, and its HTTP API publishes music, charges for a play and runs accounts. These docs are for people and the coding agents they work with.</span></a></li><li data-search-item="quickstart fetch a track from the relay and play it, in three steps."><a href="/quickstart/"><span class="search-title">Quickstart</span><span class="search-summary">Fetch a track from the relay and play it, in three steps.</span></a></li><li data-search-item="the wavlake protocol what wavlake publishes as open nostr events, on which relay, the order to read these pages in, and where the machine-readable files are."><a href="/protocol/"><span class="search-title">The Wavlake protocol</span><span class="search-summary">What Wavlake publishes as open Nostr events, on which relay, the order to read these pages in, and where the machine-readable files are.</span></a></li><li data-search-item="build a client on wavlake how a player, library tool or agent reads wavlake's catalog from its relay, plays and pays for tracks with signed requests, and reads tips and receipts."><a href="/protocol/guide/"><span class="search-title">Build a client on Wavlake</span><span class="search-summary">How a player, library tool or agent reads Wavlake&#39;s catalog from its relay, plays and pays for tracks with signed requests, and reads tips and receipts.</span></a></li><li data-search-item="music: tracks and releases tracks on kind 36787 and releases on kind 34139 with t=album: the tags, the track order, colon-safe coordinates and how to read them from wavlake's relay."><a href="/protocol/music/"><span class="search-title">Music: tracks and releases</span><span class="search-summary">Tracks on kind 36787 and releases on kind 34139 with t=album: the tags, the track order, colon-safe coordinates and how to read them from Wavlake&#39;s relay.</span></a></li><li data-search-item="paid media how a nostr event says its media file costs money, how any client plays the free sample, and how a client pays the host for the full file."><a href="/protocol/paid-media/"><span class="search-title">Paid media</span><span class="search-summary">How a Nostr event says its media file costs money, how any client plays the free sample, and how a client pays the host for the full file.</span></a></li><li data-search-item="spend contract v1 the http calls a client makes to play a paid wavlake track with the listener's own key: the 402, the signed debit, the full file, the free sample and the play confirm."><a href="/protocol/spend-contract-v1/"><span class="search-title">Spend contract v1</span><span class="search-summary">The HTTP calls a client makes to play a paid Wavlake track with the listener&#39;s own key: the 402, the signed debit, the full file, the free sample and the play confirm.</span></a></li><li data-search-item="settlement receipts kind 9444 is a host-signed public receipt for a play, a purchase or a distribution: who signs it, every tag, how to query it, and what it does not prove."><a href="/protocol/receipts/"><span class="search-title">Settlement receipts</span><span class="search-summary">Kind 9444 is a host-signed public receipt for a play, a purchase or a distribution: who signs it, every tag, how to query it, and what it does not prove.</span></a></li><li data-search-item="channels as nip-29 groups how a wavlake channel works as a plain nip-29 group: who signs each event, where to read it, its extra metadata, its catalog and its posts, comments, likes and follows."><a href="/protocol/channels/"><span class="search-title">Channels as NIP-29 groups</span><span class="search-summary">How a Wavlake channel works as a plain NIP-29 group: who signs each event, where to read it, its extra metadata, its catalog and its posts, comments, likes and follows.</span></a></li><li data-search-item="library sets and playlists how wavlake stores saved songs, saved releases, followed playlists and playlists as nip-51 sets and kind 34139 events."><a href="/protocol/lists/"><span class="search-title">Library sets and playlists</span><span class="search-summary">How Wavlake stores saved songs, saved releases, followed playlists and playlists as NIP-51 sets and kind 34139 events.</span></a></li><li data-search-item="profiles, tips and activity how wavlake uses profiles, names, follows, tips, the verified check and show dates, and which of them are live."><a href="/protocol/social/"><span class="search-title">Profiles, tips and activity</span><span class="search-summary">How Wavlake uses profiles, names, follows, tips, the verified check and show dates, and which of them are live.</span></a></li><li data-search-item="every kind wavlake uses each nostr event kind wavlake reads or writes, with its status, who signs it and the document that specifies it."><a href="/protocol/kinds/"><span class="search-title">Every kind Wavlake uses</span><span class="search-summary">Each Nostr event kind Wavlake reads or writes, with its status, who signs it and the document that specifies it.</span></a></li><li data-search-item="standard nips wavlake uses which standard nips wavlake uses, how, where it differs from the nip text, and the status of each."><a href="/protocol/standard-nips/"><span class="search-title">Standard NIPs Wavlake uses</span><span class="search-summary">Which standard NIPs Wavlake uses, how, where it differs from the NIP text, and the status of each.</span></a></li><li data-search-item="the wavlake relay what wss://relay.wavlake.com accepts from anyone, what only through wavlake's api, what it signs itself, and its exact refusal messages."><a href="/protocol/relay/"><span class="search-title">The Wavlake relay</span><span class="search-summary">What wss://relay.wavlake.com accepts from anyone, what only through Wavlake&#39;s API, what it signs itself, and its exact refusal messages.</span></a></li><li data-search-item="concepts keys, the catalog, credits, paid plays, purchases and tips, in a few lines each."><a href="/concepts/"><span class="search-title">Concepts</span><span class="search-summary">Keys, the catalog, credits, paid plays, purchases and tips, in a few lines each.</span></a></li><li data-search-item="api reference what wavlake's http api does, how to sign a request, and the openapi file."><a href="/api-reference/"><span class="search-title">API reference</span><span class="search-summary">What Wavlake&#39;s HTTP API does, how to sign a request, and the OpenAPI file.</span></a></li><li data-search-item="publishing music how an app publishes a track or a release that wavlake hosts, with one signed call."><a href="/guides/publishing-music/"><span class="search-title">Publishing music</span><span class="search-summary">How an app publishes a track or a release that Wavlake hosts, with one signed call.</span></a></li><li data-search-item="agents and mcp how a coding agent reads this site and works with wavlake."><a href="/agents-and-mcp/"><span class="search-title">Agents and MCP</span><span class="search-summary">How a coding agent reads this site and works with Wavlake.</span></a></li><li data-search-item="changelog what changed on this site."><a href="/changelog/"><span class="search-title">Changelog</span><span class="search-summary">What changed on this site.</span></a></li></ul><p class="search-empty" hidden data-search-empty>No page matches that.</p></div></header><div class="frame"><div class="frame-side"><nav aria-label="Sections"><ul class="side"><li><a href="/quickstart/">Quickstart</a></li><li><a href="/protocol/">Protocol</a><ul><li><a href="/protocol/guide/" aria-current="page">Build a client on Wavlake</a></li><li><a href="/protocol/music/">Music: tracks and releases</a></li><li><a href="/protocol/paid-media/">Paid media</a></li><li><a href="/protocol/spend-contract-v1/">Spend contract v1</a></li><li><a href="/protocol/receipts/">Settlement receipts</a></li><li><a href="/protocol/channels/">Channels as NIP-29 groups</a></li><li><a href="/protocol/lists/">Library sets and playlists</a></li><li><a href="/protocol/social/">Profiles, tips and activity</a></li><li><a href="/protocol/kinds/">Every kind Wavlake uses</a></li><li><a href="/protocol/standard-nips/">Standard NIPs Wavlake uses</a></li><li><a href="/protocol/relay/">The Wavlake relay</a></li></ul></li><li><a href="/concepts/">Concepts</a></li><li><a href="/api-reference/">API reference</a><ul><li><a href="/guides/publishing-music/">Publishing music</a></li></ul></li><li><a href="/agents-and-mcp/">Agents and MCP</a></li><li><a href="/changelog/">Changelog</a></li></ul></nav></div><main id="content" class="frame-main"><details class="fold"><summary>Menu</summary><nav aria-label="Sections"><ul class="side"><li><a href="/quickstart/">Quickstart</a></li><li><a href="/protocol/">Protocol</a><ul><li><a href="/protocol/guide/" aria-current="page">Build a client on Wavlake</a></li><li><a href="/protocol/music/">Music: tracks and releases</a></li><li><a href="/protocol/paid-media/">Paid media</a></li><li><a href="/protocol/spend-contract-v1/">Spend contract v1</a></li><li><a href="/protocol/receipts/">Settlement receipts</a></li><li><a href="/protocol/channels/">Channels as NIP-29 groups</a></li><li><a href="/protocol/lists/">Library sets and playlists</a></li><li><a href="/protocol/social/">Profiles, tips and activity</a></li><li><a href="/protocol/kinds/">Every kind Wavlake uses</a></li><li><a href="/protocol/standard-nips/">Standard NIPs Wavlake uses</a></li><li><a href="/protocol/relay/">The Wavlake relay</a></li></ul></li><li><a href="/concepts/">Concepts</a></li><li><a href="/api-reference/">API reference</a><ul><li><a href="/guides/publishing-music/">Publishing music</a></li></ul></li><li><a href="/agents-and-mcp/">Agents and MCP</a></li><li><a href="/changelog/">Changelog</a></li></ul></nav></details><header class="article-head"><h1>Build a client on Wavlake</h1><p class="article-summary">How a player, library tool or agent reads Wavlake&#39;s catalog from its relay, plays and pays for tracks with signed requests, and reads tips and receipts.</p><div class="actions"><button class="action js-only" type="button" data-markdown="/protocol/guide.md" data-copied="Copied" data-failed="Could not copy. Open the Markdown page instead.">Copy as Markdown</button><a class="action" href="/protocol/guide.md">View Markdown</a><span class="action-status" role="status" data-copy-status></span></div></header><details class="fold"><summary>On this page</summary><nav aria-label="On this page"><ul class="contents"><li class="depth-2"><a href="#at-a-glance">At a glance</a></li><li class="depth-3"><a href="#mistakes-clients-make">Mistakes clients make</a></li><li class="depth-2"><a href="#1-words-used-here">1. Words used here</a></li><li class="depth-2"><a href="#2-where-things-live">2. Where things live</a></li><li class="depth-2"><a href="#3-reading-the-catalog">3. Reading the catalog</a></li><li class="depth-3"><a href="#channels">Channels</a></li><li class="depth-2"><a href="#4-signing-requests-nip-98">4. Signing requests (NIP-98)</a></li><li class="depth-2"><a href="#5-playing-a-track">5. Playing a track</a></li><li class="depth-3"><a href="#51-pay-as-you-go-pay-then-play">5.1 Pay as you go: pay, then play</a></li><li class="depth-3"><a href="#52-members-play-then-pay-at-30-seconds">5.2 Members: play, then pay at 30 seconds</a></li><li class="depth-3"><a href="#53-a-free-sample">5.3 A free sample</a></li><li class="depth-3"><a href="#54-confirming-a-play-that-cost-nothing">5.4 Confirming a play that cost nothing</a></li><li class="depth-3"><a href="#55-the-client-tag">5.5 The client tag</a></li><li class="depth-2"><a href="#6-endpoint-reference-audio">6. Endpoint reference: audio</a></li><li class="depth-3"><a href="#get-apiv1audiodtag">GET /api/v1/audio/{dtag}</a></li><li class="depth-3"><a href="#post-apiv1audiodtagpay">POST /api/v1/audio/{dtag}/pay</a></li><li class="depth-3"><a href="#post-apiv1audiodtagconfirm">POST /api/v1/audio/{dtag}/confirm</a></li><li class="depth-2"><a href="#7-the-listeners-balance">7. The listener’s balance</a></li><li class="depth-3"><a href="#get-apiv1listenerbalance">GET /api/v1/listener/balance</a></li><li class="depth-3"><a href="#get-apiv1listenerspending">GET /api/v1/listener/spending</a></li><li class="depth-3"><a href="#get-apiv1listenerstreams">GET /api/v1/listener/streams</a></li><li class="depth-3"><a href="#anonymous-listening">Anonymous listening</a></li><li class="depth-3"><a href="#adding-credits">Adding credits</a></li><li class="depth-2"><a href="#8-tips-names-and-receipts">8. Tips, names and receipts</a></li><li class="depth-2"><a href="#9-responses-and-errors">9. Responses and errors</a></li><li class="depth-2"><a href="#10-limits">10. Limits</a></li><li class="depth-2"><a href="#11-publishing-music">11. Publishing music</a></li><li class="depth-2"><a href="#12-not-covered-by-this-guide">12. Not covered by this guide</a></li><li class="depth-2"><a href="#13-before-you-ship">13. Before you ship</a></li><li class="depth-2"><a href="#14-telling-wavlake-something-is-wrong">14. Telling Wavlake something is wrong</a></li><li class="depth-2"><a href="#15-recipes">15. Recipes</a></li><li class="depth-3"><a href="#151-find-a-channel-and-its-owner">15.1 Find a channel and its owner</a></li><li class="depth-3"><a href="#152-list-a-channels-releases">15.2 List a channel’s releases</a></li><li class="depth-3"><a href="#153-resolve-a-release-to-its-tracks-in-order">15.3 Resolve a release to its tracks, in order</a></li><li class="depth-3"><a href="#154-find-the-stream-url">15.4 Find the stream URL</a></li><li class="depth-3"><a href="#155-play-the-free-sample-of-a-paid-track">15.5 Play the free sample of a paid track</a></li><li class="depth-3"><a href="#156-read-a-402-challenge">15.6 Read a 402 challenge</a></li><li class="depth-3"><a href="#157-pay-then-play">15.7 Pay, then play</a></li><li class="depth-3"><a href="#158-read-a-listeners-balance">15.8 Read a listener’s balance</a></li><li class="depth-3"><a href="#159-read-tips-on-a-track">15.9 Read tips on a track</a></li><li class="depth-3"><a href="#1510-read-comments-on-a-track">15.10 Read comments on a track</a></li><li class="depth-3"><a href="#1511-read-the-play-receipts-for-a-track">15.11 Read the play receipts for a track</a></li></ul></nav></details><article class="prose"><p>This guide shows how to build a player, a library tool or an agent on Wavlake without asking Wavlake for anything: no API key, no registration, no approval. Everything it describes is live unless a line says it is built but not switched on, proposed or retiring.</p>
+<ul>
+<li><strong>The catalog is public.</strong> Tracks, releases, playlists and channels are Nostr events on a
+relay. There is no REST catalog.</li>
+<li><strong>The listener’s key is the account.</strong> A listener’s credits are a balance held by Wavlake
+against their Nostr public key. Any client that can sign a request with that key can spend
+that balance.</li>
+<li><strong>Paying for a stream is one signed request.</strong> The contract is versioned
+(<code>contract_version: 1</code>) and described in full below.</li>
+</ul>
+<h2 id="at-a-glance"><a href="#at-a-glance">At a glance</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>What</th><th>Value</th></tr></thead><tbody><tr><td>Relay</td><td><code>wss://relay.wavlake.com</code>. Its NIP-11 <code>self</code> key signs channel metadata (<code>5627994f40275d3c603bd7517d7cbb2fc80e5418ee3edb204ee04ca50a3ff4c0</code>)</td></tr><tr><td>Kinds to read</td><td><code>36787</code> track, <code>34139</code> with <code>["t", "album"]</code> release, <code>39000</code>/<code>39001</code> channel metadata and roles (relay-signed), <code>30004</code> a channel’s catalog set, <code>9444</code> play receipts, <code>9735</code> tip receipts, <code>1111</code> comments, <code>30009</code>/<code>8</code> the verified check</td></tr><tr><td>Who signs</td><td>Tracks and releases: the artist. Playlists, comments, follows: the listener. Channel metadata, play receipts and the verified check: Wavlake’s keys, below. Tip receipts: the payee’s Lightning address server, with the key its pay endpoint advertises (section 15.9)</td></tr><tr><td>API host</td><td><code>https://stream.wavlake.com/api/v1</code></td></tr><tr><td>Audio</td><td>Wherever the track’s <code>audio</code> tag points. Today that is <code>https://stream.wavlake.com/v1/audio/{dtag}</code></td></tr><tr><td>Signed requests</td><td>NIP-98 (kind <code>27235</code>) in <code>Authorization: Nostr &#x3C;base64></code> (section 4)</td></tr><tr><td>Paying for a play</td><td><code>402</code> from the audio URL, then POST to the audio URL plus <code>/pay</code>, then the same GET again (section 5)</td></tr><tr><td>Copy-ready jobs</td><td>Section 15</td></tr></tbody></table>
+<p>Wavlake signs these events with keys of its own. Trust each only when it is signed by its key.
+A tip receipt (kind <code>9735</code>) has no single Wavlake key: trust one only when it is signed by the
+<code>nostrPubkey</code> the payee’s own Lightning address advertises in its LNURL-pay document (section
+15.9). <code>wavlake.com</code> addresses do not share one key, and some older <code>wavlake.com</code> names are still
+answered by an earlier address server, which advertises a key of its own.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Events</th><th>Signed by</th></tr></thead><tbody><tr><td>Channel metadata, kinds <code>39000</code>–<code>39003</code></td><td>The relay key, <code>5627994f40275d3c603bd7517d7cbb2fc80e5418ee3edb204ee04ca50a3ff4c0</code> (the relay’s NIP-11 <code>self</code>)</td></tr><tr><td>Play receipts, kind <code>9444</code></td><td><code>cb430f31576d3c6584e2b8684dbe6235e5f47c7679e0db296915d7b530e127e8</code></td></tr><tr><td>The verified check: a NIP-58 badge definition (kind <code>30009</code>, <code>d</code> starting <code>verified-</code>) and its award (kind <code>8</code>, <code>p</code> = the verified account)</td><td><code>51d3e6b66dd1a872c174cafcbac2536ceaf474832706a03762c4d953609aaf67</code>. A check that is withdrawn is deleted (kind <code>5</code>) by the same key</td></tr></tbody></table>
+<p>Ask the relay for its own limits before you page through it:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">curl</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> -s</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> -H</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> "Accept: application/nostr+json"</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> https://relay.wavlake.com</span></span></code></pre>
+<p>It answers at most 100 events for one filter (<code>limitation.max_limit</code>). The rules it applies to
+writes are on <a href="/protocol/relay/">the relay page</a>.</p>
+<h3 id="mistakes-clients-make"><a href="#mistakes-clients-make">Mistakes clients make</a></h3>
+<ul>
+<li>Reading every kind <code>34139</code> as a release. A <code>34139</code> without <code>["t", "album"]</code> is a listener’s
+playlist. Ask for <code>"#t": ["album"]</code> and check the tag again yourself. A playlist can be
+private: its public tags are only <code>d</code> and <code>alt</code>, and its title and tracks are encrypted to its
+author (NIP-44) in <code>content</code>. Skip one you cannot decrypt.</li>
+<li>Splitting a coordinate on every colon. A d-tag may contain <code>:</code>; split on the first two only
+(section 3).</li>
+<li>Reading a track by its d-tag alone. Ask by author and d-tag together.</li>
+<li>Trusting channel metadata (<code>39000</code>–<code>39003</code>) signed by any key other than the relay’s <code>self</code>,
+or a play receipt or a verified check signed by any key other than Wavlake’s key for it (the
+table above).</li>
+<li>Deciding free or paid from the track’s <code>access_mode</code> tag. The audio response decides
+(section 5).</li>
+<li>Treating a paid track’s <code>url</code> tag as the song. On a paid track it is the free 40-second sample.</li>
+<li>Reusing a NIP-98 event for a second POST, or hashing the body and then sending
+re-serialized bytes.</li>
+<li>Writing a track or release straight to the relay. Music reaches the relay only through
+Wavlake’s API (section 11).</li>
+<li>Publishing a kind <code>30445</code> channel definition. It is retiring: a channel is a plain NIP-29 group
+now (section 3).</li>
+</ul>
+<p>Companion documents:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Document</th><th>What it covers</th></tr></thead><tbody><tr><td><a href="/protocol/spend-contract-v1/">Spend contract v1</a></td><td>The normative text of the pay contract</td></tr><tr><td><a href="/protocol/kinds/">Kind vocabulary</a></td><td>Every Nostr kind Wavlake reads and writes, and its status</td></tr><tr><td><a href="/protocol/music/">Music</a></td><td>Full tag tables for tracks and releases</td></tr><tr><td><a href="/protocol/paid-media/">Paid media</a></td><td>Prices, the free sample and the <code>402</code> as protocol</td></tr><tr><td><a href="/protocol/channels/">Channels</a></td><td>Channels as plain NIP-29 groups, their extra metadata and their catalog set</td></tr><tr><td><a href="/protocol/receipts/">Settlement receipts</a></td><td>The kind 9444 receipt schema</td></tr><tr><td><a href="/protocol/lists/">Music lists</a></td><td>Listeners’ libraries and playlists</td></tr><tr><td><a href="/protocol/relay/">The relay</a></td><td>What <code>relay.wavlake.com</code> accepts and refuses</td></tr></tbody></table>
+<h2 id="1-words-used-here"><a href="#1-words-used-here">1. Words used here</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>Credit</strong></td><td>One US cent of prepaid balance. Credits are US-dollar denominated.</td></tr><tr><td><strong>Listener key</strong></td><td>The listener’s Nostr key pair. Public keys are written as 64 lowercase hex characters everywhere in this guide.</td></tr><tr><td><strong>Track</strong>, <strong>release</strong></td><td>A piece of music (kind 36787) and the album, EP or single that contains it (kind 34139 with <code>["t", "album"]</code>). Every track belongs to a release.</td></tr><tr><td><strong>Channel</strong></td><td>The place a creator publishes: a solo artist, a band, a label. On the wire it is a plain NIP-29 group on Wavlake’s relay, named by an id of 32 lowercase hex characters, and content names it with an <code>h</code> tag. Every new release on Wavlake is published in a channel; some older releases have none.</td></tr><tr><td><strong>d-tag</strong></td><td>The identifier in an event’s <code>d</code> tag. Wavlake hands out track and release d-tags (UUIDs today). A track’s d-tag is also the last path segment of its audio URL.</td></tr><tr><td><strong>Play</strong></td><td>One listen of one track, identified by one UUID that the client keeps for the whole listen.</td></tr><tr><td><strong>Member</strong></td><td>A listener on Wavlake’s monthly plan. The contract’s own word is <em>subscriber</em>, as in <code>subscriber_grace</code>.</td></tr></tbody></table>
+<h2 id="2-where-things-live"><a href="#2-where-things-live">2. Where things live</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>What</th><th>Where</th></tr></thead><tbody><tr><td>Catalog</td><td>Nostr relay <code>wss://relay.wavlake.com</code></td></tr><tr><td>Audio and the pay contract</td><td>The URL in the track’s <code>audio</code> tag. Do not hard-code a host: read the tag.</td></tr><tr><td>Account API</td><td><code>https://stream.wavlake.com/api/v1</code></td></tr><tr><td>Publishing a track or a release</td><td><code>POST https://stream.wavlake.com/api/v1/music/publish</code>, never the relay directly (section 11)</td></tr><tr><td>Search</td><td><code>wss://search.wavlake.com</code> answers NIP-50 searches (a <code>REQ</code> whose filter has a <code>search</code> field) over public profiles, channels, releases and songs. It accepts no events. Its limits are in its own NIP-11 document</td></tr><tr><td>Wavlake’s website</td><td><code>https://wavlake.com</code>. Do not send API calls there: its <code>/api/v1/</code> path is not this API.</td></tr><tr><td>Names</td><td>NIP-05 at <code>https://wavlake.com/.well-known/nostr.json</code>, Lightning addresses at <code>https://wavlake.com/.well-known/lnurlp/&#x3C;name></code> (section 8)</td></tr><tr><td>Machine-readable kind list</td><td><code>https://wavlake.com/nostr-kinds.json</code></td></tr><tr><td>Short guide for agents</td><td>This site’s <code>https://dev.wavlake.com/llms.txt</code> and <code>https://dev.wavlake.com/llms-full.txt</code></td></tr></tbody></table>
+<p>The audio endpoints answer under two path prefixes, <code>/v1/audio/{dtag}</code> and
+<code>/api/v1/audio/{dtag}</code>. They are the same handlers. Use the path the <code>audio</code> tag gives you, and
+sign exactly the URL you request (section 4).</p>
+<p>What this guide documents is the supported surface. Anything else the API answers may change
+without notice.</p>
+<h2 id="3-reading-the-catalog"><a href="#3-reading-the-catalog">3. Reading the catalog</a></h2>
+<p>Releases own the track list. Read releases first, then their tracks.</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">import</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> { SimplePool } </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">from</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> "nostr-tools"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> RELAY </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> "wss://relay.wavlake.com"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">;</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> pool </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> new</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> SimplePool</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">();</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">const</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> tag</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> =</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> (event, name) </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=></span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> event.tags.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">find</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">((t) </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=></span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> t[</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">0</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">===</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> name)?.[</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">];</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// Newest releases. Ask for ["t", "album"], then check it yourself:</span></span>
+<span class="line"><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// a 34139 without it is a listener's playlist.</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> releases </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> (</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">await</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> pool.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">querySync</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">([RELAY], { kinds: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">34139</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#t"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"album"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], limit: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">20</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> }))</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">  .</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">filter</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">((e) </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=></span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> e.tags.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">some</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">((t) </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=></span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> t[</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">0</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">===</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> "t"</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> &#x26;&#x26;</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> t[</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">===</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> "album"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">));</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// A coordinate is "&#x3C;kind>:&#x3C;pubkey>:&#x3C;d-tag>". The d-tag may contain colons,</span></span>
+<span class="line"><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// so split on the first two colons only.</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">function</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> parseCoordinate</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(coord) {</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> [kind, pubkey, </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">...</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">rest] </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> coord.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">split</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">":"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">);</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  return</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> { kind: </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">Number</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(kind), pubkey, dTag: rest.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">join</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">":"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">) };</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// A release lists its tracks as ["a", "36787:&#x3C;pubkey>:&#x3C;d-tag>", "&#x3C;relay>"], in track</span></span>
+<span class="line"><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// order: the order of the tags is the order of the tracks.</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">function</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> trackList</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(release) {</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  return</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> release.tags</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    .</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">filter</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">((t) </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=></span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> t[</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">0</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">===</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> "a"</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> &#x26;&#x26;</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> t[</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">]?.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">startsWith</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"36787:"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">))</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    .</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">map</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">((t) </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=></span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> parseCoordinate</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(t[</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">]));</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// One request per signer, then back into the release's order. Tracks are</span></span>
+<span class="line"><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// addressable, so keep the newest event at each address.</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">async</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> function</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> tracksInOrder</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(release) {</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> list </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> trackList</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(release);</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> byAuthor </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> new</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> Map</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">();</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  for</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> (</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> c </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">of</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> list) byAuthor.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">set</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(c.pubkey, [</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">...</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(byAuthor.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">get</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(c.pubkey) </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">??</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> []), c.dTag]);</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> newest </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> new</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> Map</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">();</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  for</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> (</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> [pubkey, dTags] </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">of</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> byAuthor) {</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">    for</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> (</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> e </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">of</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> await</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> pool.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">querySync</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">([RELAY], { kinds: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">36787</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], authors: [pubkey], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: dTags })) {</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">      const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> key </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> JSON.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">stringify</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">([e.pubkey, </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">tag</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(e, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">)]);</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">      if</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> (</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">!</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">newest.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">has</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(key) </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">||</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> e.created_at </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">></span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> newest.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">get</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(key).created_at) newest.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">set</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(key, e);</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    }</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">  }</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  return</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> list.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">map</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">((c) </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=></span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> newest.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">get</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(JSON.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">stringify</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">([c.pubkey, c.dTag]))).</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">filter</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(Boolean);</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> [first] </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> await</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> tracksInOrder</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(releases[</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">0</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">]);</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">console.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">log</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">tag</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(first, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"title"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">), </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">tag</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(first, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"access_mode"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">), </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">tag</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(first, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"audio"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">));</span></span></code></pre>
+<p>What a player needs from a track:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tag</th><th>Use</th></tr></thead><tbody><tr><td><code>audio</code></td><td><code>["audio", "&#x3C;url>", "&#x3C;mime>", "&#x3C;bitrate kbps>"]</code>, the bitrate optional. The full-playback URL, where the pay contract answers. New Wavlake tracks leave the bitrate out (<a href="/protocol/music/#values-wavlake-writes">Music</a>); older ones may still say <code>256</code>. Treat it as a hint.</td></tr><tr><td><code>url</code></td><td>What an app that does not pay plays: the whole file on a free or pay-what-you-want track, the free 40-second sample on a paid one.</td></tr><tr><td><code>access_mode</code></td><td><code>free</code>, <code>honor</code> (pay what you want) or <code>paywall</code>. A hint for your interface; the server decides at request time.</td></tr><tr><td><code>price</code></td><td><code>["price", "0.01", "USD", "play"]</code> on a paid or pay-what-you-want track: the price of a play, in decimal US dollars.</td></tr><tr><td><code>purchase</code></td><td><code>["purchase", "&#x3C;dollars>", "USD"]</code> when the track can be bought to own.</td></tr><tr><td><code>title</code>, <code>artist</code>, <code>image</code>, <code>duration</code></td><td>Display. <code>artist</code> is a name and may repeat. It is never a key. <code>duration</code> is in seconds and is left out when unknown.</td></tr><tr><td><code>t</code></td><td><code>music</code> on every track, then its genres.</td></tr><tr><td><code>a</code> starting <code>34139:</code></td><td>The release this track belongs to. The release’s own list wins if they disagree.</td></tr><tr><td><code>h</code></td><td>The id of the channel it is published in, when it has one.</td></tr></tbody></table>
+<p>Read tags. <code>content</code> is plain text: lyrics and credits on a track, the description on a
+release. A relay returns a bounded number of events for one filter (100 on Wavlake’s relay),
+so page backwards with <code>until</code> rather than assuming one request returned everything, as
+<a href="/protocol/relay/#paging">the relay page</a> says. A track
+whose release cannot be found is left out of Wavlake’s own lists, though a direct link to it
+still plays. An event its author deleted (kind 5) is gone even if a relay still returns it.
+The full tag tables are in <a href="/protocol/music/">Music</a>.</p>
+<h3 id="channels"><a href="#channels">Channels</a></h3>
+<p>A channel is a NIP-29 group on <code>relay.wavlake.com</code>. Its owner signs the group’s create and edit
+events (kinds <code>9007</code> and <code>9002</code>); the relay signs what readers read:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Kind</th><th>Signed by</th><th>What it says</th></tr></thead><tbody><tr><td><code>39000</code></td><td>the relay</td><td>The channel’s name, picture, about text and Wavlake’s extra fields, including <code>["catalog", "30004:&#x3C;owner>:&#x3C;channel-id>", "&#x3C;relay>"]</code>. Its <code>d</code> is the channel id.</td></tr><tr><td><code>39001</code></td><td>the relay</td><td>Roles. The <code>p</code> tag whose roles include <code>owner</code> is the owner.</td></tr><tr><td><code>39002</code>, <code>39003</code></td><td>the relay</td><td>Members and the role list.</td></tr><tr><td><code>30004</code></td><td>the owner</td><td>The catalog set: the releases in the channel, in display order. It is the authority for what the channel holds.</td></tr></tbody></table>
+<p>Read them only from the relay’s <code>self</code> key,
+<code>5627994f40275d3c603bd7517d7cbb2fc80e5418ee3edb204ee04ca50a3ff4c0</code>. The relay’s NIP-11 document
+has two keys: <code>self</code> signs the channel metadata, and <code>pubkey</code> is the operator’s contact key,
+which signs none of it.
+Do not confuse them. Content names its channel with <code>["h", "&#x3C;channel-id>"]</code>; tips and comments
+name a channel by its group address, <code>39000:&#x3C;relay-pubkey>:&#x3C;channel-id></code>. The older channel
+definition, kind <code>30445</code>, is retiring: the relay still accepts one, Wavlake no longer publishes
+it, and a new client should not write it. Tips sent before channels became NIP-29 groups name
+the channel by that older coordinate, <code>30445:&#x3C;owner-pubkey>:&#x3C;channel-id></code>; to count every tip
+to a channel, ask for both (15.9). Details:
+<a href="/protocol/channels/">Channels</a>.</p>
+<h2 id="4-signing-requests-nip-98"><a href="#4-signing-requests-nip-98">4. Signing requests (NIP-98)</a></h2>
+<p>Requests that act for a listener carry a signed Nostr event, kind 27235, as described by
+<a href="https://github.com/nostr-protocol/nips/blob/master/98.md">NIP-98</a>:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Authorization: Nostr &#x3C;base64 of the signed event JSON></span></span></code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Rule</th><th>Detail</th></tr></thead><tbody><tr><td>Kind</td><td><code>27235</code>, empty <code>content</code></td></tr><tr><td><code>u</code> tag</td><td>The full URL you are requesting: scheme, host, path and query string, exactly as sent</td></tr><tr><td><code>method</code> tag</td><td>The HTTP method in upper case</td></tr><tr><td><code>payload</code> tag</td><td>Hex SHA-256 of the exact body bytes. Required on a POST, PUT or PATCH that has a body</td></tr><tr><td><code>created_at</code></td><td>Within 60 seconds of the server’s clock, either side</td></tr><tr><td>Encoding</td><td>Standard base64, with padding</td></tr><tr><td>One event per write</td><td>A POST auth event can be used once. Sign a new one for every attempt, including a retry. Add a random <code>nonce</code> tag so two events signed in the same second differ.</td></tr></tbody></table>
+<p>The auth event for the pay request in section 5.1, before it is signed (the listener key is a
+placeholder; the <code>payload</code> is the real SHA-256 of that request’s body):</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "kind"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">27235</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "pubkey"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "created_at"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1764547200</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "tags"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"u"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"https://stream.wavlake.com/v1/audio/a3f8e2d1-0b4c-4d5e-a6f7-8091a2b3c4d5/pay"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"method"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"POST"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"nonce"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"5f0c6a2e-9d41-4b7a-a8e3-1c2d3e4f5a6b"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">],</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"payload"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"63772ad7bd017058d228a6da63cc0773fc7ba7870e6fc0c4b76a28093c915d7a"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">]</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">  ],</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "content"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">""</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span></code></pre>
+<p>The examples on this site are unsigned templates: they have no <code>id</code> or <code>sig</code>, and their
+<code>created_at</code> is long past, so the server would refuse them as they stand. Two more:
+<a href="/protocol/examples/guide/http-auth-audio.json">the auth event for a GET of the audio</a> and
+<a href="/protocol/examples/guide/http-auth-confirm.json">the auth event for a play confirm</a>.</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">import</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> { finalizeEvent } </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">from</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> "nostr-tools"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">async</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> function</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> nip98</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(url, method, bodyText, secretKey) {</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> tags </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> [[</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"u"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, url], [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"method"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, method], [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"nonce"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, crypto.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">randomUUID</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">()]];</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  if</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> (bodyText) {</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">    const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> digest </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> await</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> crypto.subtle.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">digest</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"SHA-256"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">new</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> TextEncoder</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">().</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">encode</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(bodyText));</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    tags.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">push</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">([</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"payload"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, [</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">...new</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> Uint8Array</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(digest)].</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">map</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">((b) </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=></span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> b.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">toString</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">16</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">).</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">padStart</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">2</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"0"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">)).</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">join</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">""</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">)]);</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">  }</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> event </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> finalizeEvent</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    { kind: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">27235</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, created_at: Math.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">floor</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(Date.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">now</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">() </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">/</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> 1000</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">), content: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">""</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, tags },</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    secretKey, </span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// Uint8Array</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">  );</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  return</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> "Nostr "</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> +</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> btoa</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(JSON.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">stringify</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(event));</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span></code></pre>
+<p>Send the same <code>bodyText</code> you hashed. Re-serializing the JSON after hashing changes the bytes
+and the request is refused. A browser extension signer (NIP-07) works the same way: build the
+same unsigned event and pass it to <code>window.nostr.signEvent</code>.</p>
+<p><strong>No account is needed to listen or to spend.</strong> A key that has never been seen before can
+read its (zero) balance, buy credits and pay for streams. Two things differ for a key with no
+Wavlake account behind it: its public key is left out of public receipts, and it cannot
+become a member (the monthly plan is bought on Wavlake).</p>
+<p><strong>When the browser cannot set headers.</strong> An <code>&#x3C;audio src></code> element cannot send
+<code>Authorization</code>. For GET requests on the audio endpoint only, the same signed event may
+travel in the URL instead:</p>
+<ul>
+<li>Sign the URL <em>without</em> the <code>auth</code> parameter, then append <code>auth=&#x3C;base64 event></code>,
+URL-encoded.</li>
+<li>If other query parameters remain (<code>d</code>, <code>preview</code>), the signed URL must list them in
+alphabetical order by name with standard percent-encoding, because the server rebuilds the
+URL that way before comparing.</li>
+<li>The value is good for 60 seconds. A request made later with the same URL is treated as
+anonymous, and on a paid track an anonymous request is answered <code>402</code>. An <code>&#x3C;audio></code> element
+makes new range requests on its own, while it buffers and when the listener seeks, so a paid
+play driven this way can fail after 60 seconds even without a pause. Either sign a fresh URL
+before the old one runs out and set it as the source at the current position, or fetch the
+audio yourself with headers and feed it to the player.</li>
+<li><code>auth</code> never authorizes a POST.</li>
+</ul>
+<h2 id="5-playing-a-track"><a href="#5-playing-a-track">5. Playing a track</a></h2>
+<p>Take the <code>audio</code> URL. If the listener has a key, sign the first GET. The server can then
+recognize a member, a purchase or a listener who is past the monthly limit. An unsigned
+request to a paid track is answered <code>402</code> even when that listener has paid under their key.</p>
+<p>Then do what the response says. Do not decide from the track’s <code>access_mode</code> tag or from
+anything you cached.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Response to <code>GET {audio-url}</code></th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>200</code>/<code>206</code>, <code>X-Stream-Type: free_access</code></td><td>Free track, or a paid track played by its own author</td><td>Play. Confirm the play (5.4).</td></tr><tr><td><code>200</code>/<code>206</code>, <code>X-Stream-Type: honor_unpaid</code></td><td>Pay-what-you-want track, whoever plays it (its author too). It streams free.</td><td>Play. Confirm the play (5.4).</td></tr><tr><td><code>200</code>/<code>206</code>, <code>X-Stream-Type: free_tier</code></td><td>The listener has spent $10 this calendar month (UTC), so paid tracks are free for the rest of it</td><td>Play. Confirm the play, signed (5.4).</td></tr><tr><td><code>200</code>/<code>206</code>, <code>X-Stream-Type: owned</code></td><td>The listener bought this track</td><td>Play, with no payment prompt. Confirm the play, signed (5.4).</td></tr><tr><td><code>200</code>/<code>206</code>, <code>X-Stream-Type: subscriber_grace</code></td><td>The listener is a member with enough balance</td><td>Play now. Pay at 30 seconds heard (5.2).</td></tr><tr><td><code>200</code>/<code>206</code>, <code>X-Stream-Type: paid</code></td><td>This play was already paid for</td><td>Play. Nothing else to send.</td></tr><tr><td><code>402</code>, <code>errorCode: PAYMENT_REQUIRED</code></td><td>The listener has to pay first</td><td>Pay, then request again (5.1).</td></tr><tr><td><code>402</code>, <code>errorCode: ARTIST_DEPOSIT_REQUIRED</code></td><td>The release is not published yet. Any track can answer this, free and pay-what-you-want ones too</td><td>Treat the track as unavailable.</td></tr><tr><td><code>404</code>, <code>errorCode: CONTENT_NOT_FOUND</code></td><td>No such track, or its artist took it down</td><td>Treat the track as unavailable.</td></tr></tbody></table>
+<p>Every response that plays the full track carries <code>X-Stream-Session</code>, the UUID that identifies this play. If
+you sent a valid UUID in the <code>X-Stream-Session</code> request header, it is echoed. If you sent none,
+or a value that is not a UUID, the server makes a new one, except for a play you paid for: that
+one is served only with the UUID it was paid under, so a missing or malformed UUID gets the
+<code>402</code> again. A UUID sent as the query parameter <code>d</code> is echoed only on <code>paid</code>,
+<code>subscriber_grace</code> and <code>owned</code> responses. Both headers are readable from a browser (they are
+in <code>Access-Control-Expose-Headers</code>).</p>
+<p>A player built on an <code>&#x3C;audio></code> element cannot read response headers. One request made with
+<code>fetch</code> and <code>Range: bytes=0-0</code> is enough to read the status and the two headers; then hand
+the URL to the element.</p>
+<h3 id="51-pay-as-you-go-pay-then-play"><a href="#51-pay-as-you-go-pay-then-play">5.1 Pay as you go: pay, then play</a></h3>
+<p>The <code>402</code> body tells you the price and how to pay:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "success"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">false</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "error"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Payment required to access this content"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "errorCode"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"PAYMENT_REQUIRED"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "payment"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: {</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">    "reason"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"paywall"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">    "price_credits"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">    "currency"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"usd"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">    "contract_version"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">    "accepted_methods"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">      { </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"method"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"ledger_debit"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"endpoint"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"/v1/audio/{dtag}/pay"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"auth"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"nip98"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> }</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    ]</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">  },</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">  "timestamp"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"2026-10-07T10:30:00Z"</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span></code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>payment.contract_version</code></td><td>The version of this contract. This guide is version <code>1</code>. If it is higher than you support, tell the user to update; do not guess.</td></tr><tr><td><code>payment.reason</code></td><td><code>paywall</code> for a paid track.</td></tr><tr><td><code>payment.price_credits</code></td><td>The price of this play in credits. A music track is 1 credit. Read it; do not assume it.</td></tr><tr><td><code>payment.currency</code></td><td><code>usd</code>.</td></tr><tr><td><code>payment.accepted_methods</code></td><td>An ordered list. Use the first entry you support and ignore entries you do not recognize. <code>ledger_debit</code> is the one method live today. <code>endpoint</code> is a path on the host that answered, with <code>{dtag}</code> standing for the track’s d-tag. It is always written under <code>/v1</code>, whichever prefix you requested; the same path under <code>/api/v1</code> is the same endpoint, so posting to your audio URL plus <code>/pay</code> is equivalent.</td></tr></tbody></table>
+<p>Unknown fields may appear. Ignore them.</p>
+<ol>
+<li>
+<p><strong>Make a UUID for this play</strong> (version 4) and keep it until the listen is over, including
+when a response is lost.</p>
+</li>
+<li>
+<p><strong>Pay.</strong> <code>{audio-url}</code> stands for the track’s <code>audio</code> URL.</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="http"><code><span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">POST</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> {audio-url}/pay</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">Authorization:</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> Nostr &#x3C;event signed for this URL, method POST, with the body hash></span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">Content-Type:</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> application/json</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"contract_version"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">:</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"stream_session_id"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">:</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"8b7f2c9e-4a1d-4e0b-9c3a-2f6d8e5b1a07"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"client"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">:</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"com.example.player/2.1"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span></code></pre>
+</li>
+<li>
+<p><strong>Request the audio again</strong>, signed by the same key, with the UUID:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="http"><code><span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">GET</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> {audio-url}</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">Authorization:</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> Nostr &#x3C;event signed for this URL, method GET></span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">X-Stream-Session:</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> 8b7f2c9e-4a1d-4e0b-9c3a-2f6d8e5b1a07</span></span></code></pre>
+<p>The server matches the key, the track and the UUID. The UUID alone opens nothing. Where
+headers cannot be set, send the UUID as the query parameter <code>d</code> and the signature as
+<code>auth</code> (section 4).</p>
+</li>
+</ol>
+<p>Rules that keep a listener from being charged twice:</p>
+<ul>
+<li>Seeking, pausing, reconnecting and range requests use the <strong>same UUID</strong>. They cost nothing.</li>
+<li>Pressing play again, including repeat, is a <strong>new play</strong>: a new UUID and another credit.</li>
+<li>Sending <code>/pay</code> twice with the same key, track and UUID never charges twice. The second
+answer is <code>200</code> again.</li>
+<li>A UUID belongs to one track. Using it for a second track is refused with <code>400</code> and nothing
+is charged.</li>
+<li>Skipping after paying is not refunded.</li>
+<li>A paid play can be re-requested for a limited time: at the time of writing the length of
+the track plus 10 minutes, and never less than 15 minutes. This window is not part of the
+contract and may change. It is not a download.</li>
+</ul>
+<h3 id="52-members-play-then-pay-at-30-seconds"><a href="#52-members-play-then-pay-at-30-seconds">5.2 Members: play, then pay at 30 seconds</a></h3>
+<p>A listener on the monthly plan is served the full track straight away
+(<code>X-Stream-Type: subscriber_grace</code>). Send the same <code>/pay</code> request, with the
+<code>X-Stream-Session</code> value from that response, when the listener has <strong>heard 30 seconds</strong>. If
+they skip before that, send nothing and nothing is charged. How members are served may change
+in a later version of the contract.</p>
+<p>What counts as heard, for this and for 5.4:</p>
+<ul>
+<li>Time the track actually played. A pause adds nothing. A seek adds nothing: seeking to 0:29
+and playing one second is one second heard.</li>
+<li>A track shorter than 30 seconds counts when it finishes, and only if it was played through.</li>
+</ul>
+<p>If the payment at 30 seconds fails for lack of balance, keep playing the current track. The
+next paid track will answer <code>402</code> until there are credits again.</p>
+<h3 id="53-a-free-sample"><a href="#53-a-free-sample">5.3 A free sample</a></h3>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>GET {audio-url}?preview=true</span></span></code></pre>
+<p>Serves the start of a paid track, up to 40 seconds, free, to anyone, with no key needed. The
+refusals that apply to the whole track apply to the sample too: a track taken down answers
+<code>404 CONTENT_NOT_FOUND</code>, and a track whose release is not published answers
+<code>402 ARTIST_DEPOSIT_REQUIRED</code>. The value must be
+exactly <code>true</code>. Nothing is charged and no play is recorded: do not call <code>/pay</code> or <code>/confirm</code>
+for it. The sample is a file of its own: a range request is answered from within it (<code>206</code>,
+or <code>416</code> outside it), and <code>X-Preview-End-Byte</code> gives its length in bytes. The response carries
+no <code>X-Stream-Type</code> and no <code>X-Stream-Session</code>. The parameter is ignored on free and
+pay-what-you-want tracks, which are served whole. A paid track’s <code>url</code> tag is this same address.</p>
+<p>How Wavlake’s own clients use it, offered as a recommendation:</p>
+<ul>
+<li>When the listener cannot pay (signed out, or <code>/pay</code> answered <code>INSUFFICIENT_BALANCE</code>), play
+the sample instead of blocking, say that it is a sample, stop at its end, then offer the
+ways to pay.</li>
+<li>Do not sample a track that is 40 seconds or shorter: the sample would be the whole track.</li>
+<li>Do not offer a sample to a member. They already get the full track.</li>
+</ul>
+<h3 id="54-confirming-a-play-that-cost-nothing"><a href="#54-confirming-a-play-that-cost-nothing">5.4 Confirming a play that cost nothing</a></h3>
+<p>A play served as <code>free_access</code>, <code>honor_unpaid</code>, <code>free_tier</code> or <code>owned</code> is counted only when
+the client confirms it. Send this once, when the listener has heard 30 seconds (same rule as
+5.2):</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="http"><code><span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">POST</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> {audio-url}/confirm</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">Authorization:</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> Nostr &#x3C;event signed for this URL, method POST, with the body hash></span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">Content-Type:</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> application/json</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"stream_session_id"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">:</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"3e1a9c47-6b2d-4f8e-a051-7c9d2b4e6f13"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"streamType"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">:</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"free_access"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span></code></pre>
+<p>This is a different play of a different track from the one in 5.1, so it has its own UUID.</p>
+<ul>
+<li><code>streamType</code> is the <code>X-Stream-Type</code> value the audio response gave you. Do not derive it
+from the track.</li>
+<li><code>stream_session_id</code> is the play’s UUID.</li>
+<li><strong>Sign it whenever the listener has a key.</strong> The signature is required for <code>free_tier</code> and
+<code>owned</code>, and for <code>free_access</code> when the listener is the track’s author playing their own
+paid track: the server has to know who is asking to accept those. For <code>free_access</code> on a
+free track and for <code>honor_unpaid</code>, an unsigned confirm is accepted and recorded with no
+listener. A signature that does not verify, or was signed outside the 60-second window,
+counts as no signature here rather than a <code>401</code>. Only a reused auth event is refused
+(<code>401 NOSTR_EVENT_REPLAYED</code>).</li>
+<li>Never confirm a <code>paid</code> or <code>subscriber_grace</code> play. <code>/pay</code> records those.</li>
+<li>Sending the same confirm again is safe: the answer is <code>200</code> and nothing is written twice.</li>
+</ul>
+<p>Without a confirm, the artist never sees the play.</p>
+<h3 id="55-the-client-tag"><a href="#55-the-client-tag">5.5 The <code>client</code> tag</a></h3>
+<p><code>client</code> on <code>/pay</code> is an optional, free-form label for your application, 64 bytes at most in
+UTF-8 (a label with non-ASCII characters reaches the limit sooner), by convention
+<code>name/version</code>. The server stores it with the payment and does nothing else with
+it. Sending it, or leaving it out, changes nothing about the payment.</p>
+<h2 id="6-endpoint-reference-audio"><a href="#6-endpoint-reference-audio">6. Endpoint reference: audio</a></h2>
+<p>Paths are shown under <code>/api/v1</code>. Each also answers under <code>/v1</code>, the form a track’s <code>audio</code> tag
+uses today. <code>{dtag}</code> is the track’s d-tag.</p>
+<h3 id="get-apiv1audiodtag"><a href="#get-apiv1audiodtag"><code>GET /api/v1/audio/{dtag}</code></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Request</th><th>Required</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Authorization: Nostr …</code></td><td>No</td><td>Identifies the listener. Needed to be recognized as a payer, a member, an owner, or a listener past the monthly limit.</td></tr><tr><td><code>X-Stream-Session: &#x3C;uuid></code></td><td>No</td><td>The play’s UUID. Required to be served a play you paid for.</td></tr><tr><td><code>Range: bytes=&#x3C;start>-&#x3C;end></code>, <code>bytes=&#x3C;start>-</code> or <code>bytes=-&#x3C;n></code></td><td>No</td><td>One range; <code>bytes=-&#x3C;n></code> is the last <code>n</code> bytes. More than one range answers <code>416</code>.</td></tr><tr><td><code>?auth=&#x3C;base64 event></code></td><td>No</td><td>The signature, for clients that cannot set headers.</td></tr><tr><td><code>?d=&#x3C;uuid></code></td><td>No</td><td>The play’s UUID, for clients that cannot set headers. Paid tracks only: do not send it on a free track. The header wins when both are present.</td></tr><tr><td><code>?preview=true</code></td><td>No</td><td>The free sample (5.3).</td></tr></tbody></table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Response header</th><th>Meaning</th></tr></thead><tbody><tr><td><code>X-Stream-Type</code></td><td><code>free_access</code>, <code>honor_unpaid</code>, <code>free_tier</code>, <code>owned</code>, <code>subscriber_grace</code> or <code>paid</code>. Absent on a sample.</td></tr><tr><td><code>X-Stream-Session</code></td><td>The play’s UUID. Absent on a sample.</td></tr><tr><td><code>X-Preview-End-Byte</code></td><td>On a sample only: its length in bytes.</td></tr><tr><td><code>Accept-Ranges</code>, <code>Content-Range</code>, <code>Content-Length</code>, <code>Content-Type</code></td><td>As usual.</td></tr><tr><td><code>Cache-Control: private, no-store</code></td><td>Audio responses must not be cached by shared caches.</td></tr></tbody></table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Status</th><th><code>errorCode</code></th><th>Meaning</th></tr></thead><tbody><tr><td>200, 206</td><td></td><td>Audio</td></tr><tr><td>402</td><td><code>PAYMENT_REQUIRED</code></td><td>Pay first (5.1)</td></tr><tr><td>402</td><td><code>ARTIST_DEPOSIT_REQUIRED</code></td><td>The release is not published. <code>payment.reason</code> is <code>artist_deposit</code>; there is nothing for a listener to pay</td></tr><tr><td>404</td><td><code>CONTENT_NOT_FOUND</code></td><td>No such track, its file is empty or gone, or its artist took it down (still served to its artist and to listeners who bought it)</td></tr><tr><td>416</td><td><code>RANGE_NOT_SATISFIABLE</code></td><td>The range starts outside the file (or the sample), is malformed, or names more than one range</td></tr><tr><td>429</td><td><code>RATE_LIMITED</code></td><td>Section 10</td></tr><tr><td>500</td><td><code>INTERNAL_ERROR</code>, <code>STORAGE_ERROR</code></td><td>Retry later, with a growing wait and a limit</td></tr><tr><td>503</td><td><code>SERVICE_UNAVAILABLE</code></td><td>The server could not check the payment. Nothing was served. Retry with the same UUID</td></tr><tr><td>503</td><td><code>PROCESSING_FAILED</code></td><td>On a sample only: the track’s sample is not ready yet</td></tr></tbody></table>
+<p>A signature that does not verify is not an error on this endpoint. The request is handled as
+if it were unsigned.</p>
+<h3 id="post-apiv1audiodtagpay"><a href="#post-apiv1audiodtagpay"><code>POST /api/v1/audio/{dtag}/pay</code></a></h3>
+<p>Signed. Body:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Required</th><th>Meaning</th></tr></thead><tbody><tr><td><code>stream_session_id</code></td><td>Yes</td><td>The play’s UUID</td></tr><tr><td><code>contract_version</code></td><td>Recommended</td><td><code>1</code>. A request without it is read as version 1 while 1 is the only version</td></tr><tr><td><code>client</code></td><td>No</td><td>Section 5.5</td></tr></tbody></table>
+<p>Success, <code>200</code>:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"success"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">true</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"data"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: { </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"receipt"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: { </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kind"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">9444</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"..."</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"..."</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> }, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"balance_credits"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">42</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> } }</span></span></code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>data.balance_credits</code></td><td>The listener’s balance after the payment</td></tr><tr><td><code>data.receipt</code></td><td>A signed kind 9444 <a href="/protocol/receipts/">receipt</a> for this payment, or <code>null</code>. Treat it as optional: it is <code>null</code> when receipts are switched off on the server, when the artist has turned public receipts off, and for a listener who already bought the track. A repeated request publishes nothing new. The receipt it returns is usually the same event, with the same id; it can be a different event for the same play when the first receipt went out without the fee split (<code>fee</code>, <code>net</code>), or when the payer opened a Wavlake account in between. Identify a settlement by the receipt’s <code>leg</code> tag, not by its id (section 8)</td></tr><tr><td><code>data.settlement</code></td><td>Present only when the artist has turned public receipts off: an unsigned record of the play for the payer, <code>{ "a", "amount", "unit", "settled_at" }</code> plus <code>fee_millicents</code> and <code>net_millicents</code> when the split is recorded. <code>a</code> is the track’s coordinate; <code>unit</code> is <code>cent</code></td></tr><tr><td><code>data.stream_type</code></td><td>Present only as <code>"owned"</code>: the listener bought this track, so nothing was charged and <code>receipt</code> is <code>null</code>. Request the audio again; it is served as <code>owned</code>. Confirm that play (5.4)</td></tr></tbody></table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Status</th><th><code>errorCode</code></th><th>Meaning and what to do</th></tr></thead><tbody><tr><td>400</td><td><code>INVALID_REQUEST</code></td><td>Bad body, a <code>stream_session_id</code> that is not a UUID, a <code>client</code> longer than 64 bytes, or a UUID already used for another track. Nothing was charged. For a bad body or field, fix the request and keep the UUID. For a UUID already used for another track, make a new UUID: this is a new play</td></tr><tr><td>400</td><td><code>UNSUPPORTED_CONTRACT_VERSION</code></td><td>The server does not speak the version you sent</td></tr><tr><td>401</td><td><code>AUTH_REQUIRED</code></td><td>No valid signature. A signature made outside the 60-second window, a wrong <code>u</code> or <code>method</code> tag and a missing, malformed or mismatched <code>payload</code> tag all land here too, never on <code>NOSTR_CLOCK_SKEW</code> or <code>PAYLOAD_HASH_*</code>: check the device clock, then sign a fresh event for this exact URL and body. The <a href="/protocol/spend-contract-v1/#4-the-debit--post-apiv1audiodtagpay">spend contract</a> has the full table</td></tr><tr><td>401</td><td><code>NOSTR_EVENT_REPLAYED</code></td><td>This auth event was already used. Sign a fresh one. Keep the same UUID</td></tr><tr><td>402</td><td><code>INSUFFICIENT_BALANCE</code></td><td>Not enough credits. The body repeats the <code>payment</code> block and adds <code>payment.balance_credits</code> (which can be <code>0</code>). Offer a way to add credits. Do not retry in a loop</td></tr><tr><td>402</td><td><code>CAP_REACHED</code></td><td>The listener reached the monthly limit between your GET and this request. Not a failure: request the audio again, signed. It is served as <code>free_tier</code></td></tr><tr><td>402</td><td><code>ARTIST_DEPOSIT_REQUIRED</code></td><td>The release is not published. Nothing was charged</td></tr><tr><td>404</td><td><code>NOT_FOUND</code></td><td>No such track, the track is not a paid one, its artist took it down, or its audio was deleted because its release was never published. Nothing was charged. Do not call <code>/pay</code> for free or pay-what-you-want tracks</td></tr><tr><td>409</td><td><code>CONFLICT</code></td><td>The UUID was already used for a payment of a different amount</td></tr><tr><td>429</td><td><code>RATE_LIMITED</code></td><td>Section 10. Honor <code>Retry-After</code></td></tr><tr><td>500</td><td><code>INTERNAL_ERROR</code></td><td>The payment may have been taken. Retry <strong>with the same UUID</strong>: a repeat never charges twice and repairs the record</td></tr><tr><td>503</td><td><code>SERVICE_UNAVAILABLE</code></td><td>Nothing was charged. Wait (honor <code>Retry-After</code> when present) and retry with the same UUID</td></tr></tbody></table>
+<p>After any failure you cannot classify (a timeout, a dropped connection), retry with the same
+UUID. A lost response can hide a payment that succeeded.</p>
+<h3 id="post-apiv1audiodtagconfirm"><a href="#post-apiv1audiodtagconfirm"><code>POST /api/v1/audio/{dtag}/confirm</code></a></h3>
+<p>Body:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Required</th><th>Meaning</th></tr></thead><tbody><tr><td><code>stream_session_id</code></td><td>Yes</td><td>The play’s UUID. (<code>sessionId</code> is accepted as an older spelling; if both are sent they must match.)</td></tr><tr><td><code>streamType</code></td><td>Yes</td><td><code>free_access</code>, <code>free_tier</code>, <code>honor_unpaid</code>, <code>honor_paid</code> or <code>owned</code>: the value the audio response gave you</td></tr></tbody></table>
+<p>Success, <code>200</code>: <code>{ "success": true, "data": { "success": true }, "timestamp": "…" }</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Status</th><th><code>errorCode</code></th><th>Meaning</th></tr></thead><tbody><tr><td>400</td><td><code>INVALID_REQUEST</code></td><td>Missing or unknown <code>streamType</code>; a <code>stream_session_id</code> that is not a UUID; a <code>streamType</code> the server would not have given for this track and listener; a paid play (use <code>/pay</code>); a UUID already used for another track</td></tr><tr><td>400</td><td><code>MISSING_FIELD</code></td><td>No <code>stream_session_id</code></td></tr><tr><td>401</td><td><code>NOSTR_EVENT_REPLAYED</code></td><td>The request was signed with an auth event that was already used. Sign a fresh one</td></tr><tr><td>404</td><td><code>CONTENT_NOT_FOUND</code></td><td>No such track, or its artist took it down</td></tr><tr><td>429</td><td><code>RATE_LIMITED</code></td><td>Section 10</td></tr><tr><td>500</td><td><code>INTERNAL_ERROR</code></td><td>Retry with the same UUID</td></tr><tr><td>503</td><td><code>SERVICE_UNAVAILABLE</code></td><td>Retry with the same UUID</td></tr></tbody></table>
+<p>An unsigned confirm, or one whose signature does not verify, is handled as coming from no
+listener: accepted for a free or pay-what-you-want track, refused with <code>400</code> where the
+server has to know who is asking.</p>
+<h2 id="7-the-listeners-balance"><a href="#7-the-listeners-balance">7. The listener’s balance</a></h2>
+<p>All of these are signed with the listener’s key and need no account. The subject is always
+the signing key; there is no way to ask about another key. Responses use the envelope in
+section 9.</p>
+<h3 id="get-apiv1listenerbalance"><a href="#get-apiv1listenerbalance"><code>GET /api/v1/listener/balance</code></a></h3>
+<p><code>data</code>:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"balance_credits"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1400</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"subscription_credits"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">400</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"payg_credits"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1000</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"currency"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"usd"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> }</span></span></code></pre>
+<p><code>balance_credits</code> is what can be spent. <code>payg_credits</code> were bought and never expire.
+<code>subscription_credits</code> came with the monthly plan and do not carry over: after the member’s
+month ends, what is left leaves the balance and goes to artists. A key that has
+never transacted gets zeros, not <code>404</code>. Wavlake’s own clients do not show a member a balance.</p>
+<h3 id="get-apiv1listenerspending"><a href="#get-apiv1listenerspending"><code>GET /api/v1/listener/spending</code></a></h3>
+<p>This month’s spending against the monthly limit: <code>total_spent_credits</code>, <code>cap_credits</code>
+(currently 1000, that is $10), <code>cap_reached</code>, <code>paid_stream_count</code>, <code>free_tier_stream_count</code>, and,
+when available, <code>today_spent_credits</code>, <code>mtd_spent_credits</code>, <code>ytd_spent_credits</code>.</p>
+<h3 id="get-apiv1listenerstreams"><a href="#get-apiv1listenerstreams"><code>GET /api/v1/listener/streams</code></a></h3>
+<p>The listener’s play history. Query: <code>limit</code> (1 to 50, default 10), <code>offset</code>, <code>month</code>
+(<code>YYYY-MM</code>), <code>paid_only</code> (<code>true</code> leaves out plays that cost nothing). Response: <code>streams</code>
+(each with <code>id</code>, <code>track_d_tag</code>, <code>track_pubkey</code>, <code>track_name</code>, <code>artist_name</code>, <code>amount</code>,
+<code>stream_type</code>, <code>streamed_at</code>), <code>total_count</code>, <code>limit</code>, <code>offset</code>.</p>
+<p><code>track_pubkey</code> is the key that signed the track (64-character hex), or empty when Wavlake has
+no record of that id. Read the track from the relay by author and id together
+(<code>authors: [track_pubkey]</code>, <code>#d: [track_d_tag]</code>). Never read it by the id alone: on a relay an
+id belongs to whoever signs at it, so that read can return another key’s track. <code>track_name</code>
+and <code>artist_name</code> are always empty; titles and credits are on the relay.</p>
+<h3 id="anonymous-listening"><a href="#anonymous-listening">Anonymous listening</a></h3>
+<p><code>GET /api/v1/listener/settings/anonymous-listening</code> reads the signer’s choice, and
+<code>PUT /api/v1/listener/settings/anonymous-listening</code> with <code>{"anonymous_listening": true}</code> (or
+<code>false</code>) sets it. While it is on, the public receipts of the listener’s plays and purchases name
+no listener. The plays still pay, count toward the monthly limit and appear in the listener’s
+own history. It applies to what settles from then on. Errors: <code>400 INVALID_REQUEST</code>,
+<code>401 AUTH_REQUIRED</code>, <code>429 RATE_LIMITED</code> (30 changes a minute per key).</p>
+<h3 id="adding-credits"><a href="#adding-credits">Adding credits</a></h3>
+<p><strong>By Lightning invoice, from any client.</strong></p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="http"><code><span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">POST</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> https://stream.wavlake.com/api/v1/listener/topup/lightning</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">Authorization:</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> Nostr &#x3C;signed></span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">Content-Type:</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> application/json</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"amount_credits"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">:</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">500</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span></code></pre>
+<p><code>amount_credits</code> is a whole number of dollars in credits, from 100 ($1) to 10000 ($100).
+The response gives <code>topup_id</code>, <code>charge_id</code>, <code>invoice</code> (a BOLT11 payment request),
+<code>amount_sats</code>, <code>amount_credits</code> and <code>expires_at</code>. The dollar amount is fixed when the
+invoice is issued; the invoice is valid for 10 minutes. Credits are added when the invoice is
+paid, not by this call: poll <code>GET /api/v1/listener/balance</code>. Errors: <code>400 INVALID_REQUEST</code>,
+<code>401 AUTH_REQUIRED</code>, <code>429 RATE_LIMITED</code> (10 a minute per key), <code>500 OPERATION_FAILED</code>,
+<code>503 SERVICE_UNAVAILABLE</code> (not available, or it cannot be priced right now; retry later).</p>
+<p><strong>By card.</strong> Card checkout returns the buyer to Wavlake’s own sites, so a third-party client
+cannot complete it inside its own interface. Send the listener to <code>https://wavlake.com</code> to buy
+credits with a card; the balance is then available to every client that signs with the same
+key. The same applies to the monthly plan.</p>
+<h2 id="8-tips-names-and-receipts"><a href="#8-tips-names-and-receipts">8. Tips, names and receipts</a></h2>
+<p><strong>Tips are not part of this API.</strong> A tip goes from the listener’s wallet to the creator’s
+own Lightning address and never touches the credit balance. The address is the <code>lud16</code> field
+of the creator’s kind 0 profile; pay it as a
+<a href="https://github.com/nostr-protocol/nips/blob/master/57.md">NIP-57</a> zap, or as plain LNURL-pay
+when the address does not support zaps. <code>GET /api/v1/creators/{pubkey}/destination</code> (public,
+no signature) does the lookup and the health check for you and returns <code>address</code>,
+<code>min_sendable_msat</code> and <code>max_sendable_msat</code>, or <code>404 DESTINATION_NOT_FOUND</code> when the creator
+cannot be paid right now, for whatever reason. For a <code>name@wavlake.com</code> address, Wavlake’s
+address server signs and publishes the zap receipt (kind 9735); trust a receipt only from the
+<code>nostrPubkey</code> the address’s LNURL-pay answer advertises, and read tips with section 15.9. Wavlake’s own tip pays the creator’s profile address only: it does
+not read a release’s <code>zap</code> split tags.</p>
+<p><strong>Names.</strong> An account’s Wavlake name is a NIP-05 name: <code>https://wavlake.com/.well-known/nostr.json?name=&#x3C;name></code>
+answers in the NIP-05 shape, and the same name is a Lightning address. A channel’s name is
+neither: <code>nostr.json</code> answers it with empty maps, and it only resolves through the call below.
+A request with no name returns empty maps. <code>GET /api/v1/nip05/resolve</code> (public, with the name in the query parameter
+<code>username</code>) says more about what is behind a <code>&#x3C;name>@wavlake.com</code> name: <code>pubkey</code>, <code>type</code> (<code>personal</code> for an account’s name,
+<code>community</code> for a channel’s), <code>username</code>, <code>relays</code>, and <code>communityId</code> (the channel id) when the
+name belongs to a channel. <code>404 NOT_FOUND</code> when there is no such name.</p>
+<p><strong>Receipts.</strong> Wavlake publishes a kind 9444 receipt for each paid play, saying who was paid,
+for which track and how the amount split between the artist and the platform fee. Its code
+also publishes one for each confirmed play that cost nothing (section 5.4), with an amount of
+<code>0</code> and no split. A play by a listener who bought the track (<code>owned</code>) gets none; an artist playing their own
+track is a <code>free_access</code> play and gets one. The listener is named in
+the <code>P</code> tag only when they have a Wavlake account and have not turned on anonymous listening;
+otherwise the receipt names no listener. Anyone can read them from the relay; trust only the
+receipt key in “At a glance”. Before you count anything, check these tags:</p>
+<ul>
+<li><code>stream_type</code> says what the receipt is for. <code>paid</code> is a play paid for in credits.
+<code>free_access</code>, <code>free_tier</code>, <code>honor_unpaid</code> and <code>honor_paid</code> are plays that cost nothing here.
+<code>purchase</code> is a sale, not a play. <code>generous_sweep</code> and <code>pool_distribution</code> are distributions
+to an artist that name no track and carry no <code>a</code> tag; an artist’s cash-out publishes no
+receipt. Count payments only from <code>paid</code> (and <code>purchase</code> for sales).</li>
+<li><code>leg</code> identifies one settlement. Count one settlement per <code>leg</code> value, never per event id:
+one play can, rarely, have two receipts (see the <code>/pay</code> response in section 6).</li>
+<li><code>fee</code> and <code>net</code> are left out when the split was not recorded at the time.</li>
+</ul>
+<p>Publishing is best-effort, so a missing receipt does not mean a payment failed. Schema and
+query examples:
+<a href="/protocol/receipts/">settlement receipts</a>.</p>
+<h2 id="9-responses-and-errors"><a href="#9-responses-and-errors">9. Responses and errors</a></h2>
+<p>Success:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"success"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">true</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"data"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: { }, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"timestamp"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"2026-10-07T10:30:00Z"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> }</span></span></code></pre>
+<p>Error:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"success"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">false</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"error"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Human-readable text"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"errorCode"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"MACHINE_READABLE"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"timestamp"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"2026-10-07T10:30:00Z"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> }</span></span></code></pre>
+<p>Some errors add an optional <code>details</code> object whose shape depends on the <code>errorCode</code>, for
+example the clock refusal below. A payment error adds the <code>payment</code> object shown in 5.1.
+Branch on <code>errorCode</code>, never on the <code>error</code> text. The <code>/pay</code> success body has no <code>timestamp</code>.</p>
+<p>Every response carries an <code>X-Correlation-ID</code> header, the audio routes (the file, its <code>/pay</code> and
+its <code>/confirm</code>, section 6) included; quote it when you report a problem (section 14), with the
+method, the URL without its <code>auth</code> value, the status and the <code>errorCode</code>.</p>
+<p>Errors from the signature check, on endpoints where a signature is required (section 7):</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Status</th><th><code>errorCode</code></th><th>Meaning</th></tr></thead><tbody><tr><td>401</td><td><code>AUTH_REQUIRED</code></td><td>No <code>Authorization</code> header</td></tr><tr><td>401</td><td><code>NOSTR_AUTH_FAILED</code></td><td>Wrong scheme, or the <code>u</code> or <code>method</code> tag does not match the request</td></tr><tr><td>401</td><td><code>NOSTR_CLOCK_SKEW</code></td><td><code>created_at</code> is more than 60 seconds from the server’s clock. <code>details</code> is <code>{ "serverTime": &#x3C;unix seconds>, "skewSeconds": &#x3C;created_at minus serverTime> }</code>. Correct your clock by <code>serverTime</code> and sign a fresh event</td></tr><tr><td>401</td><td><code>INVALID_NOSTR_EVENT</code></td><td>Not base64, not an event, or not kind 27235</td></tr><tr><td>401</td><td><code>PAYLOAD_HASH_REQUIRED</code>, <code>PAYLOAD_HASH_INVALID</code>, <code>PAYLOAD_HASH_MISMATCH</code></td><td>The <code>payload</code> tag is missing, malformed, or does not match the body</td></tr><tr><td>401</td><td><code>NOSTR_SIGN_FAILED</code></td><td>The signature does not verify</td></tr><tr><td>401</td><td><code>NOSTR_EVENT_REPLAYED</code></td><td>This auth event was already used for a write</td></tr><tr><td>401</td><td><code>PUBKEY_NOT_LINKED</code></td><td>The key belonged to an account and was removed from it</td></tr><tr><td>429</td><td><code>RATE_LIMITED</code></td><td>Section 10</td></tr><tr><td>500</td><td><code>INTERNAL_ERROR</code></td><td>The server could not look up the key’s account. Retry with a fresh signature</td></tr><tr><td>503</td><td><code>SERVICE_UNAVAILABLE</code></td><td>The replay check is unavailable. Retry with a fresh signature</td></tr></tbody></table>
+<p>On the audio endpoints (section 6) a signature is optional, so a bad or mis-timed one is not
+refused with these codes: it is handled as no signature.</p>
+<h2 id="10-limits"><a href="#10-limits">10. Limits</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>What</th><th>Limit</th></tr></thead><tbody><tr><td>Audio endpoints (GET, <code>/pay</code>, <code>/confirm</code>)</td><td>100 requests a minute per IP address</td></tr><tr><td>Signed writes (POST, PUT, PATCH, DELETE), all endpoints together</td><td>60 a minute per key</td></tr><tr><td><code>POST /api/v1/listener/topup/lightning</code></td><td>10 a minute per key</td></tr><tr><td><code>GET /api/v1/creators/{pubkey}/destination</code></td><td>60 a minute per IP address</td></tr><tr><td><code>POST /api/v1/feedback</code></td><td>5 an hour per IP address</td></tr><tr><td>Any request body</td><td>15 MB</td></tr><tr><td>The relay</td><td>100 events per filter; its other limits are in its NIP-11 document and on <a href="/protocol/relay/">the relay page</a></td></tr></tbody></table>
+<p>A limited request is answered <code>429</code> with <code>errorCode: RATE_LIMITED</code>. The per-key limit on signed
+writes sends <code>Retry-After: 60</code>. The audio endpoints’ per-address limit sends no <code>Retry-After</code>:
+back off for a minute, as the
+<a href="/protocol/spend-contract-v1/#3-the-402-challenge">spend contract</a> says. These
+numbers are operating values, not part of the contract, and can change without a new contract
+version.</p>
+<p><strong>Browsers.</strong> The API allows every origin. It does not use cookies. Request headers allowed
+across origins include <code>Authorization</code>, <code>Content-Type</code>, <code>Range</code> and <code>X-Stream-Session</code>.
+Response headers readable across origins include <code>X-Stream-Type</code>, <code>X-Stream-Session</code>,
+<code>X-Preview-End-Byte</code>, <code>Content-Range</code>, <code>X-Correlation-ID</code> and <code>Retry-After</code>. After a <code>429</code> or a
+<code>503</code>, wait for its <code>Retry-After</code> when it has one; when it has none (the audio endpoints’
+per-address limit sends none), back off on your own (a few seconds, growing on each repeat)
+instead of retrying at once.</p>
+<h2 id="11-publishing-music"><a href="#11-publishing-music">11. Publishing music</a></h2>
+<p>Music reaches <code>relay.wavlake.com</code> only through Wavlake’s API: an app signs a track or a release with the artist’s key and sends it to <code>POST https://stream.wavlake.com/api/v1/music/publish</code>, and a track or release written to the relay directly is refused with a <code>restricted:</code> answer. The checks, the answers and the relay’s words are in the <a href="/guides/publishing-music/">Publishing music guide</a>. A product listing (kind 30402) also reaches the relay only through Wavlake. Everything else a client writes goes to the relay directly: a playlist, a deletion (kind 5), comments, follows and a channel’s NIP-29 events. To take a release down, send a deletion (kind 5) for the release and its tracks to the relay, then call <code>POST https://stream.wavlake.com/api/v1/releases/unpublish</code> (NIP-98) with <code>{"nostr_d_tag": "&#x3C;release d-tag>"}</code> so Wavlake stops selling it and serves its audio only to the artist and to people who already bought it; it answers <code>409 RELEASE_STILL_ON_RELAY</code> while the relay still holds the release. A release taken down this way can be published again, at no charge.</p>
+<h2 id="12-not-covered-by-this-guide"><a href="#12-not-covered-by-this-guide">12. Not covered by this guide</a></h2>
+<p>Listening apps are welcome now, and everything a listening app needs is in this guide:
+reading the catalog, playing and paying for plays, counting free plays, the listener’s
+balance and adding credits by Lightning, tips, comments and receipts. Publishing music an
+artist uploaded on Wavlake is section 11.</p>
+<p>These work through Wavlake’s own apps today. Opening them to other apps is the goal for later:</p>
+<ul>
+<li>Uploading and hosting music, and creator earnings and payouts.</li>
+<li>Buying music to own. A listening app only needs to handle the <code>owned</code> outcomes in sections 5
+and 6.</li>
+</ul>
+<p>Starting or managing the monthly plan happens in Wavlake’s app, on wavlake.com (section 7).</p>
+<p>Wavlake’s embedded player and the audio Wavlake serves to RSS music apps each have their own
+address and their own rules, and neither takes a listener’s key.</p>
+<h2 id="13-before-you-ship"><a href="#13-before-you-ship">13. Before you ship</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> On a <code>402</code> whose <code>payment.contract_version</code> is higher than <code>1</code>, show “update
+required” rather than guessing.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Ignore unknown fields and unknown <code>accepted_methods</code> entries.</li>
+<li class="task-list-item"><input type="checkbox" disabled> One new UUID per play. The same UUID for every seek, range request and retry of that
+play. Never the same UUID for two tracks.</li>
+<li class="task-list-item"><input type="checkbox" disabled> A new signed auth event for every POST, including retries.</li>
+<li class="task-list-item"><input type="checkbox" disabled> On <code>NOSTR_CLOCK_SKEW</code>, correct the clock by <code>details.serverTime</code> and sign again.</li>
+<li class="task-list-item"><input type="checkbox" disabled> On <code>CAP_REACHED</code>, request the audio again instead of showing an error.</li>
+<li class="task-list-item"><input type="checkbox" disabled> On <code>owned</code> (the header, or <code>stream_type</code> from <code>/pay</code>), play with no payment prompt and
+confirm the play, signed.</li>
+<li class="task-list-item"><input type="checkbox" disabled> On <code>503</code>, a <code>500</code> from <code>/pay</code>, or a lost response, wait and retry with the same UUID.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Count seconds heard, not the playhead position, for the 30-second mark.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Confirm free plays. Never confirm paid ones.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Parse coordinates on the first two colons only.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Read releases with <code>["t", "album"]</code> and check the tag; read tracks by author and d-tag.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Trust channel metadata only from the relay’s <code>self</code> key, play receipts only from the
+receipt key, the verified check only from its issuer key, and tip receipts only from the
+<code>nostrPubkey</code> the payee’s Lightning address advertises.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Count play receipts by <code>stream_type</code> and <code>leg</code>, never every kind 9444 as a payment.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Send tracks and releases to <code>POST /api/v1/music/publish</code>, not to the relay. On a
+<code>retry</code> with <code>on_relay</code> true, confirm the event instead of signing it again.</li>
+</ul>
+<h2 id="14-telling-wavlake-something-is-wrong"><a href="#14-telling-wavlake-something-is-wrong">14. Telling Wavlake something is wrong</a></h2>
+<p><code>POST https://stream.wavlake.com/api/v1/feedback</code> takes a structured report with no signature,
+16 KiB at most:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Required</th><th>Meaning</th></tr></thead><tbody><tr><td><code>submission_id</code></td><td>Yes</td><td>A fresh version 4 UUID. Sending the same one again with the same content is safe; with different content it is <code>409 CONFLICT</code></td></tr><tr><td><code>category</code></td><td>Yes</td><td><code>bug</code>, <code>missing_capability</code> or <code>documentation</code></td></tr><tr><td><code>service</code></td><td>Yes</td><td><code>api</code>, <code>feeds</code>, <code>relay</code>, <code>sdk</code> or <code>other</code></td></tr><tr><td><code>intent</code>, <code>expected</code>, <code>actual</code></td><td>Yes</td><td>What you tried, what you expected and what happened, in your own words, 2000 characters each at most</td></tr><tr><td><code>method</code>, <code>route</code>, <code>response_status</code></td><td>No</td><td>The request that went wrong: its method, its path without the query string (256 characters at most), and the status it got</td></tr><tr><td><code>correlation_id</code></td><td>No</td><td>The <code>X-Correlation-ID</code> of that response (every response has one, section 9)</td></tr><tr><td><code>sdk_version</code>, <code>reproduction</code></td><td>No</td><td>Your library’s version (128 characters), and steps to reproduce (4000 characters)</td></tr></tbody></table>
+<p>It answers <code>202</code> with the usual envelope (section 9), whose <code>data</code> is
+<code>{ "id": "&#x3C;submission_id>", "status": "received" }</code>. Errors:
+<code>400 INVALID_REQUEST</code>, <code>409 CONFLICT</code>, <code>413 PAYLOAD_TOO_LARGE</code>, <code>429 RATE_LIMITED</code>,
+<code>503 SERVICE_UNAVAILABLE</code>. Do not put keys, tokens or personal data in a report.</p>
+<h2 id="15-recipes"><a href="#15-recipes">15. Recipes</a></h2>
+<p>Each job below is ready to send. Placeholders such as <code>&#x3C;artist-pubkey></code> are 64-character
+lowercase hex keys, <code>&#x3C;channel-id></code> is 32 lowercase hex characters, and d-tags are as they
+appear in the events. Send each filter to <code>wss://relay.wavlake.com</code> in a NIP-01 <code>REQ</code>. The
+code reuses <code>pool</code>, <code>tag</code>, <code>parseCoordinate</code> and <code>tracksInOrder</code> from section 3 and <code>nip98</code>
+from section 4.</p>
+<h3 id="151-find-a-channel-and-its-owner"><a href="#151-find-a-channel-and-its-owner">15.1 Find a channel and its owner</a></h3>
+<p>The channel’s metadata, by its id, signed by the relay’s <code>self</code> key:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">39000</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;relay-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;channel-id>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p>Its roles. The owner is the <code>p</code> tag whose roles include <code>owner</code>:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">39001</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;relay-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;channel-id>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<h3 id="152-list-a-channels-releases"><a href="#152-list-a-channels-releases">15.2 List a channel’s releases</a></h3>
+<p>The catalog set is the authority. Its coordinate is in the <code>39000</code>’s <code>catalog</code> tag; read it by
+the owner and the channel id:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">30004</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;owner-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;channel-id>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p>Its <code>a</code> tags starting <code>34139:</code> are the releases, in display order. Read each one by address
+(15.3). The relay also indexes the channel’s <code>h</code> tag, which is quicker for a first screen; where
+the two disagree, the catalog set wins:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">34139</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#h"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;channel-id>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#t"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"album"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"limit"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">100</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> }</span></span></code></pre>
+<h3 id="153-resolve-a-release-to-its-tracks-in-order"><a href="#153-resolve-a-release-to-its-tracks-in-order">15.3 Resolve a release to its tracks, in order</a></h3>
+<p>The release by its address, <code>34139:&#x3C;artist-pubkey>:&#x3C;release-d-tag></code>:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">34139</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;artist-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;release-d-tag>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p>Take its <code>a</code> tags starting <code>36787:</code>, in tag order, split each on its first two colons, and read
+the tracks by author and d-tag in one filter:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">36787</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;artist-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#d"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;first-track-d-tag>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;second-track-d-tag>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p>Put them back in the release’s order (<code>tracksInOrder</code> in section 3 does both steps). Tracks also
+point back at their release, which helps find a release from a track; the release’s own list
+still wins:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">36787</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#a"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"34139:&#x3C;artist-pubkey>:&#x3C;release-d-tag>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<h3 id="154-find-the-stream-url"><a href="#154-find-the-stream-url">15.4 Find the stream URL</a></h3>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> audioUrl </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> tag</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(track, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"audio"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">);        </span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// the full song, where the pay contract answers</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> sampleUrl </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> tag</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(track, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"url"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">);          </span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// the free sample on a paid track, the song otherwise</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> paid </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> tag</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(track, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"access_mode"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">) </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">===</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> "paywall"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">; </span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// a hint only: the response decides</span></span></code></pre>
+<h3 id="155-play-the-free-sample-of-a-paid-track"><a href="#155-play-the-free-sample-of-a-paid-track">15.5 Play the free sample of a paid track</a></h3>
+<p>No key and no payment. <code>audio_url</code> holds the track’s <code>audio</code> tag.</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">curl</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> -s</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> -D</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> -</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> -o</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> sample.mp3</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> "$audio_url?preview=true"</span></span></code></pre>
+<p>The answer is <code>200</code> with <code>X-Preview-End-Byte</code>, and no <code>X-Stream-Type</code>. Record nothing for it.</p>
+<h3 id="156-read-a-402-challenge"><a href="#156-read-a-402-challenge">15.6 Read a 402 challenge</a></h3>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">curl</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> -s</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> "$audio_url"</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> -H</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> "Range: bytes=0-0"</span></span></code></pre>
+<p>An unsigned request to a paid track answers <code>402</code> with the body in 5.1. Read
+<code>payment.contract_version</code>, <code>payment.price_credits</code> and the first entry of
+<code>payment.accepted_methods</code> you support.</p>
+<h3 id="157-pay-then-play"><a href="#157-pay-then-play">15.7 Pay, then play</a></h3>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">async</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> function</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> playPaid</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(track, secretKey) {</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> audioUrl </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> tag</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(track, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"audio"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">);</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> play </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> crypto.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">randomUUID</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(); </span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// one UUID for this listen, kept through retries</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  const</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> get</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> =</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> async</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> () </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=></span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">    fetch</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(audioUrl, {</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">      headers: {</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">        Authorization: </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">await</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> nip98</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(audioUrl, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"GET"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">""</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, secretKey),</span></span>
+<span class="line"><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">        "X-Stream-Session"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: play,</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">        Range: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"bytes=0-0"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">      },</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    });</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  let</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> res </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> await</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> get</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">();</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  if</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> (res.status </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">!==</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> 402</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">) </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">return</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> { res, play };</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> { errorCode, payment } </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> await</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> res.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">json</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">();</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  if</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> (errorCode </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">!==</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> "PAYMENT_REQUIRED"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">) </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">return</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> { res, play };</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  if</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> (payment.contract_version </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">></span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> 1</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">) </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">throw</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> new</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> Error</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"update required"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">);</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  if</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> (</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">!</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">payment.accepted_methods.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">some</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">((m) </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=></span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> m.method </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">===</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> "ledger_debit"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">)) </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">throw</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> new</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> Error</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"no method this client supports"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> payUrl </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> audioUrl </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">+</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> "/pay"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">; </span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// the same endpoint the 402's accepted_methods names</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> body </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> JSON.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">stringify</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">({ contract_version: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, stream_session_id: play, client: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"com.example.player/2.1"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> });</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> paidRes </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> await</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> fetch</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(payUrl, {</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    method: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"POST"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">,</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    headers: { Authorization: </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">await</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> nip98</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(payUrl, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"POST"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, body, secretKey), </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"Content-Type"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"application/json"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> },</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">    body,</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">  });</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> paidBody </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> await</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> paidRes.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">json</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">();</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  if</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> (</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">!</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">paidRes.ok </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">&#x26;&#x26;</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> paidBody.errorCode </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">!==</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> "CAP_REACHED"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">) </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">return</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> { res: paidRes, play, error: paidBody };</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">  res </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> await</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> get</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(); </span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// the same UUID: served as paid, owned or free_tier</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">  return</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> { res, play, receipt: paidBody.data?.receipt </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">??</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> null</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> };</span></span>
+<span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">}</span></span></code></pre>
+<p>On <code>INSUFFICIENT_BALANCE</code>, offer the sample (15.5) and a way to add credits. On a timeout, a
+<code>500</code> or a <code>503</code>, call <code>/pay</code> again with the same <code>play</code> UUID and a fresh signature. For an
+<code>&#x3C;audio></code> element, send the UUID as <code>?d=</code> and a fresh signature as <code>?auth=</code> instead of the
+headers (section 4).</p>
+<h3 id="158-read-a-listeners-balance"><a href="#158-read-a-listeners-balance">15.8 Read a listener’s balance</a></h3>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> url </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12"> "https://stream.wavlake.com/api/v1/listener/balance"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">;</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> res </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> await</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> fetch</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(url, { headers: { Authorization: </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">await</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> nip98</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(url, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"GET"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">""</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, secretKey) } });</span></span>
+<span class="line"><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">const</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> { data } </span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">=</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717"> await</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> res.</span><span style="--shiki-dark:#FFFFFF;--shiki-light:#171717">json</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">(); </span><span style="--shiki-dark:#9C9CA3;--shiki-light:#626262">// { balance_credits, subscription_credits, payg_credits, currency }</span></span></code></pre>
+<h3 id="159-read-tips-on-a-track"><a href="#159-read-tips-on-a-track">15.9 Read tips on a track</a></h3>
+<p>A tip receipt (kind 9735) is signed by the key the payee’s Lightning address names as its
+<code>nostrPubkey</code>: fetch the LNURL-pay document of the creator’s <code>lud16</code>, as NIP-57 describes, and
+trust a receipt only from that key. A tip receipt has no single Wavlake key: this holds for
+<code>name@wavlake.com</code> addresses too, which do not share one key (some older names are answered by an
+earlier address server). Ask each address for its key rather than assuming one.
+NIP-57 has a receipt published to the relays its zap request lists, so a tip sent from another
+app may be on other relays as well. NIP-57 has the address server copy the zap request’s <code>a</code>
+tag onto the receipt, which is how Wavlake’s own reader finds the receipts for a track:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">9735</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;address-server-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#a"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"36787:&#x3C;artist-pubkey>:&#x3C;track-d-tag>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p>What a tip was for is decided by the zap request inside the receipt’s <code>description</code> tag, which
+the tipper signed, not by the receipt’s own tags. Read the request’s first <code>a</code> tag. Wavlake’s own
+tip button names a track first and its release second, so a request whose first <code>a</code> is a release
+is a tip on the release as a whole. The request’s <code>content</code> is the tipper’s public note, and an
+optional <code>["timestamp", "&#x3C;seconds>"]</code> tag names the second of the track the tip was made at;
+Wavlake shows those notes in the song’s comments (section 15.10). It never shows the amount.</p>
+<p>A channel’s tips name its group address, <code>39000:&#x3C;relay-pubkey>:&#x3C;channel-id></code>. Tips sent before
+channels became NIP-29 groups name <code>30445:&#x3C;owner-pubkey>:&#x3C;channel-id></code> instead (section 3), so
+ask for both:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">9735</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;address-server-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#a"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"39000:&#x3C;relay-pubkey>:&#x3C;channel-id>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">, </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"30445:&#x3C;owner-pubkey>:&#x3C;channel-id>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p>Every tip to a creator, from any app:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">9735</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;address-server-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#p"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;artist-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p>Check each receipt as NIP-57 says, against the zap request inside its <code>description</code> tag.</p>
+<h3 id="1510-read-comments-on-a-track"><a href="#1510-read-comments-on-a-track">15.10 Read comments on a track</a></h3>
+<p>Comments on a song are NIP-22 comments (kind 1111) whose root is the track’s coordinate:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1111</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#A"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"36787:&#x3C;artist-pubkey>:&#x3C;track-d-tag>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"limit"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">50</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> }</span></span></code></pre>
+<p>Some apps write a top-level comment with only the lowercase tags, so ask for <code>"#a"</code> as well and
+merge the two answers by event id:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">1111</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#a"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"36787:&#x3C;artist-pubkey>:&#x3C;track-d-tag>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"limit"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">50</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717"> }</span></span></code></pre>
+<p>Keep a comment only when its root is the track: its <code>A</code> tag, or its <code>a</code> tag when it has no <code>A</code>,
+is the track’s coordinate. Use the same filters with a release’s coordinate for comments on the
+release as a whole. Drop any comment that carries an <code>h</code> tag: that one belongs to a channel’s
+discussion. Drop a comment its author deleted:</p>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">5</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#e"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;comment-event-id>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p>Count a deletion only when its <code>pubkey</code> is the comment’s author and its <code>created_at</code> is at or
+after the comment’s.</p>
+<p>A top-level comment on a song may carry <code>["timestamp", "&#x3C;seconds>"]</code>: the second of the song it
+is about, a whole number. Wavlake marks those comments along the song’s position bar. A reply
+does not carry one. Wavlake’s song comments also show the public notes left with tips on the
+song, read from its tip receipts (section 15.9).</p>
+<h3 id="1511-read-the-play-receipts-for-a-track"><a href="#1511-read-the-play-receipts-for-a-track">15.11 Read the play receipts for a track</a></h3>
+<pre class="astro-code astro-code-themes wavlake-dark wavlake-light" style="--shiki-dark:#e5e5e8;--shiki-light:#171717;--shiki-dark-bg:#1e1e1e;--shiki-light-bg:#fffffe; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">{ </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"kinds"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">9444</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"authors"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"&#x3C;receipt-pubkey>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">], </span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"#a"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">: [</span><span style="--shiki-dark:#FFBD9D;--shiki-light:#8A3D12">"36787:&#x3C;artist-pubkey>:&#x3C;track-d-tag>"</span><span style="--shiki-dark:#E5E5E8;--shiki-light:#171717">] }</span></span></code></pre>
+<p><code>&#x3C;receipt-pubkey></code> is the receipt key in “At a glance”,
+<code>cb430f31576d3c6584e2b8684dbe6235e5f47c7679e0db296915d7b530e127e8</code>. This returns free plays and sales as
+well as paid plays: read each receipt’s <code>stream_type</code> before counting it, and count one
+settlement per <code>leg</code> tag (section 8). The tags are in <a href="/protocol/receipts/">settlement receipts</a>.</p></article><nav class="pager" aria-label="Previous and next page"><a class="pager-previous" href="/protocol/" rel="prev"><span>Previous</span>The Wavlake protocol</a><a class="pager-next" href="/protocol/music/" rel="next"><span>Next</span>Music: tracks and releases</a></nav></main><div class="frame-contents"><nav aria-label="On this page"><p class="contents-label">On this page</p><ul class="contents"><li class="depth-2"><a href="#at-a-glance">At a glance</a></li><li class="depth-3"><a href="#mistakes-clients-make">Mistakes clients make</a></li><li class="depth-2"><a href="#1-words-used-here">1. Words used here</a></li><li class="depth-2"><a href="#2-where-things-live">2. Where things live</a></li><li class="depth-2"><a href="#3-reading-the-catalog">3. Reading the catalog</a></li><li class="depth-3"><a href="#channels">Channels</a></li><li class="depth-2"><a href="#4-signing-requests-nip-98">4. Signing requests (NIP-98)</a></li><li class="depth-2"><a href="#5-playing-a-track">5. Playing a track</a></li><li class="depth-3"><a href="#51-pay-as-you-go-pay-then-play">5.1 Pay as you go: pay, then play</a></li><li class="depth-3"><a href="#52-members-play-then-pay-at-30-seconds">5.2 Members: play, then pay at 30 seconds</a></li><li class="depth-3"><a href="#53-a-free-sample">5.3 A free sample</a></li><li class="depth-3"><a href="#54-confirming-a-play-that-cost-nothing">5.4 Confirming a play that cost nothing</a></li><li class="depth-3"><a href="#55-the-client-tag">5.5 The client tag</a></li><li class="depth-2"><a href="#6-endpoint-reference-audio">6. Endpoint reference: audio</a></li><li class="depth-3"><a href="#get-apiv1audiodtag">GET /api/v1/audio/{dtag}</a></li><li class="depth-3"><a href="#post-apiv1audiodtagpay">POST /api/v1/audio/{dtag}/pay</a></li><li class="depth-3"><a href="#post-apiv1audiodtagconfirm">POST /api/v1/audio/{dtag}/confirm</a></li><li class="depth-2"><a href="#7-the-listeners-balance">7. The listener’s balance</a></li><li class="depth-3"><a href="#get-apiv1listenerbalance">GET /api/v1/listener/balance</a></li><li class="depth-3"><a href="#get-apiv1listenerspending">GET /api/v1/listener/spending</a></li><li class="depth-3"><a href="#get-apiv1listenerstreams">GET /api/v1/listener/streams</a></li><li class="depth-3"><a href="#anonymous-listening">Anonymous listening</a></li><li class="depth-3"><a href="#adding-credits">Adding credits</a></li><li class="depth-2"><a href="#8-tips-names-and-receipts">8. Tips, names and receipts</a></li><li class="depth-2"><a href="#9-responses-and-errors">9. Responses and errors</a></li><li class="depth-2"><a href="#10-limits">10. Limits</a></li><li class="depth-2"><a href="#11-publishing-music">11. Publishing music</a></li><li class="depth-2"><a href="#12-not-covered-by-this-guide">12. Not covered by this guide</a></li><li class="depth-2"><a href="#13-before-you-ship">13. Before you ship</a></li><li class="depth-2"><a href="#14-telling-wavlake-something-is-wrong">14. Telling Wavlake something is wrong</a></li><li class="depth-2"><a href="#15-recipes">15. Recipes</a></li><li class="depth-3"><a href="#151-find-a-channel-and-its-owner">15.1 Find a channel and its owner</a></li><li class="depth-3"><a href="#152-list-a-channels-releases">15.2 List a channel’s releases</a></li><li class="depth-3"><a href="#153-resolve-a-release-to-its-tracks-in-order">15.3 Resolve a release to its tracks, in order</a></li><li class="depth-3"><a href="#154-find-the-stream-url">15.4 Find the stream URL</a></li><li class="depth-3"><a href="#155-play-the-free-sample-of-a-paid-track">15.5 Play the free sample of a paid track</a></li><li class="depth-3"><a href="#156-read-a-402-challenge">15.6 Read a 402 challenge</a></li><li class="depth-3"><a href="#157-pay-then-play">15.7 Pay, then play</a></li><li class="depth-3"><a href="#158-read-a-listeners-balance">15.8 Read a listener’s balance</a></li><li class="depth-3"><a href="#159-read-tips-on-a-track">15.9 Read tips on a track</a></li><li class="depth-3"><a href="#1510-read-comments-on-a-track">15.10 Read comments on a track</a></li><li class="depth-3"><a href="#1511-read-the-play-receipts-for-a-track">15.11 Read the play receipts for a track</a></li></ul></nav></div></div><script type="module">var e=document.documentElement;function t(){let t=document.querySelector(`[data-theme-toggle]`);if(!t)return;let n=()=>{let n=e.dataset.theme===`light`;t.setAttribute(`aria-label`,(n?t.dataset.toDark:t.dataset.toLight)??``)};n(),t.addEventListener(`click`,()=>{let t=e.dataset.theme===`light`?`dark`:`light`;t===`light`?e.dataset.theme=`light`:delete e.dataset.theme;try{localStorage.setItem(`wavlake-dev-theme`,t)}catch{}n()})}function n(){let e=document.querySelector(`#search-panel`),t=e?.querySelector(`[data-search-input]`),n=e?.querySelector(`[data-search-empty]`);if(!e||!t||!n)return;let r=[...e.querySelectorAll(`[data-search-item]`)],i=document.querySelector(`[data-other-hint]`);i&&!/mac|iphone|ipad/i.test(navigator.userAgent)&&(i.textContent=i.dataset.otherHint??``),document.addEventListener(`keydown`,t=>{(t.metaKey||t.ctrlKey)&&t.key.toLowerCase()===`k`&&(t.preventDefault(),e.togglePopover())}),e.addEventListener(`toggle`,e=>{e.newState===`open`&&t.focus()}),t.addEventListener(`input`,()=>{let e=t.value.trim().toLowerCase(),i=0;for(let t of r){let n=(t.dataset.searchItem??``).includes(e);t.hidden=!n,n&&(i+=1)}n.hidden=i>0}),t.addEventListener(`keydown`,e=>{e.key===`Enter`&&(e.preventDefault(),r.find(e=>!e.hidden)?.querySelector(`a`)?.click())})}async function r(e){let t=fetch(e).then(e=>{if(!e.ok)throw Error(String(e.status));return e.text()});if(typeof ClipboardItem==`function`&&navigator.clipboard?.write){let e=t.then(e=>new Blob([e],{type:`text/plain`}));await navigator.clipboard.write([new ClipboardItem({"text/plain":e})])}else await navigator.clipboard.writeText(await t)}function i(){for(let e of document.querySelectorAll(`[data-markdown]`)){let t=e.parentElement?.querySelector(`[data-copy-status]`);e.addEventListener(`click`,()=>{r(e.dataset.markdown??``).then(()=>{t&&(t.textContent=e.dataset.copied??``)},()=>{t&&(t.textContent=e.dataset.failed??``)})})}}t(),n(),i();</script></body></html>

@@ -1,0 +1,10 @@
+{
+  "kind": 30003,
+  "pubkey": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+  "created_at": 1764547200,
+  "tags": [
+    ["d", "favorite-albums"],
+    ["a", "34139:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:1e2d3c4b-5a69-4788-9a6b-5c4d3e2f1a10", "wss://relay.wavlake.com"]
+  ],
+  "content": ""
+}

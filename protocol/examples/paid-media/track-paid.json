@@ -1,0 +1,26 @@
+{
+  "kind": 36787,
+  "pubkey": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+  "created_at": 1764547200,
+  "tags": [
+    ["d", "3f2b8c1e-6a4d-4f9e-b7c2-9d1e5a0f8b34"],
+    ["title", "Glass Harbor"],
+    ["duration", "198"],
+    ["a", "34139:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:e1a7c5b9-3d2f-4a6e-8b1c-7f9d0e2a4c63"],
+    ["h", "9f2c41ab7d0e4c6180b35ea9c7d21f08"],
+    ["access_mode", "paywall"],
+    ["price", "0.01", "USD", "play"],
+    ["preview_duration", "40"],
+    ["url", "https://stream.wavlake.com/v1/audio/3f2b8c1e-6a4d-4f9e-b7c2-9d1e5a0f8b34?preview=true"],
+    ["audio", "https://stream.wavlake.com/v1/audio/3f2b8c1e-6a4d-4f9e-b7c2-9d1e5a0f8b34", "audio/mpeg"],
+    ["format", "mp3"],
+    ["t", "music"],
+    ["artist", "Synth Explorer"],
+    ["alt", "Music track: Glass Harbor by Synth Explorer. Full song: https://wavlake.com/track/naddr1qvzqqqy0kvpzq7d7vel0nh9m4326qc54e6rskpczn07dktww9rv4nu5ptvt0s9ucqythwumn8ghj7un9d3shjtnhv9mxccttv5hxxmmdqqjrxe3jvguxxvt995mxzdry956xvwt9943rwcej95ukgvt9x4snqe3cvgengsyjsmq"],
+    ["album", "Glass Harbor"],
+    ["i", "podcast:item:guid:50298a90-1045-51cb-a56e-7a0ea6dc82e4"],
+    ["k", "podcast:item:guid"],
+    ["client", "wavlake"]
+  ],
+  "content": ""
+}

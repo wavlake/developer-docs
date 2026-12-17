@@ -1,0 +1,15 @@
+{
+  "kind": 9734,
+  "pubkey": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+  "created_at": 1764547200,
+  "tags": [
+    ["relays", "wss://relay.wavlake.com"],
+    ["amount", "5000"],
+    ["lnurl", "lnurl1dp68gurn8ghj7etcv9khqmr99e3k7mf09emk2mrv944kummhdchkcmn4wfk8qtmn09h8g6r90pcxcmmjv4eqw4v6c8"],
+    ["p", "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"],
+    ["a", "36787:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:3f2b8c1e-7a4d-4e9b-9c21-5d6e7f8a9b01"],
+    ["a", "34139:79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798:1e2d3c4b-5a69-4788-9a6b-5c4d3e2f1a10"],
+    ["timestamp", "94"]
+  ],
+  "content": ""
+}

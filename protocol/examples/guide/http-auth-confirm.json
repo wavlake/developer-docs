@@ -1,0 +1,12 @@
+{
+  "kind": 27235,
+  "pubkey": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+  "created_at": 1764547200,
+  "tags": [
+    ["u", "https://stream.wavlake.com/v1/audio/c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f/confirm"],
+    ["method", "POST"],
+    ["nonce", "0d9e8f7a-6b5c-4d3e-9f2a-1b0c9d8e7f6a"],
+    ["payload", "18f1442da0ac895a8ad1f8afa77306627c9d363db5471e6e7d322adc788d9363"]
+  ],
+  "content": ""
+}
