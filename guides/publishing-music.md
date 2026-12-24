@@ -8,12 +8,12 @@ This guide is for an app that publishes music for an artist whose audio is hoste
 
 `POST https://stream.wavlake.com/api/v1/music/publish`
 
-The API checks the events and writes them to the relay itself. Everything else an app writes is not judged by this rule and goes to the relay directly, signed by any key: a playlist (the list event a release uses, without the `["t", "album"]` tag), a deletion request, the events that create, edit or join a channel and a comment.
+The API checks the events and writes them to the relay itself. Everything else an app writes is not judged by this rule and goes to the relay directly, signed by any key: a playlist (the list event a release uses, without the `["t", "album"]` tag), the events that create, edit or join a channel and a comment. A deletion request that names a track, a release or a channel goes through the API too: `POST /api/v1/music/delete` with `{"event": the signed deletion}`, signed with NIP-98 by the same key. A deletion of anything else goes to the relay directly.
 
 | You want to | Do this |
 | --- | --- |
 | Publish or edit a track or release whose audio is on Wavlake | Sign the events with the artist's key and send them to the publish call |
-| Take a release down | Sign a deletion request for the release and its tracks and send it to the relay directly. Then tell Wavlake's API: `POST /api/v1/releases/unpublish`, on the same host as the publish call, with `{"nostr_d_tag": "the release's d-tag"}`, signed with NIP-98 by the same key: until then Wavlake still sells the release and serves its audio. While the relay still holds the release it answers `409 RELEASE_STILL_ON_RELAY`. After it, the audio plays only for the artist and for people who already bought it. A release taken down can be published again, at no charge |
+| Take a release down | Sign a deletion request for the release and its tracks and send it to `POST /api/v1/music/delete`. Then tell Wavlake's API: `POST /api/v1/releases/unpublish`, on the same host as the publish call, with `{"nostr_d_tag": "the release's d-tag"}`, signed with NIP-98 by the same key: until then Wavlake still sells the release and serves its audio. While the relay still holds the release it answers `409 RELEASE_STILL_ON_RELAY`. After it, the audio plays only for the artist and for people who already bought it. A release taken down can be published again, at no charge |
 | Publish music hosted somewhere else | Publish it to your own relays. Wavlake does not show it, and `relay.wavlake.com` does not take it: the rule below is on there |
 
 ## Who can publish

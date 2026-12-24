@@ -115,13 +115,14 @@ Other answers to the GET:
 
 | Status | errorCode | Meaning / client action |
 |---|---|---|
-| 404 | `CONTENT_NOT_FOUND` | Unknown d-tag, a track its artist took down (served only to its signer and to accounts that already bought it), or a track whose audio file is gone. `/pay` answers 404 `NOT_FOUND` for an unknown or taken-down track and for audio Wavlake deleted because its release was never published, before anything is charged. A file missing from storage for any other reason is found only by the GET: `/pay` debits, and the GET then answers this 404. |
+| 403 | `ACCOUNT_SUSPENDED` | Wavlake has put the signing key's account on hold. Every request from it is refused until the hold is lifted, so a signature that names it is never served as if signed out. Stop, and tell the person to contact support. |
+| 404 | `CONTENT_NOT_FOUND` | Unknown d-tag, a track that is not out (its artist took it down or has not published it; served only to its signer and to accounts that already bought it), a track whose audio file is gone, or a paywalled track whose audio is not finished processing. The answer does not say which. `/pay` answers 404 `NOT_FOUND` for an unknown track, one that is not out, one whose audio is not finished, and audio Wavlake deleted because its release was never published, before anything is charged. A finished file later missing from storage is found only by the GET: `/pay` debits, and the GET then answers this 404. |
 | 416 | `RANGE_NOT_SATISFIABLE` | The range starts at or past the end of the file, is malformed, or names more than one range. An end past the last byte is not refused: it is read as the last byte, on the full file and the preview (§6) alike. |
-| 429 | `RATE_LIMITED` | Too many requests from this address in a minute. The limit is shared by the file, `/pay` and `/confirm`, and every Range request counts. No `Retry-After` is sent; back off for a minute. Every audio answer carries `X-Correlation-ID`, the reference to quote in a report. |
+| 429 | `RATE_LIMITED` | Too many requests from this address in a minute. The limit is shared by the file, `/pay` and `/confirm`, and every Range request counts. No `Retry-After` is sent; back off for a minute. With `Retry-After`, it is the listener's key that is refused, after too many failed requests: stop until the time it gives has passed. Every audio answer carries `X-Correlation-ID`, the reference to quote in a report. |
 | 500 | `STORAGE_ERROR` | Storage could not be read. Nothing useful was served; retry. (A file that is gone is the `404` above.) |
 | 500 | `INTERNAL_ERROR` | The track could not be looked up. Retry. |
 | 503 | `SERVICE_UNAVAILABLE` | The server could not check a paid session. Nothing is served; retry. |
-| 503 | `PROCESSING_FAILED` | `?preview=true` on a track whose sample is not ready yet; retry later. |
+| 503 | `PROCESSING_FAILED` | `?preview=true` on a track whose sample is not ready yet, or whose length Wavlake does not yet know; retry later. |
 
 **Ranges on the full file.** One byte range, in any of its three forms: `bytes=<start>-<end>`,
 `bytes=<start>-` (to the end) or the suffix `bytes=-<n>` (the last `n` bytes; a suffix longer than
@@ -236,7 +237,7 @@ play:
 it is not signed and it is not a receipt. This is an additive field (§2), so the contract stays
 v1; a client that ignores it sees the `null` receipt it already handles.
 
-**The `owned` answer.** When the signing key owns the track (it bought it, §5 "Owners"), `/pay`
+**The `owned` answer.** When the signing key owns the track (§5 "Owners"), `/pay`
 debits nothing and answers 200 with `"stream_type": "owned"` and a null receipt:
 
 ```json
@@ -251,6 +252,31 @@ Nothing was charged and no paid stream was recorded. Re-request the audio (it se
 on an ordinary debit; a client that does not know it would treat the answer as a debit and serve,
 which plays correctly and only mislabels the play.
 
+**The `ownership` object.** A listener's paid plays count toward the price of the music, and once
+they reach it the music is the listener's. The `/pay` answer on which that happens carries:
+
+```json
+{
+  "success": true,
+  "data": {
+    "receipt": { "kind": 9444, "...": "..." },
+    "balance_credits": 42,
+    "ownership": { "item": "36787:<artist-pubkey>:<d-tag>", "became_yours": true }
+  }
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `item` | What became the listener's: the track's coordinate, or its release's (`34139:<artist-pubkey>:<d-tag>`) when the whole release did. The d-tag is verbatim and may contain `:`. |
+| `became_yours` | `true`. |
+
+It usually comes with an ordinary debit, that play being the last one paid. It can also come with the
+`owned` answer above, when earlier plays had already reached the price: nothing was charged. From the
+next play the key is an owner (§5). `ownership` is absent on every other play, and on a host that does
+not offer this. It is an additive field (§2): a client that ignores it learns the same from the next
+GET, which serves `owned`.
+
 Other answers (standard envelope, `errorCode` values). Apart from the 500, none of them took a debit
 on this request:
 
@@ -264,9 +290,10 @@ on this request:
 | 400 | `UNSUPPORTED_CONTRACT_VERSION` | §2. |
 | 401 | `AUTH_REQUIRED` | Missing or invalid NIP-98 event, including one with no `payload` tag or one whose `created_at` is more than 60 seconds from the server's clock (the table above). |
 | 401 | `NOSTR_EVENT_REPLAYED` | This NIP-98 event was already used. Sign a new one and retry with the same `stream_session_id`. |
-| 404 | `NOT_FOUND` | Unknown d-tag, track is not paywalled (free/honor tracks have nothing to debit — clients should not call `/pay` for them), taken down, or its audio was deleted because its release was never published. |
+| 403 | `ACCOUNT_SUSPENDED` | Wavlake has put the signing key's account on hold. Every request from it is refused until the hold is lifted, so a signature that names it is never served as if signed out. Stop, and tell the person to contact support. |
+| 404 | `NOT_FOUND` | Unknown d-tag, track is not paywalled (free/honor tracks have nothing to debit — clients should not call `/pay` for them), not out (taken down, or never published), its audio is not finished processing, or its audio was deleted because its release was never published. A play already paid for is still answered 200 while a track's audio is not finished. |
 | 409 | `CONFLICT` | This `stream_session_id` was already debited for a different amount. Treat it as a failed play. |
-| 429 | `RATE_LIMITED` | Too many signed writes from this key, or requests from this address. Back off for a minute, then retry with the same `stream_session_id`. A `Retry-After` header is sent on the per-key limit (60 seconds), and a browser can read it; the per-address limit sends none. |
+| 429 | `RATE_LIMITED` | Too many signed writes from this key, or requests from this address. Back off for a minute, then retry with the same `stream_session_id`. A `Retry-After` header is sent on the per-key limit (60 seconds), and a browser can read it; the per-address limit sends none. A much longer `Retry-After` (up to a day) means the key drew too many failed requests: stop until it has passed. |
 | 500 | `INTERNAL_ERROR` | The debit may have been taken but the play was not registered. **Retry with the same `stream_session_id`**: the retry completes the play and never charges again. |
 | 503 | `SERVICE_UNAVAILABLE` | Ledger or security check unavailable. **Fail-closed**: no debit occurred, no bytes will serve; retry with backoff and the same `stream_session_id`. |
 
@@ -355,14 +382,14 @@ Grace is given only while the subscriber's balance covers the price, and it is d
 request. When the 30 s debit answers 402 `INSUFFICIENT_BALANCE`, expect the pay-as-you-go 402 flow
 (§3) on later requests until the balance covers the price again.
 
-**Owners.** A GET from an identified listener whose key holds an active purchase of the track
-serves the full file immediately — no 402, no debit, no grace — with `X-Stream-Type: owned` and
+**Owners.** A GET from an identified listener whose key owns the track, by buying it or by paid
+plays that reached its price (§4 `ownership`), serves the full file immediately — no 402, no debit, no grace — with `X-Stream-Type: owned` and
 `X-Stream-Session: <the presented UUID, else a server-issued one>`. It is checked after the
 monthly-cap grant and before subscriber grace, so an owner who subscribes is never charged at the
 30 s mark. An anonymous GET never reaches it, and a refunded purchase falls through to the ordinary
 flow (§3). The play is recorded at **30 seconds heard** by `POST /api/v1/audio/{dtag}/confirm` with
 `streamType: "owned"` and the session, **signed with NIP-98** — the server accepts `owned` only from
-a key that holds the purchase. An owner's play is a real play with no money in it: no debit, no
+a key that owns the track. An owner's play is a real play with no money in it: no debit, no
 royalty, no receipt.
 
 **The track's own signer** is served its own track free on a signed GET, with

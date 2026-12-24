@@ -2,7 +2,7 @@
 
 How Wavlake uses profiles, names, follows, tips, the verified check and show dates, and which of them are live.
 
-This page covers what a client can read about a person or a channel on Wavlake beyond their music: profiles and names, follows, tips, the verified check, show dates and what a person is playing. All of these are live, including Wavlake's own tip button and tips that name a track or a comment; the live-stream features are built but not switched on in Wavlake's apps.
+This page covers what a client can read about a person or a channel on Wavlake beyond their music: profiles and names, follows, tips, the verified check, show dates, what a person is playing and live streams. All of these are live, including Wavlake's own tip button and tips that name a track or a comment. Wavlake runs live streams only for hosts it invites; anyone signed in can chat and report a chat message.
 
 ## At a glance
 
@@ -15,7 +15,7 @@ This page covers what a client can read about a person or a channel on Wavlake b
 | 30009 | Verified check: one badge definition per artist (NIP-58) | Wavlake's badge key | `wss://relay.wavlake.com` | live |
 | 8 | Verified check: one award per grant of an artist's name or per staff verification (NIP-58) | Wavlake's badge key | `wss://relay.wavlake.com` | live |
 | 31922 | A channel's show date (NIP-52) | the channel owner | `wss://relay.wavlake.com` | live |
-| 30311, 1311, 31923, 30315 | Live streams, their chat, scheduled streams, a watching status | various | `wss://relay.wavlake.com` | built but not switched on |
+| 30311, 1311, 31923, 30315 | Live streams, their chat, scheduled streams, a watching status | various | `wss://relay.wavlake.com` | live |
 | 30315 | What a person is playing (NIP-38 `music` status), only when they turned it on | the person | `wss://relay.wavlake.com` | live |
 
 HTTP endpoints on this page answer at `https://stream.wavlake.com/api/v1`, or at `https://wavlake.com/.well-known/` for names. Do not call `https://wavlake.com/api/v1/`: that path belongs to Wavlake's older site.
@@ -60,7 +60,7 @@ Every example on this site is an unsigned template: it has no `id` or `sig`, so 
 { "kinds": [0], "authors": ["<person-pubkey>"] }
 ```
 
-Take the newest event. A read that failed, timed out or was refused is not "no profile". Wavlake's web app has a page for a person at `https://wavlake.com/profile/` followed by their hex key or `npub`, but it opens only for a visitor who is signed in to Wavlake, so it is not a link to hand to everyone.
+Take the newest event. A read that failed, timed out or was refused is not "no profile". Wavlake's web app has a page for a person at `https://wavlake.com/profile/` followed by their hex key, `npub` or `nprofile` (the form Wavlake's own Share link uses, with the Wavlake relay as its hint), but it opens only for a visitor who is signed in to Wavlake, so it is not a link to hand to everyone.
 
 ### Writing a profile
 
@@ -68,7 +68,7 @@ A kind 0 replaces the whole profile, so a write that names only the changed fiel
 
 ## Names
 
-A Wavlake name is a short lowercase handle: 1 to 40 characters from `a-z`, `0-9`, `_` and `-`, starting and ending with a letter or digit. The same string is the person's NIP-05 name, a page address (`https://wavlake.com/` followed by the name) and a Lightning address. Names can be renamed and given up, and a name that is given up can later be taken by someone else.
+A Wavlake name is a short lowercase handle: 1 to 40 characters from `a-z`, `0-9`, `_` and `-`, starting and ending with a letter or digit. The same string is the person's NIP-05 name, a page address (`https://wavlake.com/` followed by the name) and a Lightning address. Names can be renamed and given up, and a name that is given up can later be taken by someone else. A person's page address keeps opening their channel when they rename. Wavlake refuses a new name that starts like one of its own, such as `wavlake`, `staff`, `support` or `admin`, also when it is spelled with separators (`wav-lake`); a channel's new web address meets the same refusal as `409 NAME_RESERVED_PREFIX`.
 
 When a person takes a Wavlake name, Wavlake's apps put `<name>@wavlake.com` in their profile's `nip05`, unless the profile already shows a name from somewhere else; that one stays until the person replaces it.
 
@@ -236,7 +236,7 @@ Wavlake's apps show who tipped and, for a song, the note, never how much. That i
 
 ## The verified check (NIP-58)
 
-Wavlake shows a verified check beside the account that holds a well-known artist's name, or that Wavlake staff verified by hand as an artist. It is a standard NIP-58 badge, published on `wss://relay.wavlake.com` only by Wavlake's badge key, `51d3e6b66dd1a872c174cafcbac2536ceaf474832706a03762c4d953609aaf67` (hex). A check means Wavlake confirmed the account is run by that artist or their team; it is not an endorsement.
+Wavlake shows a verified check beside the account that holds a well-known artist's name, or that Wavlake staff verified by hand as an artist. It is a standard NIP-58 badge, published on `wss://relay.wavlake.com` only by Wavlake's badge key, `51d3e6b66dd1a872c174cafcbac2536ceaf474832706a03762c4d953609aaf67` (hex). A check means Wavlake confirmed the account is run by that artist or their team; it is not an endorsement. Wavlake's apps draw it only beside a name that is the verified one (the definition's `name` or one of its `variant` tags), so an account that renames itself loses the check on screen.
 
 - **Definition (kind 30009):** one per artist. `d` is `verified-` followed by a UUID for an artist on Wavlake's reserved list, or `verified-account-` followed by the account's hex key for an artist staff verified by hand; `name` is the artist's name; `description` says what the check means; `alt` is NIP-31 text. Three tags are not always there: `image` (the check image, `1024x1024`); `variant` (Wavlake's own tag, any number), another name of the same artist that the check may also show beside; and `handle` (Wavlake's own tag), the account name a reserved artist's name was released as, which the check no longer uses. See [a definition](/protocol/examples/lists-and-social/verified-badge-definition.json).
 - **Award (kind 8):** one per grant of an artist's name, or per verification staff gave, so an account that holds two artists' names has two awards. Exactly one `a`, naming the definition, and one `p`, the account, each with the relay hint `wss://relay.wavlake.com`. See [an award](/protocol/examples/lists-and-social/verified-badge-award.json).
@@ -315,7 +315,9 @@ A person can turn on "Share what you're playing" in their settings. It is off un
 
 ## Live streams, chat and statuses
 
-Wavlake has built live streaming but has not switched it on in its apps: Wavlake's API runs streams only for artists it invites, and Wavlake's apps do not show them. The events it would use are NIP-53 live events (kind 30311) and their chat (kind 1311), NIP-52 time-based calendar events for a scheduled stream (kind 31923), an opt-in NIP-38 status while watching a stream (kind 30315), NIP-51 mute lists and NIP-56 reports for the chat. Do not build on Wavlake's use of them. The watching status, if it is switched on, would use `["d", "music"]`, the NIP-38 music slot, with an `r` tag naming the stream: a client that reads that slot as "now playing" should check `r` before it shows a song.
+Live streaming is on in Wavlake's apps. Wavlake runs streams only for hosts it invites; anyone signed in can chat and report a chat message. A stream is a NIP-53 live event (kind 30311) signed by Wavlake's live service, and its chat is kind 1311. A stream scheduled ahead has a NIP-52 time-based calendar event (kind 31923) signed by its host, and a host who goes live now may post a kind 1 note quoting the stream by its address. People hidden in a chat are a NIP-51 kind mute set (30007): a host's list hides them for everyone in that chat, a viewer's only for that viewer. Reports of chat messages are NIP-56 (1984). A NIP-75 tip goal (9041) made in another app can be attached by the host through `PUT /api/v1/live/streams/{id}/goal`, and the live event then carries it as a `goal` tag; Wavlake's apps neither write nor show one.
+
+A person who turned on sharing what they play also says which stream they watch, with a NIP-38 status (kind 30315) in the `["d", "music"]` slot, an `r` tag naming the stream and an `expiration` ten minutes ahead, renewed while they watch. A client that reads that slot as "now playing" should check `r` before it shows a song.
 
 ## Mistakes clients make
 

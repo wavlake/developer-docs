@@ -3,6 +3,21 @@
   "site": "https://dev.wavlake.com",
   "relay": "wss://relay.wavlake.com",
   "page": "https://dev.wavlake.com/protocol/kinds/",
+  "keys": {
+    "relay": {
+      "pubkey": "5627994f40275d3c603bd7517d7cbb2fc80e5418ee3edb204ee04ca50a3ff4c0",
+      "signs": "The relay key, self in the relay information document: channel metadata (39000 to 39003), pins (39005) and the relay's own management events",
+      "nip11_self": true
+    },
+    "receipt": {
+      "pubkey": "cb430f31576d3c6584e2b8684dbe6235e5f47c7679e0db296915d7b530e127e8",
+      "signs": "The receipt key: receipts for plays, purchases and distributions (9444)"
+    },
+    "badge": {
+      "pubkey": "51d3e6b66dd1a872c174cafcbac2536ceaf474832706a03762c4d953609aaf67",
+      "signs": "The badge key: the verified check (8, 30009) and its removal (5)"
+    }
+  },
   "kinds": [
     {
       "kind": 0,
@@ -28,7 +43,7 @@
     {
       "kind": 1,
       "name": "Text note",
-      "status": "off",
+      "status": "live",
       "signed_by": [
         "user"
       ],
@@ -38,7 +53,7 @@
           "url": "https://github.com/nostr-protocol/nips/blob/master/01.md"
         }
       ],
-      "carries": "An artist's note that a live stream started"
+      "carries": "A host's note that their live stream started, quoting the stream by its address. Wavlake's apps write no other kind 1"
     },
     {
       "kind": 3,
@@ -89,7 +104,7 @@
           "url": "https://github.com/nostr-protocol/nips/blob/master/09.md"
         }
       ],
-      "carries": "A person deleting their own events, including tracks and releases (sent straight to the relay; taking a release down on Wavlake also needs POST /api/v1/releases/unpublish, see the Publishing music guide). The relay key deleting a deleted channel's metadata. Wavlake's badge key revoking a verified check (section 1)"
+      "carries": "A person deleting their own events, including tracks and releases (a track, release or channel deletion goes through POST /api/v1/music/delete, any other straight to the relay; taking a release down on Wavlake also needs POST /api/v1/releases/unpublish, see the Publishing music guide). The relay key deleting a deleted channel's metadata. Wavlake's badge key revoking a verified check (section 1)"
     },
     {
       "kind": 6,
@@ -318,11 +333,17 @@
     {
       "kind": 1311,
       "name": "Live chat message",
-      "status": "off",
+      "status": "live",
       "signed_by": [
         "user"
       ],
       "specs": [
+        {
+          "title": "Social",
+          "url": "https://dev.wavlake.com/protocol/social/#live-streams-chat-and-statuses",
+          "page": "/protocol/social/",
+          "anchor": "live-streams-chat-and-statuses"
+        },
         {
           "title": "NIP-53",
           "url": "https://github.com/nostr-protocol/nips/blob/master/53.md"
@@ -333,7 +354,7 @@
     {
       "kind": 1984,
       "name": "Report",
-      "status": "off",
+      "status": "live",
       "signed_by": [
         "user"
       ],
@@ -343,7 +364,7 @@
           "url": "https://github.com/nostr-protocol/nips/blob/master/56.md"
         }
       ],
-      "carries": "A report from a live chat"
+      "carries": "A report of a message in a live chat, read by the stream's host and moderators"
     },
     {
       "kind": 4550,
@@ -617,7 +638,7 @@
     {
       "kind": 9041,
       "name": "Zap goal",
-      "status": "off",
+      "status": "live",
       "signed_by": [
         "user"
       ],
@@ -627,7 +648,7 @@
           "url": "https://github.com/nostr-protocol/nips/blob/master/75.md"
         }
       ],
-      "carries": "A tip goal on a live stream"
+      "carries": "A tip goal made in another app. A stream's host can attach one through PUT /api/v1/live/streams/{id}/goal, and the live event then carries it as a goal tag. Wavlake's apps neither write nor show one"
     },
     {
       "kind": 9321,
@@ -730,6 +751,19 @@
         }
       ],
       "carries": "Read to choose relays. Wavlake does not write it"
+    },
+    {
+      "kind": 10008,
+      "name": "Profile badges",
+      "status": "unused",
+      "signed_by": [],
+      "specs": [
+        {
+          "title": "NIP-58",
+          "url": "https://github.com/nostr-protocol/nips/blob/master/58.md"
+        }
+      ],
+      "carries": "The badges a person chose to show, from another app. An artist may add Wavlake's verified check to theirs. Wavlake's relay accepts it, and may delete it once it is 30 days old"
     },
     {
       "kind": 10009,
@@ -956,7 +990,7 @@
     {
       "kind": 30007,
       "name": "Kind mute set",
-      "status": "off",
+      "status": "live",
       "signed_by": [
         "user"
       ],
@@ -966,7 +1000,7 @@
           "url": "https://github.com/nostr-protocol/nips/blob/master/51.md"
         }
       ],
-      "carries": "People hidden in a live chat"
+      "carries": "People hidden in a live chat. A host's list hides them for everyone in that stream's chat; a viewer's, only for that viewer"
     },
     {
       "kind": 30009,
@@ -1020,18 +1054,24 @@
     {
       "kind": 30311,
       "name": "Live event",
-      "status": "off",
+      "status": "live",
       "signed_by": [
         "wavlake",
         "channel-owner"
       ],
       "specs": [
         {
+          "title": "Social",
+          "url": "https://dev.wavlake.com/protocol/social/#live-streams-chat-and-statuses",
+          "page": "/protocol/social/",
+          "anchor": "live-streams-chat-and-statuses"
+        },
+        {
           "title": "NIP-53",
           "url": "https://github.com/nostr-protocol/nips/blob/master/53.md"
         }
       ],
-      "carries": "A live stream, signed by Wavlake's live service. In a channel, carries its h. Wavlake's API runs streams only for artists it invites"
+      "carries": "A live stream, signed by Wavlake's live service. In a channel, carries its h. Wavlake runs streams only for hosts it invites"
     },
     {
       "kind": 30315,
@@ -1052,7 +1092,7 @@
           "url": "https://github.com/nostr-protocol/nips/blob/master/38.md"
         }
       ],
-      "carries": "Opt-in, off until a person turns it on in their settings: a music status (d = music) naming the song they are playing, with an a tag for the track, an r link to it and an expiration when the song ends. The same slot names a live stream they watch, when live streaming is switched on"
+      "carries": "Opt-in, off until a person turns it on in their settings: a music status (d = music) naming the song they are playing, with an a tag for the track, an r link to it and an expiration when the song ends. The same slot names a live stream they watch, with an r link to the stream"
     },
     {
       "kind": 30402,
@@ -1149,17 +1189,23 @@
     {
       "kind": 31923,
       "name": "Calendar event (time)",
-      "status": "off",
+      "status": "live",
       "signed_by": [
         "user"
       ],
       "specs": [
         {
+          "title": "Social",
+          "url": "https://dev.wavlake.com/protocol/social/#live-streams-chat-and-statuses",
+          "page": "/protocol/social/",
+          "anchor": "live-streams-chat-and-statuses"
+        },
+        {
           "title": "NIP-52",
           "url": "https://github.com/nostr-protocol/nips/blob/master/52.md"
         }
       ],
-      "carries": "A scheduled live stream"
+      "carries": "A scheduled live stream, signed by its host"
     },
     {
       "kind": 31990,
@@ -1307,7 +1353,7 @@
           "url": "https://github.com/nostr-protocol/nips/blob/master/29.md"
         }
       ],
-      "carries": "d = the channel id, the owner's latest metadata, catalog and supported_kinds. Trust 39000 to 39003 only from the relay key (section 1)"
+      "carries": "d = the channel id, the owner's latest metadata, catalog and supported_kinds. Trust 39000 to 39005 only from the relay key (section 1)"
     },
     {
       "kind": 39001,

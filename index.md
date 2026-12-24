@@ -6,7 +6,7 @@ Wavlake is a music platform on Nostr. Its catalog is open events on its relay, a
 
 - **Publish music**: a release and its tracks, with one signed call. [Publishing music](/guides/publishing-music/).
 - **Pay for a play**: a paid track answers `402` until the listener pays 1 credit. [Spend contract v1](/protocol/spend-contract-v1/).
-- **Listening apps**: everything one needs is documented and open now, from the listener's balance to adding credits by Lightning. [API reference](/api-reference/).
+- **Listening apps**: everything one needs is documented and open now, from the listener's balance to adding credits by Lightning. [Sign a listener in](/guides/sign-a-listener-in/), then [API reference](/api-reference/).
 
 Uploading and hosting, buying music to keep, earnings and payouts work through Wavlake's own apps today; opening them to other apps is the goal.
 
@@ -66,6 +66,8 @@ A release lists its tracks in order, one `a` tag each: `36787:<pubkey>:<d-tag>`.
 
 The relay answers at most 100 events for one filter in a request. To read more, ask again with `until` set to the oldest `created_at` you have.
 
+It answers newest first by `created_at`, which is when the event was signed, not when the music came out: an edit moves an old release to the top. For new music, sort by the `released` tag, a date (`YYYY-MM-DD`) or a year alone.
+
 ## Where a coding agent starts
 
 Fetch [/llms.txt](/llms.txt) first. It lists the protocol pages first, then every other page, then the data files. Read [/protocol.md](/protocol.md) next. It says what Wavlake publishes, where to read it and the order to read the other protocol pages in. The event kinds, the ready-to-send queries and the example events are also data: [/protocol/kinds.json](/protocol/kinds.json), [/protocol/filters.json](/protocol/filters.json) and [/protocol/examples.json](/protocol/examples.json).
@@ -86,3 +88,7 @@ Fetch [/llms.txt](/llms.txt) first. It lists the protocol pages first, then ever
 - [/pages.json](/pages.json): every page and heading, as data
 - [/quickstart.md](/quickstart.md): any page, with .md on the end
 - [OpenAPI file](https://stream.wavlake.com/api/v1/openapi.json): every API call
+
+## Get help
+
+Questions, or something wrong or missing: write to [support@wavlake.com](mailto:support@wavlake.com). A coding agent can also send a report with one call and no key: [Telling Wavlake something is wrong](/protocol/guide/#14-telling-wavlake-something-is-wrong).

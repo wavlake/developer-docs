@@ -330,6 +330,85 @@
       ]
     },
     {
+      "id": "guide-search-releases",
+      "title": "15.12 Search",
+      "anchor": "1512-search",
+      "page": "/protocol/guide/",
+      "url": "https://dev.wavlake.com/protocol/guide/#1512-search",
+      "relay": "wss://search.wavlake.com",
+      "filter": {
+        "kinds": [
+          34139
+        ],
+        "#t": [
+          "album"
+        ],
+        "search": "<search-words>",
+        "limit": 20
+      },
+      "params": [
+        "search-words"
+      ]
+    },
+    {
+      "id": "guide-search-songs",
+      "title": "15.12 Search",
+      "anchor": "1512-search",
+      "page": "/protocol/guide/",
+      "url": "https://dev.wavlake.com/protocol/guide/#1512-search",
+      "relay": "wss://search.wavlake.com",
+      "filter": {
+        "kinds": [
+          36787
+        ],
+        "search": "<search-words>",
+        "limit": 20
+      },
+      "params": [
+        "search-words"
+      ]
+    },
+    {
+      "id": "guide-search-channels",
+      "title": "15.12 Search",
+      "anchor": "1512-search",
+      "page": "/protocol/guide/",
+      "url": "https://dev.wavlake.com/protocol/guide/#1512-search",
+      "relay": "wss://search.wavlake.com",
+      "filter": {
+        "kinds": [
+          39000
+        ],
+        "authors": [
+          "<relay-pubkey>"
+        ],
+        "search": "<search-words>",
+        "limit": 20
+      },
+      "params": [
+        "relay-pubkey",
+        "search-words"
+      ]
+    },
+    {
+      "id": "guide-search-people",
+      "title": "15.12 Search",
+      "anchor": "1512-search",
+      "page": "/protocol/guide/",
+      "url": "https://dev.wavlake.com/protocol/guide/#1512-search",
+      "relay": "wss://search.wavlake.com",
+      "filter": {
+        "kinds": [
+          0
+        ],
+        "search": "<search-words>",
+        "limit": 20
+      },
+      "params": [
+        "search-words"
+      ]
+    },
+    {
       "id": "music-release-by-address",
       "title": "At a glance",
       "anchor": "at-a-glance",

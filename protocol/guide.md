@@ -33,7 +33,7 @@ answered by an earlier address server, which advertises a key of its own.
 
 | Events | Signed by |
 |---|---|
-| Channel metadata, kinds `39000`–`39003` | The relay key, `5627994f40275d3c603bd7517d7cbb2fc80e5418ee3edb204ee04ca50a3ff4c0` (the relay's NIP-11 `self`) |
+| Channel metadata and pins, kinds `39000`–`39003` and `39005` | The relay key, `5627994f40275d3c603bd7517d7cbb2fc80e5418ee3edb204ee04ca50a3ff4c0` (the relay's NIP-11 `self`) |
 | Play receipts, kind `9444` | `cb430f31576d3c6584e2b8684dbe6235e5f47c7679e0db296915d7b530e127e8` |
 | The verified check: a NIP-58 badge definition (kind `30009`, `d` starting `verified-`) and its award (kind `8`, `p` = the verified account) | `51d3e6b66dd1a872c174cafcbac2536ceaf474832706a03762c4d953609aaf67`. A check that is withdrawn is deleted (kind `5`) by the same key |
 
@@ -55,7 +55,7 @@ writes are on [the relay page](/protocol/relay/).
 - Splitting a coordinate on every colon. A d-tag may contain `:`; split on the first two only
   (section 3).
 - Reading a track by its d-tag alone. Ask by author and d-tag together.
-- Trusting channel metadata (`39000`–`39003`) signed by any key other than the relay's `self`,
+- Trusting channel metadata or pins (`39000`–`39005`) signed by any key other than the relay's `self`,
   or a play receipt or a verified check signed by any key other than Wavlake's key for it (the
   table above).
 - Deciding free or paid from the track's `access_mode` tag. The audio response decides
@@ -102,7 +102,7 @@ Companion documents:
 | Audio and the pay contract | The URL in the track's `audio` tag. Do not hard-code a host: read the tag. |
 | Account API | `https://stream.wavlake.com/api/v1` |
 | Publishing a track or a release | `POST https://stream.wavlake.com/api/v1/music/publish`, never the relay directly (section 11) |
-| Search | `wss://search.wavlake.com` answers NIP-50 searches (a `REQ` whose filter has a `search` field) over public profiles, channels, releases and songs. It accepts no events. Its limits are in its own NIP-11 document |
+| Search | `wss://search.wavlake.com` answers NIP-50 searches (a `REQ` whose filter has a `search` field) over public profiles, channels, releases and songs (section 15.12). It accepts no events. Its limits are in its own NIP-11 document |
 | Wavlake's website | `https://wavlake.com`. Do not send API calls there: its `/api/v1/` path is not this API. |
 | Names | NIP-05 at `https://wavlake.com/.well-known/nostr.json`, Lightning addresses at `https://wavlake.com/.well-known/lnurlp/<name>` (section 8) |
 | Machine-readable kind list | `https://wavlake.com/nostr-kinds.json` |
@@ -119,6 +119,15 @@ without notice.
 
 Releases own the track list. Read releases first, then their tracks.
 
+The samples in this guide are JavaScript modules for a browser or Node 22 and later, and use
+[nostr-tools](https://github.com/nbd-wtf/nostr-tools). To run this one, save it as `read.mjs` in
+an empty folder, then:
+
+```sh
+npm install nostr-tools
+node read.mjs
+```
+
 ```js
 import { SimplePool } from "nostr-tools";
 
@@ -126,10 +135,15 @@ const RELAY = "wss://relay.wavlake.com";
 const pool = new SimplePool();
 const tag = (event, name) => event.tags.find((t) => t[0] === name)?.[1];
 
-// Newest releases. Ask for ["t", "album"], then check it yourself:
+// The 20 releases signed last. Ask for ["t", "album"], then check it yourself:
 // a 34139 without it is a listener's playlist.
 const releases = (await pool.querySync([RELAY], { kinds: [34139], "#t": ["album"], limit: 20 }))
   .filter((e) => e.tags.some((t) => t[0] === "t" && t[1] === "album"));
+
+// created_at is when the event was signed, and an edit signs it again, so old music can
+// come first. `released` is the date the music came out: "YYYY-MM-DD", or a year alone.
+const released = (event) => tag(event, "released") ?? "";
+releases.sort((a, b) => released(b).localeCompare(released(a)));
 
 // A coordinate is "<kind>:<pubkey>:<d-tag>". The d-tag may contain colons,
 // so split on the first two colons only.
@@ -164,7 +178,14 @@ async function tracksInOrder(release) {
 
 const [first] = await tracksInOrder(releases[0]);
 console.log(tag(first, "title"), tag(first, "access_mode"), tag(first, "audio"));
+
+// Close the connection when you are done, or a script waits about 20 seconds before it ends.
+// The pool connects again if you use it again.
+pool.close([RELAY]);
 ```
+
+To find the newest music in the whole catalog, read every page of releases (the relay's order is
+`created_at`) and sort them the same way. A release with no `released` tag gave no date.
 
 What a player needs from a track:
 
@@ -272,8 +293,10 @@ async function nip98(url, method, bodyText, secretKey) {
 ```
 
 Send the same `bodyText` you hashed. Re-serializing the JSON after hashing changes the bytes
-and the request is refused. A browser extension signer (NIP-07) works the same way: build the
-same unsigned event and pass it to `window.nostr.signEvent`.
+and the request is refused. A browser extension (NIP-07) or a remote signer (NIP-46) works the
+same way: build the same unsigned event and pass it to the signer's `signEvent`.
+[Sign a listener in](/guides/sign-a-listener-in/) has the code for each,
+and what to tell a listener who already has a Wavlake account.
 
 **No account is needed to listen or to spend.** A key that has never been seen before can
 read its (zero) balance, buy credits and pay for streams. Two things differ for a key with no
@@ -316,7 +339,7 @@ anything you cached.
 | `200`/`206`, `X-Stream-Type: paid` | This play was already paid for | Play. Nothing else to send. |
 | `402`, `errorCode: PAYMENT_REQUIRED` | The listener has to pay first | Pay, then request again (5.1). |
 | `402`, `errorCode: ARTIST_DEPOSIT_REQUIRED` | The release is not published yet. Any track can answer this, free and pay-what-you-want ones too | Treat the track as unavailable. |
-| `404`, `errorCode: CONTENT_NOT_FOUND` | No such track, or its artist took it down | Treat the track as unavailable. |
+| `404`, `errorCode: CONTENT_NOT_FOUND` | No such track, or it is not out: its artist took it down, or it was never published | Treat the track as unavailable. |
 
 Every response that plays the full track carries `X-Stream-Session`, the UUID that identifies this play. If
 you sent a valid UUID in the `X-Stream-Session` request header, it is echoed. If you sent none,
@@ -423,7 +446,7 @@ GET {audio-url}?preview=true
 ```
 
 Serves the start of a paid track, up to 40 seconds, free, to anyone, with no key needed. The
-refusals that apply to the whole track apply to the sample too: a track taken down answers
+refusals that apply to the whole track apply to the sample too: a track that is not out (taken down, or never published) answers
 `404 CONTENT_NOT_FOUND`, and a track whose release is not published answers
 `402 ARTIST_DEPOSIT_REQUIRED`. The value must be
 exactly `true`. Nothing is charged and no play is recorded: do not call `/pay` or `/confirm`
@@ -508,12 +531,12 @@ uses today. `{dtag}` is the track's d-tag.
 | 200, 206 | | Audio |
 | 402 | `PAYMENT_REQUIRED` | Pay first (5.1) |
 | 402 | `ARTIST_DEPOSIT_REQUIRED` | The release is not published. `payment.reason` is `artist_deposit`; there is nothing for a listener to pay |
-| 404 | `CONTENT_NOT_FOUND` | No such track, its file is empty or gone, or its artist took it down (still served to its artist and to listeners who bought it) |
+| 404 | `CONTENT_NOT_FOUND` | No such track, its file is empty or gone, a paid track whose audio is not finished processing, or it is not out: its artist took it down, or it was never published (still served to its artist and to listeners who bought it) |
 | 416 | `RANGE_NOT_SATISFIABLE` | The range starts outside the file (or the sample), is malformed, or names more than one range |
 | 429 | `RATE_LIMITED` | Section 10 |
 | 500 | `INTERNAL_ERROR`, `STORAGE_ERROR` | Retry later, with a growing wait and a limit |
 | 503 | `SERVICE_UNAVAILABLE` | The server could not check the payment. Nothing was served. Retry with the same UUID |
-| 503 | `PROCESSING_FAILED` | On a sample only: the track's sample is not ready yet |
+| 503 | `PROCESSING_FAILED` | On a sample only: the track's sample is not ready yet, or Wavlake does not yet know the track's length |
 
 A signature that does not verify is not an error on this endpoint. The request is handled as
 if it were unsigned.
@@ -540,6 +563,7 @@ Success, `200`:
 | `data.receipt` | A signed kind 9444 [receipt](/protocol/receipts/) for this payment, or `null`. Treat it as optional: it is `null` when receipts are switched off on the server, when the artist has turned public receipts off, and for a listener who already bought the track. A repeated request publishes nothing new. The receipt it returns is usually the same event, with the same id; it can be a different event for the same play when the first receipt went out without the fee split (`fee`, `net`), or when the payer opened a Wavlake account in between. Identify a settlement by the receipt's `leg` tag, not by its id (section 8) |
 | `data.settlement` | Present only when the artist has turned public receipts off: an unsigned record of the play for the payer, `{ "a", "amount", "unit", "settled_at" }` plus `fee_millicents` and `net_millicents` when the split is recorded. `a` is the track's coordinate; `unit` is `cent` |
 | `data.stream_type` | Present only as `"owned"`: the listener bought this track, so nothing was charged and `receipt` is `null`. Request the audio again; it is served as `owned`. Confirm that play (5.4) |
+| `data.ownership` | Present only when the listener's paid plays have just reached the price of the music, so it is now theirs: `{ "item", "became_yours": true }`. `item` is the coordinate of the track, or of its release (`34139:…`) when the whole release became theirs. Tell the listener; from the next play it is served as `owned`. It usually comes with an ordinary payment, and can come with `stream_type: "owned"`. You can ignore it |
 
 | Status | `errorCode` | Meaning and what to do |
 |---|---|---|
@@ -550,7 +574,7 @@ Success, `200`:
 | 402 | `INSUFFICIENT_BALANCE` | Not enough credits. The body repeats the `payment` block and adds `payment.balance_credits` (which can be `0`). Offer a way to add credits. Do not retry in a loop |
 | 402 | `CAP_REACHED` | The listener reached the monthly limit between your GET and this request. Not a failure: request the audio again, signed. It is served as `free_tier` |
 | 402 | `ARTIST_DEPOSIT_REQUIRED` | The release is not published. Nothing was charged |
-| 404 | `NOT_FOUND` | No such track, the track is not a paid one, its artist took it down, or its audio was deleted because its release was never published. Nothing was charged. Do not call `/pay` for free or pay-what-you-want tracks |
+| 404 | `NOT_FOUND` | No such track, the track is not a paid one, it is not out (taken down, or never published), its audio is not finished processing, or its audio was deleted because its release was never published. Nothing was charged. A play already paid for is still answered while a track's audio is not finished. Do not call `/pay` for free or pay-what-you-want tracks |
 | 409 | `CONFLICT` | The UUID was already used for a payment of a different amount |
 | 429 | `RATE_LIMITED` | Section 10. Honor `Retry-After` |
 | 500 | `INTERNAL_ERROR` | The payment may have been taken. Retry **with the same UUID**: a repeat never charges twice and repairs the record |
@@ -575,7 +599,7 @@ Success, `200`: `{ "success": true, "data": { "success": true }, "timestamp": "�
 | 400 | `INVALID_REQUEST` | Missing or unknown `streamType`; a `stream_session_id` that is not a UUID; a `streamType` the server would not have given for this track and listener; a paid play (use `/pay`); a UUID already used for another track |
 | 400 | `MISSING_FIELD` | No `stream_session_id` |
 | 401 | `NOSTR_EVENT_REPLAYED` | The request was signed with an auth event that was already used. Sign a fresh one |
-| 404 | `CONTENT_NOT_FOUND` | No such track, or its artist took it down |
+| 404 | `CONTENT_NOT_FOUND` | No such track, or it is not out: its artist took it down, or it was never published |
 | 429 | `RATE_LIMITED` | Section 10 |
 | 500 | `INTERNAL_ERROR` | Retry with the same UUID |
 | 503 | `SERVICE_UNAVAILABLE` | Retry with the same UUID |
@@ -734,12 +758,15 @@ Errors from the signature check, on endpoints where a signature is required (sec
 | 401 | `NOSTR_SIGN_FAILED` | The signature does not verify |
 | 401 | `NOSTR_EVENT_REPLAYED` | This auth event was already used for a write |
 | 401 | `PUBKEY_NOT_LINKED` | The key belonged to an account and was removed from it |
+| 403 | `ACCOUNT_SUSPENDED` | Wavlake has put the key's account on hold. Every signed request from it is refused until Wavlake lifts the hold, and signing again does not help: stop and tell the person to contact support |
 | 429 | `RATE_LIMITED` | Section 10 |
 | 500 | `INTERNAL_ERROR` | The server could not look up the key's account. Retry with a fresh signature |
 | 503 | `SERVICE_UNAVAILABLE` | The replay check is unavailable. Retry with a fresh signature |
 
 On the audio endpoints (section 6) a signature is optional, so a bad or mis-timed one is not
-refused with these codes: it is handled as no signature.
+refused with these codes: it is handled as no signature. A key whose account is on hold, or
+that is paused (section 10), is still refused there, with `403 ACCOUNT_SUSPENDED` or `429
+RATE_LIMITED`, and never served as if it were signed out.
 
 ## 10. Limits
 
@@ -756,8 +783,14 @@ refused with these codes: it is handled as no signature.
 A limited request is answered `429` with `errorCode: RATE_LIMITED`. The per-key limit on signed
 writes sends `Retry-After: 60`. The audio endpoints' per-address limit sends no `Retry-After`:
 back off for a minute, as the
-[spend contract](/protocol/spend-contract-v1/#3-the-402-challenge) says. These
-numbers are operating values, not part of the contract, and can change without a new contract
+[spend contract](/protocol/spend-contract-v1/#3-the-402-challenge) says.
+
+A key that draws too many failed requests in a few minutes is paused: whatever it signs, from any
+address, is answered `429` with `errorCode: RATE_LIMITED` and a `Retry-After` of an hour (a day
+when it happens again within a day). Stop until that time has passed: every request in between
+is refused. Requests a browser sends do not count toward a pause.
+
+These numbers are operating values, not part of the contract, and can change without a new contract
 version.
 
 **Browsers.** The API allows every origin. It does not use cookies. Request headers allowed
@@ -770,7 +803,7 @@ instead of retrying at once.
 
 ## 11. Publishing music
 
-Music reaches `relay.wavlake.com` only through Wavlake's API: an app signs a track or a release with the artist's key and sends it to `POST https://stream.wavlake.com/api/v1/music/publish`, and a track or release written to the relay directly is refused with a `restricted:` answer. The checks, the answers and the relay's words are in the [Publishing music guide](/guides/publishing-music/). A product listing (kind 30402) also reaches the relay only through Wavlake. Everything else a client writes goes to the relay directly: a playlist, a deletion (kind 5), comments, follows and a channel's NIP-29 events. To take a release down, send a deletion (kind 5) for the release and its tracks to the relay, then call `POST https://stream.wavlake.com/api/v1/releases/unpublish` (NIP-98) with `{"nostr_d_tag": "<release d-tag>"}` so Wavlake stops selling it and serves its audio only to the artist and to people who already bought it; it answers `409 RELEASE_STILL_ON_RELAY` while the relay still holds the release. A release taken down this way can be published again, at no charge.
+Music reaches `relay.wavlake.com` only through Wavlake's API: an app signs a track or a release with the artist's key and sends it to `POST https://stream.wavlake.com/api/v1/music/publish`, and a track or release written to the relay directly is refused with a `restricted:` answer. The checks, the answers and the relay's words are in the [Publishing music guide](/guides/publishing-music/). A product listing (kind 30402) also reaches the relay only through Wavlake. Everything else a client writes goes to the relay directly: a playlist, comments, follows and a channel's NIP-29 events. A deletion (kind 5) that names a track, a release or a channel goes through `POST https://stream.wavlake.com/api/v1/music/delete` (NIP-98, the same key) with `{"event": <the signed deletion>}`; a deletion of anything else goes to the relay directly. To take a release down, send a deletion (kind 5) for the release and its tracks to that call, then call `POST https://stream.wavlake.com/api/v1/releases/unpublish` (NIP-98) with `{"nostr_d_tag": "<release d-tag>"}` so Wavlake stops selling it and serves its audio only to the artist and to people who already bought it; it answers `409 RELEASE_STILL_ON_RELAY` while the relay still holds the release. A release taken down this way can be published again, at no charge.
 
 
 ## 12. Not covered by this guide
@@ -787,6 +820,8 @@ These work through Wavlake's own apps today. Opening them to other apps is the g
   and 6.
 
 Starting or managing the monthly plan happens in Wavlake's app, on wavlake.com (section 7).
+
+There is no published SDK yet. The samples here use `nostr-tools` and `fetch`.
 
 Wavlake's embedded player and the audio Wavlake serves to RSS music apps each have their own
 address and their own rules, and neither takes a listener's key.
@@ -817,6 +852,9 @@ address and their own rules, and neither takes a listener's key.
 
 ## 14. Telling Wavlake something is wrong
 
+To reach a person, write to [support@wavlake.com](mailto:support@wavlake.com). An app or an agent
+can send a report instead:
+
 `POST https://stream.wavlake.com/api/v1/feedback` takes a structured report with no signature,
 16 KiB at most:
 
@@ -839,8 +877,8 @@ It answers `202` with the usual envelope (section 9), whose `data` is
 
 Each job below is ready to send. Placeholders such as `<artist-pubkey>` are 64-character
 lowercase hex keys, `<channel-id>` is 32 lowercase hex characters, and d-tags are as they
-appear in the events. Send each filter to `wss://relay.wavlake.com` in a NIP-01 `REQ`. The
-code reuses `pool`, `tag`, `parseCoordinate` and `tracksInOrder` from section 3 and `nip98`
+appear in the events. Send each filter to `wss://relay.wavlake.com` in a NIP-01 `REQ`; only the
+searches in 15.12 go to `wss://search.wavlake.com`. The code reuses `pool`, `tag`, `parseCoordinate` and `tracksInOrder` from section 3 and `nip98`
 from section 4.
 
 ### 15.1 Find a channel and its owner
@@ -1056,3 +1094,41 @@ song, read from its tip receipts (section 15.9).
 `cb430f31576d3c6584e2b8684dbe6235e5f47c7679e0db296915d7b530e127e8`. This returns free plays and sales as
 well as paid plays: read each receipt's `stream_type` before counting it, and count one
 settlement per `leg` tag (section 8). The tags are in [settlement receipts](/protocol/receipts/).
+
+### 15.12 Search
+
+Send a filter with a `search` field (NIP-50) to `wss://search.wavlake.com`. The catalog relay
+refuses a filter that has one, and the search relay refuses a filter that has none. Releases:
+
+```json filter=guide-search-releases
+{ "kinds": [34139], "#t": ["album"], "search": "<search-words>", "limit": 20 }
+```
+
+Songs:
+
+```json filter=guide-search-songs
+{ "kinds": [36787], "search": "<search-words>", "limit": 20 }
+```
+
+Channels:
+
+```json filter=guide-search-channels
+{ "kinds": [39000], "authors": ["<relay-pubkey>"], "search": "<search-words>", "limit": 20 }
+```
+
+People:
+
+```json filter=guide-search-people
+{ "kinds": [0], "search": "<search-words>", "limit": 20 }
+```
+
+```js
+const SEARCH = "wss://search.wavlake.com";
+const found = await pool.querySync([SEARCH], { kinds: [34139], "#t": ["album"], search: "love", limit: 20 });
+for (const release of found) console.log(tag(release, "artist"), "-", tag(release, "title"));
+pool.close([SEARCH]);
+```
+
+The answer is the signed events, best match first: keep that order. A search is 2 to 100
+characters and answers at most 50 events, with no second page: `since`, `until` and tags only
+leave matches out. A channel with no music out is found by its exact name or address only.

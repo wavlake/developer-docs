@@ -21,8 +21,8 @@ What an agent needs first:
 - **Wavlake's keys.** Where this page says an event is signed by one of Wavlake's keys, trust
   it only from that key:
   - the relay key, `5627994f40275d3c603bd7517d7cbb2fc80e5418ee3edb204ee04ca50a3ff4c0`, which
-    is also `self` in the relay's information document: channel metadata (39000 to 39003), the
-    relay's answers to joins and leaves, and its deletions of a deleted channel's metadata;
+    is also `self` in the relay's information document: channel metadata (39000 to 39003) and
+    pins (39005), the relay's answers to joins and leaves, and its deletions of a deleted channel's metadata;
   - the receipt key, `cb430f31576d3c6584e2b8684dbe6235e5f47c7679e0db296915d7b530e127e8`:
     settlement receipts (9444);
   - the badge key, `51d3e6b66dd1a872c174cafcbac2536ceaf474832706a03762c4d953609aaf67`: the
@@ -183,7 +183,7 @@ catalog set and NIP-7D updates. The relay's rules for each kind are on
 |---|---|---|---|---|---|
 | 9007 | Create group | live | the channel owner | [Channels](/protocol/channels/#create-edit-read), [NIP-29](https://github.com/nostr-protocol/nips/blob/master/29.md) | `h` = a new channel id. The signer becomes `owner` and `publisher` |
 | 9002 | Edit metadata | live | the channel owner | [Channels](/protocol/channels/#create-edit-read), [NIP-29](https://github.com/nostr-protocol/nips/blob/master/29.md) | `h` and every metadata field. Replaces the whole metadata. Also how a new owner accepts a hand-over |
-| 39000 | Group metadata | live | the relay | [Channels](/protocol/channels/#where-to-read-a-channel), [NIP-29](https://github.com/nostr-protocol/nips/blob/master/29.md) | `d` = the channel id, the owner's latest metadata, `catalog` and `supported_kinds`. Trust 39000 to 39003 only from the relay key (section 1) |
+| 39000 | Group metadata | live | the relay | [Channels](/protocol/channels/#where-to-read-a-channel), [NIP-29](https://github.com/nostr-protocol/nips/blob/master/29.md) | `d` = the channel id, the owner's latest metadata, `catalog` and `supported_kinds`. Trust 39000 to 39005 only from the relay key (section 1) |
 | 39001 | Group admins | live | the relay | [Channels](/protocol/channels/#where-to-read-a-channel), [NIP-29](https://github.com/nostr-protocol/nips/blob/master/29.md) | `p` per privileged key, with its roles. The owner is the `p` with `owner` |
 | 39002 | Group members | live | the relay | [NIP-29](https://github.com/nostr-protocol/nips/blob/master/29.md) | `p` per member |
 | 39003 | Group roles | live | the relay | [NIP-29](https://github.com/nostr-protocol/nips/blob/master/29.md) | `role` tags: `owner`, `admin`, `moderator`, `publisher`, `member`. Their signed descriptions may lag the rules; the [channels page](/protocol/channels/#create-edit-read) gives the rules |
@@ -205,11 +205,14 @@ catalog set and NIP-7D updates. The relay's rules for each kind are on
 
 ### 4.3 People, libraries and settings
 
+The live-stream kinds are here too. Wavlake runs live streams only for hosts it invites; anyone
+signed in can chat on a stream or report a chat message.
+
 | Kind | Name | Status | Signed by | Spec | Carries |
 |---|---|---|---|---|---|
 | 0 | Profile | live | the person | [Social](/protocol/social/#profiles-kind-0), [NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md) | Name, picture, bio. `lud16` is where the person's tips go; Wavlake reads it from the person's own signed profile |
 | 3 | Follow list | live | the person | [Social](/protocol/social/#following-people-kind-3), [NIP-02](https://github.com/nostr-protocol/nips/blob/master/02.md) | The people a person follows. Wavlake adds and removes entries and keeps other apps' |
-| 5 | Deletion request | live | the person, the relay, Wavlake | [NIP-09](https://github.com/nostr-protocol/nips/blob/master/09.md) | A person deleting their own events, including tracks and releases (sent straight to the relay; taking a release down on Wavlake also needs `POST /api/v1/releases/unpublish`, see the [Publishing music guide](/guides/publishing-music/)). The relay key deleting a deleted channel's metadata. Wavlake's badge key revoking a verified check (section 1) |
+| 5 | Deletion request | live | the person, the relay, Wavlake | [NIP-09](https://github.com/nostr-protocol/nips/blob/master/09.md) | A person deleting their own events, including tracks and releases (a track, release or channel deletion goes through `POST /api/v1/music/delete`, any other straight to the relay; taking a release down on Wavlake also needs `POST /api/v1/releases/unpublish`, see the [Publishing music guide](/guides/publishing-music/)). The relay key deleting a deleted channel's metadata. Wavlake's badge key revoking a verified check (section 1) |
 | 7 | Reaction | live | the person | [Channels](/protocol/channels/#posts-comments-and-likes), [NIP-25](https://github.com/nostr-protocol/nips/blob/master/25.md) | A like on an update or a comment |
 | 10000 | Mute list | live | the person | [NIP-51](https://github.com/nostr-protocol/nips/blob/master/51.md) | People a person muted. Wavlake reads it to leave them out of notifications |
 | 10002 | Relay list | live | the person | [NIP-65](https://github.com/nostr-protocol/nips/blob/master/65.md) | Read to choose relays. Wavlake does not write it |
@@ -220,7 +223,14 @@ catalog set and NIP-7D updates. The relay's rules for each kind are on
 | 24133 | Nostr Connect | live | the person | [NIP-46](https://github.com/nostr-protocol/nips/blob/master/46.md) | Encrypted requests and answers between Wavlake's apps and a person's remote signer, over the relays the connection names. Short-lived: Wavlake's relay carries it and stores nothing |
 | 9734 | Zap request | live | the person | [Social](/protocol/social/#the-tip-request-kind-9734), [NIP-57](https://github.com/nostr-protocol/nips/blob/master/57.md) | Signed for one tip and sent to the payee's address server, never to a relay. Wavlake's apps send tips to people, channels, releases, songs and comments |
 | 9735 | Zap receipt | live | the payee's address server | [Social](/protocol/social/#receipts-kind-9735), [NIP-57](https://github.com/nostr-protocol/nips/blob/master/57.md) | Published after a tip. For an `@wavlake.com` address the server is Wavlake's. Trust a receipt only from the `nostrPubkey` the payee's pay endpoint (LNURL) advertises |
-| 30315 | User status | live | the person | [Social](/protocol/social/#now-playing-kind-30315), [NIP-38](https://github.com/nostr-protocol/nips/blob/master/38.md) | Opt-in, off until a person turns it on in their settings: a `music` status (`d` = `music`) naming the song they are playing, with an `a` tag for the track, an `r` link to it and an `expiration` when the song ends. The same slot names a live stream they watch, when live streaming is switched on |
+| 30315 | User status | live | the person | [Social](/protocol/social/#now-playing-kind-30315), [NIP-38](https://github.com/nostr-protocol/nips/blob/master/38.md) | Opt-in, off until a person turns it on in their settings: a `music` status (`d` = `music`) naming the song they are playing, with an `a` tag for the track, an `r` link to it and an `expiration` when the song ends. The same slot names a live stream they watch, with an `r` link to the stream |
+| 30311 | Live event | live | Wavlake, the channel owner | [Social](/protocol/social/#live-streams-chat-and-statuses), [NIP-53](https://github.com/nostr-protocol/nips/blob/master/53.md) | A live stream, signed by Wavlake's live service. In a channel, carries its `h`. Wavlake runs streams only for hosts it invites |
+| 1311 | Live chat message | live | the person | [Social](/protocol/social/#live-streams-chat-and-statuses), [NIP-53](https://github.com/nostr-protocol/nips/blob/master/53.md) | Chat on a live stream |
+| 1 | Text note | live | the person | [NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md) | A host's note that their live stream started, quoting the stream by its address. Wavlake's apps write no other kind 1 |
+| 31923 | Calendar event (time) | live | the person | [Social](/protocol/social/#live-streams-chat-and-statuses), [NIP-52](https://github.com/nostr-protocol/nips/blob/master/52.md) | A scheduled live stream, signed by its host |
+| 30007 | Kind mute set | live | the person | [NIP-51](https://github.com/nostr-protocol/nips/blob/master/51.md) | People hidden in a live chat. A host's list hides them for everyone in that stream's chat; a viewer's, only for that viewer |
+| 1984 | Report | live | the person | [NIP-56](https://github.com/nostr-protocol/nips/blob/master/56.md) | A report of a message in a live chat, read by the stream's host and moderators |
+| 9041 | Zap goal | live | the person | [NIP-75](https://github.com/nostr-protocol/nips/blob/master/75.md) | A tip goal made in another app. A stream's host can attach one through `PUT /api/v1/live/streams/{id}/goal`, and the live event then carries it as a `goal` tag. Wavlake's apps neither write nor show one |
 | 30402 | Classified listing | live | the person | [NIP-99](https://github.com/nostr-protocol/nips/blob/master/99.md) | A product in an artist's store, in NIP-99's shape. Signed by the artist and written to the relay by Wavlake's API, which holds the price, shipping and stock; the relay refuses one sent directly. The relay also holds older listings other apps sent before it refused them; a Wavlake listing is signed by the artist and its `d` is its product id |
 | 8 | Badge award | live | Wavlake | [Social](/protocol/social/#the-verified-check-nip-58), [NIP-58](https://github.com/nostr-protocol/nips/blob/master/58.md) | The verified check: `a` = the badge definition, `p` = the artist's key. Trust it only from Wavlake's badge key (section 1) |
 | 30009 | Badge definition | live | Wavlake | [Social](/protocol/social/#the-verified-check-nip-58), [NIP-58](https://github.com/nostr-protocol/nips/blob/master/58.md) | One per verified name: `d` (`verified-` and an id), `name`, `description`, `image`, `variant`, `handle`, `alt` (shown only beside a matching name). Signed by Wavlake's badge key (section 1) |
@@ -232,18 +242,11 @@ catalog set and NIP-7D updates. The relay's rules for each kind are on
 
 ### 4.4 Built but not switched on
 
-Standard shapes Wavlake's apps can write, behind features that are off in those apps. Listed so that their
-presence under Wavlake users' keys is not a surprise.
+Standard shapes Wavlake's code can write, behind features that are off. Listed so that their
+presence under Wavlake's keys is not a surprise.
 
 | Kind | Name | Status | Signed by | Spec | Carries |
 |---|---|---|---|---|---|
-| 1 | Text note | built but not switched on | the person | [NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md) | An artist's note that a live stream started |
-| 30311 | Live event | built but not switched on | Wavlake, the channel owner | [NIP-53](https://github.com/nostr-protocol/nips/blob/master/53.md) | A live stream, signed by Wavlake's live service. In a channel, carries its `h`. Wavlake's API runs streams only for artists it invites |
-| 1311 | Live chat message | built but not switched on | the person | [NIP-53](https://github.com/nostr-protocol/nips/blob/master/53.md) | Chat on a live stream |
-| 31923 | Calendar event (time) | built but not switched on | the person | [NIP-52](https://github.com/nostr-protocol/nips/blob/master/52.md) | A scheduled live stream |
-| 9041 | Zap goal | built but not switched on | the person | [NIP-75](https://github.com/nostr-protocol/nips/blob/master/75.md) | A tip goal on a live stream |
-| 30007 | Kind mute set | built but not switched on | the person | [NIP-51](https://github.com/nostr-protocol/nips/blob/master/51.md) | People hidden in a live chat |
-| 1984 | Report | built but not switched on | the person | [NIP-56](https://github.com/nostr-protocol/nips/blob/master/56.md) | A report from a live chat |
 | 31990 | Handler information | built but not switched on | Wavlake | [NIP-89](https://github.com/nostr-protocol/nips/blob/master/89.md) | An advertisement of the kinds Wavlake's apps can open. Not published |
 
 ### 4.5 Other media (reserved)
@@ -275,6 +278,7 @@ Declared in Wavlake's code. Neither Wavlake's services nor its web app publish o
 | 15 | File message | not used | — | [NIP-17](https://github.com/nostr-protocol/nips/blob/master/17.md) | As 13. Never published bare |
 | 1059 | Gift wrap | not used | — | [NIP-59](https://github.com/nostr-protocol/nips/blob/master/59.md) | As 13 |
 | 10050 | Private message relay list | not used | — | [NIP-17](https://github.com/nostr-protocol/nips/blob/master/17.md) | As 13 |
+| 10008 | Profile badges | not used | — | [NIP-58](https://github.com/nostr-protocol/nips/blob/master/58.md) | The badges a person chose to show, from another app. An artist may add Wavlake's verified check to theirs. Wavlake's relay accepts it, and may delete it once it is 30 days old |
 | 1063 | File metadata | not used | — | [NIP-94](https://github.com/nostr-protocol/nips/blob/master/94.md) | Nothing uses it |
 | 7375 | Cashu proofs | not used | — | [NIP-60](https://github.com/nostr-protocol/nips/blob/master/60.md) | Wavlake has no bearer-token wallet. Credits are a balance Wavlake's server holds |
 | 7376 | Cashu wallet history | not used | — | [NIP-60](https://github.com/nostr-protocol/nips/blob/master/60.md) | As 7375 |

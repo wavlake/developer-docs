@@ -123,15 +123,35 @@ What this relay does differently, each covered below:
 | Read | `39000`, `39001`, `39002`, `39003` | the relay | The relay rewrites them after each accepted change. Readers take the newest per id, and trust only the relay's `self` key. |
 | Owner | the `39001` `p` whose roles include `owner` | the relay | Never "whoever signed the `9007`": ownership can move (see [handing a channel over](#handing-a-channel-over)). |
 
-Under this profile the owner manages a channel. A channel can also have a team: NIP-29's `admin` (a **Manager** in Wavlake's apps) and `moderator` (a **Moderator**), each acting with their own key. Team rights are a relay setting that is **not switched on on this relay yet**: until it is, the relay accepts a `9000` naming `admin` or `moderator` and gives the role no rights. The relay's roles:
+Under this profile the owner manages a channel. A channel can also have a team: NIP-29's `admin` (a **Manager** in Wavlake's apps) and `moderator` (a **Moderator**), each acting with their own key. Team rights are a relay setting, switched on on this relay; a relay with it off accepts a `9000` naming `admin` or `moderator` and gives the role no rights. The relay's roles:
 
 | Role | What it means on this relay |
 |---|---|
 | `owner` | The person who created the channel, or took it over. Exactly one. Manages the channel, publishes and posts, and gives or removes any role. |
 | `publisher` | The key whose content the relay accepts in the channel; the signer of each release is the one paid for it. A channel has one publisher, its owner: the relay gives the role to the owner and refuses an owner's `9000` granting it to any other key, unless that `9000` also offers `owner` (a hand-over). |
-| `admin` (Manager) | With team rights on: posts (`11`), sets the featured song (`9010`), hides anything the owner did not sign (`9005`), blocks a plain member (`9001`) and lets a blocked key back (`9000` naming `member`), and adds a moderator or takes the role back (`9000` naming `moderator`, or `member`). Never grants or removes `admin`, `publisher` or `owner`, never changes the roles of a key holding any role beyond `member` or `moderator`, never blocks a role holder, never edits the description (`9002`), never deletes the channel, never publishes music. Without team rights: no rights. |
+| `admin` (Manager) | With team rights on: posts (`11`), sets the featured song (`9010`), hides anything the owner did not sign (`9005`), blocks a plain member (`9001`) and lets a blocked key back (`9000` naming `member`), adds a moderator or takes the role back (`9000` naming `moderator`, or `member`), edits the description (`9002`) as long as its `slug`, identity `p`, `relay` and the `catalog` tag's relay hint stay as they are (`show_earnings` and `closed` may change), and changes the catalog with a [catalog set](#the-catalog-set) of their own: its order, and which releases it lists. Never grants or removes `admin`, `publisher` or `owner`, never changes the roles of a key holding any role beyond `member` or `moderator`, never blocks a role holder, never deletes the channel, never publishes music. Without team rights: no rights. |
 | `moderator` (Moderator) | With team rights on: hides comments (`9005`), blocks a plain member (`9001`) and lets a blocked key back (`9000` naming `member`), unless the owner blocked it. Nothing else. Without team rights: no rights. |
 | `member` | Anyone who joined. May comment. |
+
+**Permissions per person.** A second relay setting lets the owner choose what each person may do. It is **not on this relay yet**: this relay does not carry it, and until it does it refuses a `9000` naming any role outside the list above (`invalid: unknown role`). A permission is one more role name in the same `9000`, for example `["p", "<pubkey>", "updates", "shows"]`, and a person may do everything their roles give between them: no role takes anything away. `admin` and `moderator` keep the meanings above, so a Manager without one of them is written without `admin`, as the list of what is left.
+
+| Role | What it gives | Who enforces it | In `admin` |
+|---|---|---|---|
+| `updates` | Posts (`11`) | the relay | yes |
+| `shows` | Tour dates (`31922` with the channel's `h`) and the featured song (`9010`) | the relay | yes |
+| `moderate-all` | Everything `moderator` gives, hides of anything the owner did not sign, and letting back a key the owner blocked | the relay | yes |
+| `details` | The description (`9002`), within the limits an `admin` has | the relay | yes |
+| `catalog` | A [catalog set](#the-catalog-set) of their own | the relay | yes |
+| `live` | Going live on the channel | Wavlake's API | yes |
+| `merch` | Answering the channel's merch requests | Wavlake's API | yes |
+| `assign-moderators` | Adding and removing a `moderator`, for someone who holds `moderator` too | the relay | yes |
+| `music` | Preparing music for the owner to approve. The relay still refuses content the owner did not sign | Wavlake's API | no |
+| `earnings` | Seeing this channel's earnings | Wavlake's API | no |
+| `cash-out-requests` | Asking the owner to approve a cash-out | Wavlake's API | no |
+| `store` | Showing or hiding the owner's store products on the channel | Wavlake's API | no |
+| `team` | Giving, changing and taking back permissions, within the limits below | the relay | no |
+
+Nobody but the owner gives a permission they do not hold, changes someone who holds one they lack, or changes their own. Only the owner gives `team`, `earnings` or `cash-out-requests`, or changes someone who has one. A hand-over ends `music`, `earnings`, `cash-out-requests`, `store` and `team` for everyone; the rest stay.
 
 A team member's own `9022` (leaving) ends their role, as for any member; to take someone off the team without blocking them, the owner sends a `9000` naming them `member`.
 
@@ -150,9 +170,9 @@ The owner writes these in a `9002` and the relay copies them into the `39000`, b
 | `name` | yes | Exactly one, not blank, at most 200 bytes. | The channel's display name. |
 | `slug` | yes | Exactly one, matching `^[a-z0-9]([a-z0-9_-]{0,38}[a-z0-9])?$` (1 to 40 characters). | The channel's web address name, as in `https://wavlake.com/<slug>`. The relay accepts any slug of that shape; it does not check that it is unique (see [Wavlake's own apps](#wavlakes-own-apps)). A slug equal to the channel's id means it has no web address of its own. |
 | `catalog` | written by the relay | `["catalog", "30004:<owner-pubkey>:<id>", "<relay-hint>"]` | The owner's [catalog set](#the-catalog-set). The relay builds the coordinate from the current owner and the id, never from the event; it keeps only the relay hint the `9002`'s own `catalog` tag gave. The hint slot is always present, empty when unknown. |
-| `supported_kinds` | written by the relay | `11`, `1111`, `36787`, `34139`, `54`, `10154`, `30311` | The kinds the relay judges inside a channel. A kind listed here is not a promise that Wavlake uses it: podcasts (`54`, `10154`) are proposed, and live streams (`30311`) are built but not switched on in Wavlake's apps. Group chat (kind `9`) is left out on purpose. |
+| `supported_kinds` | written by the relay | `11`, `1111`, `36787`, `34139`, `54`, `10154`, `30311` | The kinds the relay judges inside a channel. A kind listed here is not a promise that Wavlake uses it: podcasts (`54`, `10154`) are proposed. Live streams (`30311`) are live, with hosts by invitation. Group chat (kind `9`) is left out on purpose. |
 | `closed` | written by the relay | `["closed"]`, no value. | Present, as the last tag, while the channel is closed to new joins. |
-| `picture`, `banner` | no | An image URL. | NIP-29's picture, and a wide header image. |
+| `picture`, `banner` | no | An image URL. | NIP-29's picture, and a wide header image. A channel with no `picture` shows its owner's profile picture in Wavlake's apps, and its initials when the owner has none. |
 | `about` | no | Text, at most 1000 bytes. | NIP-29's description. |
 | `show_earnings` | no | `"true"` or `"false"`. | Earnings figures show only on an explicit `"true"`. Wavlake publishes play receipts for the channel's music unless it is an explicit `"false"`, so keep an absent tag absent when you edit. |
 | `website` | no | One URL. Wavlake writes `https://` only. | The main website. |
@@ -209,6 +229,8 @@ Wavlake's apps write at most 300 entries. Read it by its coordinate:
 
 and then each listed release by its address, in batches. Example: [a catalog set](/protocol/examples/channels/catalog-set.json).
 
+With team rights on, an `admin` (a Manager) changes the catalog too: they sign a `30004` of their own at the same `d`. Read the sets at the channel's id from every author, `{"kinds": [30004], "#d": ["<channel-id>"]}`, and take an `admin`'s set over the owner's only when it is newer, its signer held `admin` when it was signed, judged by the chain in the relay's order (see [joining, following and leaving](#joining-following-and-leaving)), **and** the newest `39001` still names its signer `admin`. A set's `created_at` is the signer's claim and can be backdated to a time they held the role, so the second check is what stops a removed `admin`'s set from counting; a reader then falls back to the newest set that still qualifies, else the owner's. The set taken is taken whole: an `admin` reorders, adds and removes any release, the owner's own included. A release taken off stays published and its plays still pay its signer; it only stops showing in the channel. Another signer's release still shows only while it offers itself to the channel (see cross-listing below), whoever's set lists it. Wavlake's apps carry the newest such set into the owner's set the next time the owner's set is signed, so a reader that follows only the `39000`'s `catalog` coordinate catches up then.
+
 For any client on any relay, **the set is the authority** for what is in the catalog. This relay also indexes `#h`, and a channel's own releases on it carry its `h`:
 
 ```json filter=channel-releases-by-h
@@ -227,9 +249,9 @@ Content in a channel carries exactly one `["h", "<channel-id>"]`. No `h` means t
 - a track's `h` must equal its release's `h`, when the release it points at is stored on this relay;
 - an `h` with an empty value, or two `h` tags, is refused on that content;
 - a post (`11`) or comment (`1111`) is judged only when it carries an `h` with a value; without one, or with only an empty `["h", ""]`, it is ordinary Nostr traffic and names no channel;
-- a live event (`30311`) with an `h` is accepted only from the channel's owner or from Wavlake's live service key, and is refused otherwise with `restricted: only the channel's owner or the live service may stream here`. Wavlake's API runs live streams only for artists it invites, and live streams in Wavlake's apps are built but not switched on.
+- a live event (`30311`) with an `h` is accepted only from the channel's owner or from Wavlake's live service key, and is refused otherwise with `restricted: only the channel's owner or the live service may stream here`. Wavlake runs live streams only for hosts it invites, and its apps show them.
 
-Every release published from Wavlake's own apps carries its channel's `h`. A release another app publishes through Wavlake's API may carry none, and so may music published before that rule, so read `h` as optional on any release. A tour date (`31922`) on a channel page carries the channel's `h` too; the relay does not judge it.
+Every release published from Wavlake's own apps carries its channel's `h`. A release another app publishes through Wavlake's API may carry none, and so may music published before that rule, so read `h` as optional on any release. A tour date (`31922`) on a channel page carries the channel's `h` too; the relay does not judge it until permissions per person are on, and then takes one only from the owner or someone who holds `shows`.
 
 ## Joining, following and leaving
 
@@ -256,7 +278,7 @@ Apply them in the relay's own order: by `created_at`; at an equal `created_at`, 
 
 - a `9007` makes its signer `owner` and `publisher`;
 - an owner's `9000` puts a person in the roles it names, and clears a block, except that a `9000` granting `owner` to someone else is only an offer (see [handing a channel over](#handing-a-channel-over)), and one granting `publisher` to anyone but an owner is refused unless it also offers `owner`;
-- an owner's `9002` replaces the description, and a `9002` from the person holding an offer, dated after it, completes the hand-over;
+- an owner's `9002` replaces the description, and a `9002` from the person holding an offer, dated after it, completes the hand-over; with team rights on, so does an `admin`'s whose `slug`, identity `p`, `relay` and `catalog` relay hint equal the description's at that point;
 - an owner's `9001` naming someone else removes and blocks them; a person's own `9001` or `9022` is a leave;
 - with team rights on, an `admin`'s `9000` naming `moderator` (or `member` for a moderator, or for a blocked key), a `moderator`'s `9000` naming `member` for a key a team member blocked (never one the owner blocked), and an `admin`'s or `moderator`'s `9001` naming a plain member, each count as the owner's would; the role is judged at that point in the chain, so a removed team member's earlier actions stay;
 - a `9021` makes its signer a `member`;
@@ -283,7 +305,7 @@ Show a comment only if its author is a member, its root is one of the channel's 
 
 A comment can also be rooted at the channel itself, with `A` = `39000:<relay-pubkey>:<id>`, `K` = `39000` and `P` = the owner. The relay accepts these from members; Wavlake's apps do not write or show them.
 
-**Likes** are NIP-25 kind `7` events with `content` `+`, naming the post or comment with `e`, `p` and `k` ([example](/protocol/examples/channels/like-on-post.json)). They carry no `h`, and the relay does not judge them. Other reactions use the same shape with other `content`. Taking a like back is a NIP-09 deletion of it.
+**Likes** are NIP-25 kind `7` events with `content` `+`, naming the post or comment with `e`, `p` and `k` ([example](/protocol/examples/channels/like-on-post.json)). A like of a post a team member wrote also names the channel's owner, in a `p` before the author's, which stays last. They carry no `h`, and the relay does not judge them. Other reactions use the same shape with other `content`. Taking a like back is a NIP-09 deletion of it.
 
 ```json filter=likes-on-channel-items
 {"kinds": [7], "#e": ["<post-or-comment-id>"]}
@@ -380,7 +402,7 @@ The refusals a channel client meets, word for word:
 | `restricted: a channel has one publisher, its owner` | A `9000` granting `publisher` to a key that is not the owner. |
 | `invalid: put-user needs a p tag` | A `9000` with no `p`. |
 | `invalid: put-user p tag must be a 64-char hex pubkey` | A `9000` whose `p` is not 64 lowercase hex characters. |
-| `invalid: unknown role "x" (supported: owner, admin, moderator, publisher, member)` | A `9000` with a role outside the vocabulary. |
+| `invalid: unknown role "x" (supported: owner, admin, moderator, publisher, member, …)` | A `9000` with a role outside the vocabulary. |
 | `restricted: only an owner can remove users` | A `9001` naming someone else, from someone who is not the owner. |
 | `invalid: remove-user needs a p tag` | A `9001` with no `p`. |
 | `invalid: remove-user p tag must be a 64-char hex pubkey` | A `9001` whose `p` is not 64 lowercase hex characters. |
@@ -394,7 +416,8 @@ The refusals a channel client meets, word for word:
 | `restricted: only an owner can change an owner or admin` | An `admin`'s `9000` naming the owner or another admin. |
 | `restricted: only an owner, an admin or a moderator can remove users` | With team rights on: a `9001` naming someone else, from someone with no role. |
 | `restricted: an admin or moderator can remove only a plain member` | With team rights on: a team member's `9001` naming a role holder or the owner. |
-| `restricted: only an owner can edit channel metadata` | With team rights on, also an `admin`'s `9002`. |
+| `restricted: only an owner or an admin can edit channel metadata` | With team rights on: a `9002` from a `moderator` or someone with no role. |
+| `restricted: only an owner can change a channel's slug, identity key (p), relay or catalog` | With team rights on: an `admin`'s `9002` whose `slug`, identity `p`, `relay` or `catalog` relay hint differs from the current description. |
 | `restricted: only an owner or an admin can change the featured song` | With team rights on: a `9010` from a `moderator` or someone with no role. |
 | `restricted: only an owner, an admin or a moderator can hide events in this channel` | With team rights on: a `9005` from someone with no role. |
 | `restricted: an admin or moderator cannot hide what the owner posted` | With team rights on: a team member's `9005` naming an event the owner signed. |
@@ -402,6 +425,22 @@ The refusals a channel client meets, word for word:
 | `restricted: an admin's or moderator's hide must name events this relay holds` | With team rights on: a team member's `9005` with no `e`, or naming an id the relay does not hold. |
 | `error: relay could not check what this hide names, please retry` | With team rights on: the relay could not read what a team member's `9005` names. Worth retrying. |
 | `restricted: only the owner or an admin can post here` | With team rights on: a post (`11`) with an `h`, from anyone but the owner or an `admin`. |
+| `restricted: posting updates in this channel needs the updates permission` | With permissions per person on: a post (`11`) with an `h` from someone without `updates`. |
+| `restricted: this channel's tour dates and featured song need the shows permission` | With permissions per person on: a `31922` with an `h`, or a `9010`, from someone without `shows`. |
+| `restricted: ordering this channel's music needs the catalog permission` | With permissions per person on: a `30004` whose `d` is a channel's id, from someone without `catalog`. |
+| `restricted: editing this channel's details needs the details permission` | With permissions per person on: a `9002` from someone without `details`. |
+| `restricted: hiding events in this channel needs the moderator permission` | With permissions per person on: a `9005` from someone without `moderator`. |
+| `restricted: hiding more than comments needs the moderate-all permission` | With permissions per person on: a `9005` naming anything but a comment, from someone without `moderate-all`. |
+| `restricted: only an owner can hide what the owner posted` | With permissions per person on: a team member's `9005` naming an event the owner signed. |
+| `restricted: removing users from this channel needs the moderator permission` | With permissions per person on: a `9001` naming someone else, from someone without `moderator`. |
+| `restricted: a team member can remove only a plain member` | With permissions per person on: a team member's `9001` naming a role holder or the owner. |
+| `restricted: giving or taking back permissions needs the owner, the team permission or, for a moderator, the assign-moderators permission` | With permissions per person on: a `9000` from someone with neither, or one that reaches past `moderator` from someone with only `assign-moderators`. |
+| `restricted: you can give or change only permissions you hold yourself` | With permissions per person on: a `9000` giving a permission the signer lacks, or naming someone who holds one. |
+| `restricted: only an owner gives, changes or takes back the team, earnings and cash-out-requests permissions` | With permissions per person on: anyone else's `9000` that gives one of the three, or names someone who holds one. |
+| `restricted: nobody changes their own permissions` | With permissions per person on: a team member's `9000` naming themselves. |
+| `restricted: a team member cannot add a plain member` | With permissions per person on: a team member's `9000` naming `member` for someone with no permissions who is not blocked. |
+| `restricted: letting a removed member back in needs the moderator permission` | With permissions per person on: a `9000` naming a blocked key, from someone without `moderator`. |
+| `restricted: letting back someone the owner removed needs the moderate-all permission` | With permissions per person on: the same for a key the owner blocked, from someone without `moderate-all`. |
 | `restricted: only an owner can delete a channel` | A `9008` from someone who is not the owner. |
 | `restricted: the last owner cannot give up ownership` | An owner's `9000` taking `owner` away from themselves. |
 | `restricted: the last owner cannot be removed` | A `9001` naming the only owner. |
@@ -438,8 +477,8 @@ This part is not protocol: it is what Wavlake's apps do, so an outside client ca
 
 - **Making a channel.** Wavlake's app picks a random id itself, sends the `9007`, then a `9002` with the name, the slug and a `catalog` tag with an empty relay hint, waits for the relay's `39000`, and adds the channel to the owner's `10009`. The page's other details are later `9002`s.
 - **Web addresses.** `https://wavlake.com/<slug>` points at the channel whose slug Wavlake's API saved for it; the relay does not check that slugs are unique. The owner asks for an address with `POST /api/v1/communities` (NIP-98, from a key linked to a Wavlake account), and `GET /api/v1/communities/availability` says whether a slug is free. The API proves ownership by reading the channel's `39000` and `39001` off the relay, so publish the `9002` with the new slug first. Every channel also has the permanent link `https://wavlake.com/c/id/<id>`.
-- **The catalog set.** Wavlake's app signs the set again after each change to the owner's releases in the channel, from the owner's own releases with the channel's `h`, in the order the owner chose. Approving another artist's cross-listing adds that release to the set, and removing it takes it out. Its channel page shows the set's releases in the set's order, then any of the owner's releases with the channel's `h` that the set does not list yet, newest first.
+- **The catalog set.** Wavlake's app signs the set again after each change to the owner's releases in the channel, from the owner's own releases with the channel's `h`, in the order the owner chose. Approving another artist's cross-listing adds that release to the set, and removing it takes it out. Its channel page shows the set's releases in the set's order, then any of the owner's releases with the channel's `h` that the set does not list yet, newest first. With team rights on, a release with the channel's `h` that was signed before the set and that the set does not list was taken off: the page leaves it out, and the app's next signing of the set keeps it out until someone puts it back. Re-signing such a release (an edit) makes it newer than the set, so it shows again. After a hand-over, the web app's channel page and Feed, the SDK's channel catalog, the MCP server and the channel's RSS feed also show the releases a previous owner signed that still carry the channel's `h`. The previous owners are read from the `9000`s granting `owner`, back to the key that signed the `9007`: a `9000` from anyone else names nobody, and one the relay signed ends the walk. The new owner signs the previous owner's set again as they accept, and with team rights on a previous owner's release that a set signed since the hand-over does not list stays off the page, re-signed or not.
 - **Comments.** Wavlake's apps show only comments rooted at the channel's posts, from members, not hidden by the owner; they apply the owner's `9005`s. Comments on the channel itself are not shown.
-- **A channel's team** (built behind a setting that is off in Wavlake's apps today, like the relay's team rights). With it on, Wavlake's apps read the channel's `9000`, `9001` and `9005` from every key and replay them in order, so a team member's action counts only if they held the role when they signed it: posts from the owner and anyone the owner ever made an `admin`; an `admin`'s hide of anything the owner did not sign; a `moderator`'s hide of comments the owner did not write. Tour dates and the featured song come from the owner and the current `admin`s in the newest `39001`, each person's tour dates kept apart. An update says which of the team posted it only when the owner's `9002` carries `["meta", "show_posted_by", "true"]`; without it, it reads as the channel's.
+- **A channel's team** (behind a setting that is on in Wavlake's apps, like the relay's team rights). With it on, Wavlake's apps read the channel's `9000`, `9001` and `9005` from every key and replay them in order, so a team member's action counts only if they held the role when they signed it: posts from the owner and anyone the owner ever made an `admin`; an `admin`'s hide of anything the owner did not sign; a `moderator`'s hide of comments the owner did not write. Tour dates and the featured song come from the owner and the current `admin`s in the newest `39001`, each person's tour dates kept apart. An update says which of the team posted it only when the owner's `9002` carries `["meta", "show_posted_by", "true"]`; without it, it reads as the channel's.
 - **Receipts.** Wavlake withholds the play receipts of a release's music when the release's channel's newest `39000` says `["show_earnings", "false"]` and the release's signer is that channel's current owner. A receipt Wavlake ties to a key rather than a channel is withheld when any channel that key owns says `"false"`, or when Wavlake cannot read all the channels that name the key.
 - **Every new release is in a channel, and the channel has a web address.** Wavlake's API refuses to record a new release without a channel (`CHANNEL_REQUIRED`). A release's first publish into a channel with no web address of its own, and no account name pointed at it, is refused with `CHANNEL_ADDRESS_REQUIRED`, both by `POST /api/v1/releases` and by `POST /api/v1/music/publish`, and so is the publish call for a release going out again after a take-down; edits of a release already out, and a release Wavlake brought over from its old catalog, are not.

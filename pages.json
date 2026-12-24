@@ -42,7 +42,8 @@
         "releases",
         "where-a-coding-agent-starts",
         "sections",
-        "files"
+        "files",
+        "get-help"
       ]
     },
     {
@@ -56,8 +57,10 @@
       "anchors": [
         "fetch-a-track-in-3-steps",
         "releases",
+        "find-a-free-track",
         "sign-a-request",
         "where-to-go-next",
+        "get-help",
         "read-this-page-as-markdown"
       ]
     },
@@ -130,7 +133,8 @@
         "158-read-a-listeners-balance",
         "159-read-tips-on-a-track",
         "1510-read-comments-on-a-track",
-        "1511-read-the-play-receipts-for-a-track"
+        "1511-read-the-play-receipts-for-a-track",
+        "1512-search"
       ]
     },
     {
@@ -425,6 +429,25 @@
         "signing-a-request",
         "answers-and-errors",
         "what-to-build-against",
+        "get-help",
+        "read-this-page-as-markdown"
+      ]
+    },
+    {
+      "path": "/guides/sign-a-listener-in/",
+      "markdown": "/guides/sign-a-listener-in.md",
+      "title": "Sign a listener in",
+      "summary": "How an app gets a listener's key to sign its requests: a browser extension, a remote signer or a new key, and what to tell someone who already has a Wavlake account.",
+      "section": "api-reference",
+      "source": "guide",
+      "status": "written",
+      "anchors": [
+        "sign-a-request-with-any-signer",
+        "browser-extension-nip-07",
+        "remote-signer-nip-46",
+        "someone-who-already-has-a-wavlake-account",
+        "a-new-key",
+        "what-another-app-cant-do-yet",
         "read-this-page-as-markdown"
       ]
     },
@@ -471,6 +494,7 @@
       "source": "guide",
       "status": "written",
       "anchors": [
+        "2026-12-24",
         "2026-12-14",
         "2026-11-04",
         "read-this-page-as-markdown"

@@ -17,7 +17,7 @@ This site is made to be read by a coding agent as well as a person.
 
 ## Working with a person's key
 
-Wavlake runs no public MCP server. An agent reads the catalog from the relay and calls the API with requests the person signs, through a browser extension (NIP-07) or a remote signer (NIP-46), so the agent never holds the key. Have the agent ask before every payment.
+Wavlake runs no public MCP server. An agent reads the catalog from the relay and calls the API with requests the person signs, through a browser extension (NIP-07) or a remote signer (NIP-46), so the agent never holds the key. [Sign a listener in](/guides/sign-a-listener-in/) has the code for both. Have the agent ask before every payment.
 
 ## Read this page as Markdown
 

@@ -14,7 +14,7 @@ Wavlake's music, channels and play receipts are public Nostr events on `wss://re
 | A release (album, EP, single), listing its tracks in order | 34139 with `["t", "album"]` | The artist, written by Wavlake's API | [Music](/protocol/music/#kind-34139-with-talbum-release) |
 | A listener's playlist | 34139 without `["t", "album"]` | The listener | [Lists](/protocol/lists/#playlists-kind-34139) |
 | A listener's library | 30003 | The listener | [Lists](/protocol/lists/#library-sets-kind-30003) |
-| A channel (an artist, band or label), as a NIP-29 group | 9007, 9002, 39000 to 39003 | The owner, then the relay | [Channels](/protocol/channels/#create-edit-read) |
+| A channel (an artist, band or label), as a NIP-29 group | 9007, 9002, 39000 to 39003, 39005 | The owner, then the relay | [Channels](/protocol/channels/#create-edit-read) |
 | A channel's catalog | 30004 | The owner | [Channels](/protocol/channels/#the-catalog-set) |
 | A record that a play, purchase or distribution settled | 9444 | Wavlake | [Receipts](/protocol/receipts/#kind-9444) |
 | Profiles, names, tips and the verified check | 0, 9734, 9735, 8, 30009 | The person; the payee's address server; Wavlake | [Profiles, tips and activity](/protocol/social/#profiles-kind-0) |
@@ -134,7 +134,7 @@ answered by an earlier address server, which advertises a key of its own.
 
 | Events | Signed by |
 |---|---|
-| Channel metadata, kinds `39000`–`39003` | The relay key, `5627994f40275d3c603bd7517d7cbb2fc80e5418ee3edb204ee04ca50a3ff4c0` (the relay's NIP-11 `self`) |
+| Channel metadata and pins, kinds `39000`–`39003` and `39005` | The relay key, `5627994f40275d3c603bd7517d7cbb2fc80e5418ee3edb204ee04ca50a3ff4c0` (the relay's NIP-11 `self`) |
 | Play receipts, kind `9444` | `cb430f31576d3c6584e2b8684dbe6235e5f47c7679e0db296915d7b530e127e8` |
 | The verified check: a NIP-58 badge definition (kind `30009`, `d` starting `verified-`) and its award (kind `8`, `p` = the verified account) | `51d3e6b66dd1a872c174cafcbac2536ceaf474832706a03762c4d953609aaf67`. A check that is withdrawn is deleted (kind `5`) by the same key |
 
@@ -156,7 +156,7 @@ writes are on [the relay page](/protocol/relay/).
 - Splitting a coordinate on every colon. A d-tag may contain `:`; split on the first two only
   (section 3).
 - Reading a track by its d-tag alone. Ask by author and d-tag together.
-- Trusting channel metadata (`39000`–`39003`) signed by any key other than the relay's `self`,
+- Trusting channel metadata or pins (`39000`–`39005`) signed by any key other than the relay's `self`,
   or a play receipt or a verified check signed by any key other than Wavlake's key for it (the
   table above).
 - Deciding free or paid from the track's `access_mode` tag. The audio response decides
@@ -203,7 +203,7 @@ Companion documents:
 | Audio and the pay contract | The URL in the track's `audio` tag. Do not hard-code a host: read the tag. |
 | Account API | `https://stream.wavlake.com/api/v1` |
 | Publishing a track or a release | `POST https://stream.wavlake.com/api/v1/music/publish`, never the relay directly (section 11) |
-| Search | `wss://search.wavlake.com` answers NIP-50 searches (a `REQ` whose filter has a `search` field) over public profiles, channels, releases and songs. It accepts no events. Its limits are in its own NIP-11 document |
+| Search | `wss://search.wavlake.com` answers NIP-50 searches (a `REQ` whose filter has a `search` field) over public profiles, channels, releases and songs (section 15.12). It accepts no events. Its limits are in its own NIP-11 document |
 | Wavlake's website | `https://wavlake.com`. Do not send API calls there: its `/api/v1/` path is not this API. |
 | Names | NIP-05 at `https://wavlake.com/.well-known/nostr.json`, Lightning addresses at `https://wavlake.com/.well-known/lnurlp/<name>` (section 8) |
 | Machine-readable kind list | `https://wavlake.com/nostr-kinds.json` |
@@ -220,6 +220,15 @@ without notice.
 
 Releases own the track list. Read releases first, then their tracks.
 
+The samples in this guide are JavaScript modules for a browser or Node 22 and later, and use
+[nostr-tools](https://github.com/nbd-wtf/nostr-tools). To run this one, save it as `read.mjs` in
+an empty folder, then:
+
+```sh
+npm install nostr-tools
+node read.mjs
+```
+
 ```js
 import { SimplePool } from "nostr-tools";
 
@@ -227,10 +236,15 @@ const RELAY = "wss://relay.wavlake.com";
 const pool = new SimplePool();
 const tag = (event, name) => event.tags.find((t) => t[0] === name)?.[1];
 
-// Newest releases. Ask for ["t", "album"], then check it yourself:
+// The 20 releases signed last. Ask for ["t", "album"], then check it yourself:
 // a 34139 without it is a listener's playlist.
 const releases = (await pool.querySync([RELAY], { kinds: [34139], "#t": ["album"], limit: 20 }))
   .filter((e) => e.tags.some((t) => t[0] === "t" && t[1] === "album"));
+
+// created_at is when the event was signed, and an edit signs it again, so old music can
+// come first. `released` is the date the music came out: "YYYY-MM-DD", or a year alone.
+const released = (event) => tag(event, "released") ?? "";
+releases.sort((a, b) => released(b).localeCompare(released(a)));
 
 // A coordinate is "<kind>:<pubkey>:<d-tag>". The d-tag may contain colons,
 // so split on the first two colons only.
@@ -265,7 +279,14 @@ async function tracksInOrder(release) {
 
 const [first] = await tracksInOrder(releases[0]);
 console.log(tag(first, "title"), tag(first, "access_mode"), tag(first, "audio"));
+
+// Close the connection when you are done, or a script waits about 20 seconds before it ends.
+// The pool connects again if you use it again.
+pool.close([RELAY]);
 ```
+
+To find the newest music in the whole catalog, read every page of releases (the relay's order is
+`created_at`) and sort them the same way. A release with no `released` tag gave no date.
 
 What a player needs from a track:
 
@@ -373,8 +394,10 @@ async function nip98(url, method, bodyText, secretKey) {
 ```
 
 Send the same `bodyText` you hashed. Re-serializing the JSON after hashing changes the bytes
-and the request is refused. A browser extension signer (NIP-07) works the same way: build the
-same unsigned event and pass it to `window.nostr.signEvent`.
+and the request is refused. A browser extension (NIP-07) or a remote signer (NIP-46) works the
+same way: build the same unsigned event and pass it to the signer's `signEvent`.
+[Sign a listener in](/guides/sign-a-listener-in/) has the code for each,
+and what to tell a listener who already has a Wavlake account.
 
 **No account is needed to listen or to spend.** A key that has never been seen before can
 read its (zero) balance, buy credits and pay for streams. Two things differ for a key with no
@@ -417,7 +440,7 @@ anything you cached.
 | `200`/`206`, `X-Stream-Type: paid` | This play was already paid for | Play. Nothing else to send. |
 | `402`, `errorCode: PAYMENT_REQUIRED` | The listener has to pay first | Pay, then request again (5.1). |
 | `402`, `errorCode: ARTIST_DEPOSIT_REQUIRED` | The release is not published yet. Any track can answer this, free and pay-what-you-want ones too | Treat the track as unavailable. |
-| `404`, `errorCode: CONTENT_NOT_FOUND` | No such track, or its artist took it down | Treat the track as unavailable. |
+| `404`, `errorCode: CONTENT_NOT_FOUND` | No such track, or it is not out: its artist took it down, or it was never published | Treat the track as unavailable. |
 
 Every response that plays the full track carries `X-Stream-Session`, the UUID that identifies this play. If
 you sent a valid UUID in the `X-Stream-Session` request header, it is echoed. If you sent none,
@@ -524,7 +547,7 @@ GET {audio-url}?preview=true
 ```
 
 Serves the start of a paid track, up to 40 seconds, free, to anyone, with no key needed. The
-refusals that apply to the whole track apply to the sample too: a track taken down answers
+refusals that apply to the whole track apply to the sample too: a track that is not out (taken down, or never published) answers
 `404 CONTENT_NOT_FOUND`, and a track whose release is not published answers
 `402 ARTIST_DEPOSIT_REQUIRED`. The value must be
 exactly `true`. Nothing is charged and no play is recorded: do not call `/pay` or `/confirm`
@@ -609,12 +632,12 @@ uses today. `{dtag}` is the track's d-tag.
 | 200, 206 | | Audio |
 | 402 | `PAYMENT_REQUIRED` | Pay first (5.1) |
 | 402 | `ARTIST_DEPOSIT_REQUIRED` | The release is not published. `payment.reason` is `artist_deposit`; there is nothing for a listener to pay |
-| 404 | `CONTENT_NOT_FOUND` | No such track, its file is empty or gone, or its artist took it down (still served to its artist and to listeners who bought it) |
+| 404 | `CONTENT_NOT_FOUND` | No such track, its file is empty or gone, a paid track whose audio is not finished processing, or it is not out: its artist took it down, or it was never published (still served to its artist and to listeners who bought it) |
 | 416 | `RANGE_NOT_SATISFIABLE` | The range starts outside the file (or the sample), is malformed, or names more than one range |
 | 429 | `RATE_LIMITED` | Section 10 |
 | 500 | `INTERNAL_ERROR`, `STORAGE_ERROR` | Retry later, with a growing wait and a limit |
 | 503 | `SERVICE_UNAVAILABLE` | The server could not check the payment. Nothing was served. Retry with the same UUID |
-| 503 | `PROCESSING_FAILED` | On a sample only: the track's sample is not ready yet |
+| 503 | `PROCESSING_FAILED` | On a sample only: the track's sample is not ready yet, or Wavlake does not yet know the track's length |
 
 A signature that does not verify is not an error on this endpoint. The request is handled as
 if it were unsigned.
@@ -641,6 +664,7 @@ Success, `200`:
 | `data.receipt` | A signed kind 9444 [receipt](/protocol/receipts/) for this payment, or `null`. Treat it as optional: it is `null` when receipts are switched off on the server, when the artist has turned public receipts off, and for a listener who already bought the track. A repeated request publishes nothing new. The receipt it returns is usually the same event, with the same id; it can be a different event for the same play when the first receipt went out without the fee split (`fee`, `net`), or when the payer opened a Wavlake account in between. Identify a settlement by the receipt's `leg` tag, not by its id (section 8) |
 | `data.settlement` | Present only when the artist has turned public receipts off: an unsigned record of the play for the payer, `{ "a", "amount", "unit", "settled_at" }` plus `fee_millicents` and `net_millicents` when the split is recorded. `a` is the track's coordinate; `unit` is `cent` |
 | `data.stream_type` | Present only as `"owned"`: the listener bought this track, so nothing was charged and `receipt` is `null`. Request the audio again; it is served as `owned`. Confirm that play (5.4) |
+| `data.ownership` | Present only when the listener's paid plays have just reached the price of the music, so it is now theirs: `{ "item", "became_yours": true }`. `item` is the coordinate of the track, or of its release (`34139:…`) when the whole release became theirs. Tell the listener; from the next play it is served as `owned`. It usually comes with an ordinary payment, and can come with `stream_type: "owned"`. You can ignore it |
 
 | Status | `errorCode` | Meaning and what to do |
 |---|---|---|
@@ -651,7 +675,7 @@ Success, `200`:
 | 402 | `INSUFFICIENT_BALANCE` | Not enough credits. The body repeats the `payment` block and adds `payment.balance_credits` (which can be `0`). Offer a way to add credits. Do not retry in a loop |
 | 402 | `CAP_REACHED` | The listener reached the monthly limit between your GET and this request. Not a failure: request the audio again, signed. It is served as `free_tier` |
 | 402 | `ARTIST_DEPOSIT_REQUIRED` | The release is not published. Nothing was charged |
-| 404 | `NOT_FOUND` | No such track, the track is not a paid one, its artist took it down, or its audio was deleted because its release was never published. Nothing was charged. Do not call `/pay` for free or pay-what-you-want tracks |
+| 404 | `NOT_FOUND` | No such track, the track is not a paid one, it is not out (taken down, or never published), its audio is not finished processing, or its audio was deleted because its release was never published. Nothing was charged. A play already paid for is still answered while a track's audio is not finished. Do not call `/pay` for free or pay-what-you-want tracks |
 | 409 | `CONFLICT` | The UUID was already used for a payment of a different amount |
 | 429 | `RATE_LIMITED` | Section 10. Honor `Retry-After` |
 | 500 | `INTERNAL_ERROR` | The payment may have been taken. Retry **with the same UUID**: a repeat never charges twice and repairs the record |
@@ -676,7 +700,7 @@ Success, `200`: `{ "success": true, "data": { "success": true }, "timestamp": "�
 | 400 | `INVALID_REQUEST` | Missing or unknown `streamType`; a `stream_session_id` that is not a UUID; a `streamType` the server would not have given for this track and listener; a paid play (use `/pay`); a UUID already used for another track |
 | 400 | `MISSING_FIELD` | No `stream_session_id` |
 | 401 | `NOSTR_EVENT_REPLAYED` | The request was signed with an auth event that was already used. Sign a fresh one |
-| 404 | `CONTENT_NOT_FOUND` | No such track, or its artist took it down |
+| 404 | `CONTENT_NOT_FOUND` | No such track, or it is not out: its artist took it down, or it was never published |
 | 429 | `RATE_LIMITED` | Section 10 |
 | 500 | `INTERNAL_ERROR` | Retry with the same UUID |
 | 503 | `SERVICE_UNAVAILABLE` | Retry with the same UUID |
@@ -835,12 +859,15 @@ Errors from the signature check, on endpoints where a signature is required (sec
 | 401 | `NOSTR_SIGN_FAILED` | The signature does not verify |
 | 401 | `NOSTR_EVENT_REPLAYED` | This auth event was already used for a write |
 | 401 | `PUBKEY_NOT_LINKED` | The key belonged to an account and was removed from it |
+| 403 | `ACCOUNT_SUSPENDED` | Wavlake has put the key's account on hold. Every signed request from it is refused until Wavlake lifts the hold, and signing again does not help: stop and tell the person to contact support |
 | 429 | `RATE_LIMITED` | Section 10 |
 | 500 | `INTERNAL_ERROR` | The server could not look up the key's account. Retry with a fresh signature |
 | 503 | `SERVICE_UNAVAILABLE` | The replay check is unavailable. Retry with a fresh signature |
 
 On the audio endpoints (section 6) a signature is optional, so a bad or mis-timed one is not
-refused with these codes: it is handled as no signature.
+refused with these codes: it is handled as no signature. A key whose account is on hold, or
+that is paused (section 10), is still refused there, with `403 ACCOUNT_SUSPENDED` or `429
+RATE_LIMITED`, and never served as if it were signed out.
 
 ## 10. Limits
 
@@ -857,8 +884,14 @@ refused with these codes: it is handled as no signature.
 A limited request is answered `429` with `errorCode: RATE_LIMITED`. The per-key limit on signed
 writes sends `Retry-After: 60`. The audio endpoints' per-address limit sends no `Retry-After`:
 back off for a minute, as the
-[spend contract](/protocol/spend-contract-v1/#3-the-402-challenge) says. These
-numbers are operating values, not part of the contract, and can change without a new contract
+[spend contract](/protocol/spend-contract-v1/#3-the-402-challenge) says.
+
+A key that draws too many failed requests in a few minutes is paused: whatever it signs, from any
+address, is answered `429` with `errorCode: RATE_LIMITED` and a `Retry-After` of an hour (a day
+when it happens again within a day). Stop until that time has passed: every request in between
+is refused. Requests a browser sends do not count toward a pause.
+
+These numbers are operating values, not part of the contract, and can change without a new contract
 version.
 
 **Browsers.** The API allows every origin. It does not use cookies. Request headers allowed
@@ -871,7 +904,7 @@ instead of retrying at once.
 
 ## 11. Publishing music
 
-Music reaches `relay.wavlake.com` only through Wavlake's API: an app signs a track or a release with the artist's key and sends it to `POST https://stream.wavlake.com/api/v1/music/publish`, and a track or release written to the relay directly is refused with a `restricted:` answer. The checks, the answers and the relay's words are in the [Publishing music guide](/guides/publishing-music/). A product listing (kind 30402) also reaches the relay only through Wavlake. Everything else a client writes goes to the relay directly: a playlist, a deletion (kind 5), comments, follows and a channel's NIP-29 events. To take a release down, send a deletion (kind 5) for the release and its tracks to the relay, then call `POST https://stream.wavlake.com/api/v1/releases/unpublish` (NIP-98) with `{"nostr_d_tag": "<release d-tag>"}` so Wavlake stops selling it and serves its audio only to the artist and to people who already bought it; it answers `409 RELEASE_STILL_ON_RELAY` while the relay still holds the release. A release taken down this way can be published again, at no charge.
+Music reaches `relay.wavlake.com` only through Wavlake's API: an app signs a track or a release with the artist's key and sends it to `POST https://stream.wavlake.com/api/v1/music/publish`, and a track or release written to the relay directly is refused with a `restricted:` answer. The checks, the answers and the relay's words are in the [Publishing music guide](/guides/publishing-music/). A product listing (kind 30402) also reaches the relay only through Wavlake. Everything else a client writes goes to the relay directly: a playlist, comments, follows and a channel's NIP-29 events. A deletion (kind 5) that names a track, a release or a channel goes through `POST https://stream.wavlake.com/api/v1/music/delete` (NIP-98, the same key) with `{"event": <the signed deletion>}`; a deletion of anything else goes to the relay directly. To take a release down, send a deletion (kind 5) for the release and its tracks to that call, then call `POST https://stream.wavlake.com/api/v1/releases/unpublish` (NIP-98) with `{"nostr_d_tag": "<release d-tag>"}` so Wavlake stops selling it and serves its audio only to the artist and to people who already bought it; it answers `409 RELEASE_STILL_ON_RELAY` while the relay still holds the release. A release taken down this way can be published again, at no charge.
 
 
 ## 12. Not covered by this guide
@@ -888,6 +921,8 @@ These work through Wavlake's own apps today. Opening them to other apps is the g
   and 6.
 
 Starting or managing the monthly plan happens in Wavlake's app, on wavlake.com (section 7).
+
+There is no published SDK yet. The samples here use `nostr-tools` and `fetch`.
 
 Wavlake's embedded player and the audio Wavlake serves to RSS music apps each have their own
 address and their own rules, and neither takes a listener's key.
@@ -918,6 +953,9 @@ address and their own rules, and neither takes a listener's key.
 
 ## 14. Telling Wavlake something is wrong
 
+To reach a person, write to [support@wavlake.com](mailto:support@wavlake.com). An app or an agent
+can send a report instead:
+
 `POST https://stream.wavlake.com/api/v1/feedback` takes a structured report with no signature,
 16 KiB at most:
 
@@ -940,8 +978,8 @@ It answers `202` with the usual envelope (section 9), whose `data` is
 
 Each job below is ready to send. Placeholders such as `<artist-pubkey>` are 64-character
 lowercase hex keys, `<channel-id>` is 32 lowercase hex characters, and d-tags are as they
-appear in the events. Send each filter to `wss://relay.wavlake.com` in a NIP-01 `REQ`. The
-code reuses `pool`, `tag`, `parseCoordinate` and `tracksInOrder` from section 3 and `nip98`
+appear in the events. Send each filter to `wss://relay.wavlake.com` in a NIP-01 `REQ`; only the
+searches in 15.12 go to `wss://search.wavlake.com`. The code reuses `pool`, `tag`, `parseCoordinate` and `tracksInOrder` from section 3 and `nip98`
 from section 4.
 
 ### 15.1 Find a channel and its owner
@@ -1158,6 +1196,44 @@ song, read from its tip receipts (section 15.9).
 well as paid plays: read each receipt's `stream_type` before counting it, and count one
 settlement per `leg` tag (section 8). The tags are in [settlement receipts](/protocol/receipts/).
 
+### 15.12 Search
+
+Send a filter with a `search` field (NIP-50) to `wss://search.wavlake.com`. The catalog relay
+refuses a filter that has one, and the search relay refuses a filter that has none. Releases:
+
+```json filter=guide-search-releases
+{ "kinds": [34139], "#t": ["album"], "search": "<search-words>", "limit": 20 }
+```
+
+Songs:
+
+```json filter=guide-search-songs
+{ "kinds": [36787], "search": "<search-words>", "limit": 20 }
+```
+
+Channels:
+
+```json filter=guide-search-channels
+{ "kinds": [39000], "authors": ["<relay-pubkey>"], "search": "<search-words>", "limit": 20 }
+```
+
+People:
+
+```json filter=guide-search-people
+{ "kinds": [0], "search": "<search-words>", "limit": 20 }
+```
+
+```js
+const SEARCH = "wss://search.wavlake.com";
+const found = await pool.querySync([SEARCH], { kinds: [34139], "#t": ["album"], search: "love", limit: 20 });
+for (const release of found) console.log(tag(release, "artist"), "-", tag(release, "title"));
+pool.close([SEARCH]);
+```
+
+The answer is the signed events, best match first: keep that order. A search is 2 to 100
+characters and answers at most 50 events, with no second page: `since`, `until` and tags only
+leave matches out. A channel with no music out is found by its exact name or address only.
+
 ---
 
 <!-- https://dev.wavlake.com/protocol/music/ -->
@@ -1366,7 +1442,7 @@ A paid track, the second track of the EP: `url` is the free sample, `audio` is t
 | `language` | no | ISO 639-1 code |
 | `video` | no | Music-video URL, `http(s)` only |
 | `i`, `k` | yes on Wavlake | `["i", "podcast:item:guid:<guid>"]` with `["k", "podcast:item:guid"]` (NIP-73): the item GUID of the track in its RSS feed. Comments and likes made in podcast apps name that GUID (NIP-22 `I`), so a reader finds them by querying it; any event can claim a GUID, so it is a join key, not a proof. Exactly one such GUID. Wavlake's publish call requires the pair, keeps the first GUID a track goes out with, and refuses one another live track holds ([Wavlake notes](#which-tracks-are-wavlakes)) |
-| `i`, `k` (ISRC) | no (0..1) | `["i", "isrc:<CODE>"]` with `["k", "isrc"]` (NIP-73): the recording's International Standard Recording Code, beside the podcast item GUID pair. The code is 12 characters, upper case, no separators: two letters, three letters or digits, two digits, five digits (`USABC1234567`). At most one per track, and never on a release or a playlist. A track can carry several `i`/`k` pairs, so a reader finds each type by its own prefix (`podcast:item:guid:`, `isrc:`) and never takes the first `i`. Wavlake's publish call refuses a code not in that form (`MUSIC_ISRC_INVALID`), a second one (`MUSIC_ISRC_DUPLICATE`) and one on a release (`MUSIC_ISRC_ON_RELEASE`) |
+| `i`, `k` (ISRC) | no (0..1) | `["i", "isrc:<CODE>"]` with `["k", "isrc"]`, an identifier in NIP-73's style that NIP-73 does not yet list: the recording's International Standard Recording Code, beside the podcast item GUID pair. The code is 12 characters, upper case, no separators: two letters, three letters or digits, two digits, five digits (`USABC1234567`). The code is upper case as ISO 3901 writes it, and Wavlake's API refuses lower case, so a `#i` filter must ask for it in upper case. At most one per track, and never on a release or a playlist. A track can carry several `i`/`k` pairs, so a reader finds each type by its own prefix (`podcast:item:guid:`, `isrc:`) and never takes the first `i`. Wavlake's publish call refuses a code not in that form (`MUSIC_ISRC_INVALID`), a second one (`MUSIC_ISRC_DUPLICATE`) and one on a release (`MUSIC_ISRC_ON_RELEASE`) |
 | `zap` | no (0..20) | Payment split (NIP-57 Appendix G) |
 | `alt` | yes | NIP-31 description. On a paid track it SHOULD end with a URL where the full song can be played |
 
@@ -1471,7 +1547,7 @@ A track whose release pointer does not resolve, or whose release does not list i
 
 ### Which tracks are Wavlake's
 
-Kind 36787 does not say who hosts the audio, so the kind alone does not mean Wavlake. Wavlake's own apps show **Wavlake-hosted music only**, read from `wss://relay.wavlake.com`. That relay takes a track or a release only from Wavlake's API; this rule is live. An app uploads the audio through Wavlake, signs the release and its tracks with the key that uploaded it, and sends them to `POST https://stream.wavlake.com/api/v1/music/publish` with NIP-98 authentication. The API checks every event before it writes any, then writes the release first and its tracks after it. The request, the checks and the answers are in the [Publishing music guide](/guides/publishing-music/). Deletions (kind 5), playlists (`34139` without `["t", "album"]`), channel events and comments go to the relay directly. A deletion alone does not tell Wavlake: to take a release down, send a kind `5` for the release and its tracks to the relay, then call `POST /api/v1/releases/unpublish` with the body `{"nostr_d_tag": "<release-d-tag>"}`, NIP-98-signed by the release's signer. Until that call, Wavlake still sells the release and serves its audio. The call answers `409` `RELEASE_STILL_ON_RELAY` while the relay still holds the release, and is safe to repeat. After it, the release and its tracks cannot be bought, and their audio answers 404 to everyone but the artist and people who already bought them. A release taken down this way can be published again through the publish call, with no new hosting charge. Other relays are unaffected, and another app's `36787` on another relay is still a valid track under this NIP, though Wavlake's apps do not show it.
+Kind 36787 does not say who hosts the audio, so the kind alone does not mean Wavlake. Wavlake's own apps show **Wavlake-hosted music only**, read from `wss://relay.wavlake.com`. That relay takes a track or a release only from Wavlake's API; this rule is live. An app uploads the audio through Wavlake, signs the release and its tracks with the key that uploaded it, and sends them to `POST https://stream.wavlake.com/api/v1/music/publish` with NIP-98 authentication. The API checks every event before it writes any, then writes the release first and its tracks after it. The request, the checks and the answers are in the [Publishing music guide](/guides/publishing-music/). Playlists (`34139` without `["t", "album"]`), channel events and comments go to the relay directly. A deletion (kind `5`) that names a track, a release or a channel goes through `POST https://stream.wavlake.com/api/v1/music/delete` with the signed deletion as `{"event": …}`, NIP-98-signed by its signer. A deletion alone does not tell Wavlake: to take a release down, send a kind `5` for the release and its tracks through that call, then call `POST /api/v1/releases/unpublish` with the body `{"nostr_d_tag": "<release-d-tag>"}`, NIP-98-signed by the release's signer. Until that call, Wavlake still sells the release and serves its audio. The call answers `409` `RELEASE_STILL_ON_RELAY` while the relay still holds the release, and is safe to repeat. After it, the release and its tracks cannot be bought, and their audio answers 404 to everyone but the artist and people who already bought them. A release taken down this way can be published again through the publish call, with no new hosting charge. Other relays are unaffected, and another app's `36787` on another relay is still a valid track under this NIP, though Wavlake's apps do not show it.
 
 A track or release sent straight to `wss://relay.wavlake.com` gets a NIP-01 OK message with `false` and words that say what to do instead:
 
@@ -1910,13 +1986,14 @@ Other answers to the GET:
 
 | Status | errorCode | Meaning / client action |
 |---|---|---|
-| 404 | `CONTENT_NOT_FOUND` | Unknown d-tag, a track its artist took down (served only to its signer and to accounts that already bought it), or a track whose audio file is gone. `/pay` answers 404 `NOT_FOUND` for an unknown or taken-down track and for audio Wavlake deleted because its release was never published, before anything is charged. A file missing from storage for any other reason is found only by the GET: `/pay` debits, and the GET then answers this 404. |
+| 403 | `ACCOUNT_SUSPENDED` | Wavlake has put the signing key's account on hold. Every request from it is refused until the hold is lifted, so a signature that names it is never served as if signed out. Stop, and tell the person to contact support. |
+| 404 | `CONTENT_NOT_FOUND` | Unknown d-tag, a track that is not out (its artist took it down or has not published it; served only to its signer and to accounts that already bought it), a track whose audio file is gone, or a paywalled track whose audio is not finished processing. The answer does not say which. `/pay` answers 404 `NOT_FOUND` for an unknown track, one that is not out, one whose audio is not finished, and audio Wavlake deleted because its release was never published, before anything is charged. A finished file later missing from storage is found only by the GET: `/pay` debits, and the GET then answers this 404. |
 | 416 | `RANGE_NOT_SATISFIABLE` | The range starts at or past the end of the file, is malformed, or names more than one range. An end past the last byte is not refused: it is read as the last byte, on the full file and the preview (§6) alike. |
-| 429 | `RATE_LIMITED` | Too many requests from this address in a minute. The limit is shared by the file, `/pay` and `/confirm`, and every Range request counts. No `Retry-After` is sent; back off for a minute. Every audio answer carries `X-Correlation-ID`, the reference to quote in a report. |
+| 429 | `RATE_LIMITED` | Too many requests from this address in a minute. The limit is shared by the file, `/pay` and `/confirm`, and every Range request counts. No `Retry-After` is sent; back off for a minute. With `Retry-After`, it is the listener's key that is refused, after too many failed requests: stop until the time it gives has passed. Every audio answer carries `X-Correlation-ID`, the reference to quote in a report. |
 | 500 | `STORAGE_ERROR` | Storage could not be read. Nothing useful was served; retry. (A file that is gone is the `404` above.) |
 | 500 | `INTERNAL_ERROR` | The track could not be looked up. Retry. |
 | 503 | `SERVICE_UNAVAILABLE` | The server could not check a paid session. Nothing is served; retry. |
-| 503 | `PROCESSING_FAILED` | `?preview=true` on a track whose sample is not ready yet; retry later. |
+| 503 | `PROCESSING_FAILED` | `?preview=true` on a track whose sample is not ready yet, or whose length Wavlake does not yet know; retry later. |
 
 **Ranges on the full file.** One byte range, in any of its three forms: `bytes=<start>-<end>`,
 `bytes=<start>-` (to the end) or the suffix `bytes=-<n>` (the last `n` bytes; a suffix longer than
@@ -2031,7 +2108,7 @@ play:
 it is not signed and it is not a receipt. This is an additive field (§2), so the contract stays
 v1; a client that ignores it sees the `null` receipt it already handles.
 
-**The `owned` answer.** When the signing key owns the track (it bought it, §5 "Owners"), `/pay`
+**The `owned` answer.** When the signing key owns the track (§5 "Owners"), `/pay`
 debits nothing and answers 200 with `"stream_type": "owned"` and a null receipt:
 
 ```json
@@ -2046,6 +2123,31 @@ Nothing was charged and no paid stream was recorded. Re-request the audio (it se
 on an ordinary debit; a client that does not know it would treat the answer as a debit and serve,
 which plays correctly and only mislabels the play.
 
+**The `ownership` object.** A listener's paid plays count toward the price of the music, and once
+they reach it the music is the listener's. The `/pay` answer on which that happens carries:
+
+```json
+{
+  "success": true,
+  "data": {
+    "receipt": { "kind": 9444, "...": "..." },
+    "balance_credits": 42,
+    "ownership": { "item": "36787:<artist-pubkey>:<d-tag>", "became_yours": true }
+  }
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `item` | What became the listener's: the track's coordinate, or its release's (`34139:<artist-pubkey>:<d-tag>`) when the whole release did. The d-tag is verbatim and may contain `:`. |
+| `became_yours` | `true`. |
+
+It usually comes with an ordinary debit, that play being the last one paid. It can also come with the
+`owned` answer above, when earlier plays had already reached the price: nothing was charged. From the
+next play the key is an owner (§5). `ownership` is absent on every other play, and on a host that does
+not offer this. It is an additive field (§2): a client that ignores it learns the same from the next
+GET, which serves `owned`.
+
 Other answers (standard envelope, `errorCode` values). Apart from the 500, none of them took a debit
 on this request:
 
@@ -2059,9 +2161,10 @@ on this request:
 | 400 | `UNSUPPORTED_CONTRACT_VERSION` | §2. |
 | 401 | `AUTH_REQUIRED` | Missing or invalid NIP-98 event, including one with no `payload` tag or one whose `created_at` is more than 60 seconds from the server's clock (the table above). |
 | 401 | `NOSTR_EVENT_REPLAYED` | This NIP-98 event was already used. Sign a new one and retry with the same `stream_session_id`. |
-| 404 | `NOT_FOUND` | Unknown d-tag, track is not paywalled (free/honor tracks have nothing to debit — clients should not call `/pay` for them), taken down, or its audio was deleted because its release was never published. |
+| 403 | `ACCOUNT_SUSPENDED` | Wavlake has put the signing key's account on hold. Every request from it is refused until the hold is lifted, so a signature that names it is never served as if signed out. Stop, and tell the person to contact support. |
+| 404 | `NOT_FOUND` | Unknown d-tag, track is not paywalled (free/honor tracks have nothing to debit — clients should not call `/pay` for them), not out (taken down, or never published), its audio is not finished processing, or its audio was deleted because its release was never published. A play already paid for is still answered 200 while a track's audio is not finished. |
 | 409 | `CONFLICT` | This `stream_session_id` was already debited for a different amount. Treat it as a failed play. |
-| 429 | `RATE_LIMITED` | Too many signed writes from this key, or requests from this address. Back off for a minute, then retry with the same `stream_session_id`. A `Retry-After` header is sent on the per-key limit (60 seconds), and a browser can read it; the per-address limit sends none. |
+| 429 | `RATE_LIMITED` | Too many signed writes from this key, or requests from this address. Back off for a minute, then retry with the same `stream_session_id`. A `Retry-After` header is sent on the per-key limit (60 seconds), and a browser can read it; the per-address limit sends none. A much longer `Retry-After` (up to a day) means the key drew too many failed requests: stop until it has passed. |
 | 500 | `INTERNAL_ERROR` | The debit may have been taken but the play was not registered. **Retry with the same `stream_session_id`**: the retry completes the play and never charges again. |
 | 503 | `SERVICE_UNAVAILABLE` | Ledger or security check unavailable. **Fail-closed**: no debit occurred, no bytes will serve; retry with backoff and the same `stream_session_id`. |
 
@@ -2150,14 +2253,14 @@ Grace is given only while the subscriber's balance covers the price, and it is d
 request. When the 30 s debit answers 402 `INSUFFICIENT_BALANCE`, expect the pay-as-you-go 402 flow
 (§3) on later requests until the balance covers the price again.
 
-**Owners.** A GET from an identified listener whose key holds an active purchase of the track
-serves the full file immediately — no 402, no debit, no grace — with `X-Stream-Type: owned` and
+**Owners.** A GET from an identified listener whose key owns the track, by buying it or by paid
+plays that reached its price (§4 `ownership`), serves the full file immediately — no 402, no debit, no grace — with `X-Stream-Type: owned` and
 `X-Stream-Session: <the presented UUID, else a server-issued one>`. It is checked after the
 monthly-cap grant and before subscriber grace, so an owner who subscribes is never charged at the
 30 s mark. An anonymous GET never reaches it, and a refunded purchase falls through to the ordinary
 flow (§3). The play is recorded at **30 seconds heard** by `POST /api/v1/audio/{dtag}/confirm` with
 `streamType: "owned"` and the session, **signed with NIP-98** — the server accepts `owned` only from
-a key that holds the purchase. An owner's play is a real play with no money in it: no debit, no
+a key that owns the track. An owner's play is a real play with no money in it: no debit, no
 royalty, no receipt.
 
 **The track's own signer** is served its own track free on a signed GET, with
@@ -2722,15 +2825,35 @@ What this relay does differently, each covered below:
 | Read | `39000`, `39001`, `39002`, `39003` | the relay | The relay rewrites them after each accepted change. Readers take the newest per id, and trust only the relay's `self` key. |
 | Owner | the `39001` `p` whose roles include `owner` | the relay | Never "whoever signed the `9007`": ownership can move (see [handing a channel over](#handing-a-channel-over)). |
 
-Under this profile the owner manages a channel. A channel can also have a team: NIP-29's `admin` (a **Manager** in Wavlake's apps) and `moderator` (a **Moderator**), each acting with their own key. Team rights are a relay setting that is **not switched on on this relay yet**: until it is, the relay accepts a `9000` naming `admin` or `moderator` and gives the role no rights. The relay's roles:
+Under this profile the owner manages a channel. A channel can also have a team: NIP-29's `admin` (a **Manager** in Wavlake's apps) and `moderator` (a **Moderator**), each acting with their own key. Team rights are a relay setting, switched on on this relay; a relay with it off accepts a `9000` naming `admin` or `moderator` and gives the role no rights. The relay's roles:
 
 | Role | What it means on this relay |
 |---|---|
 | `owner` | The person who created the channel, or took it over. Exactly one. Manages the channel, publishes and posts, and gives or removes any role. |
 | `publisher` | The key whose content the relay accepts in the channel; the signer of each release is the one paid for it. A channel has one publisher, its owner: the relay gives the role to the owner and refuses an owner's `9000` granting it to any other key, unless that `9000` also offers `owner` (a hand-over). |
-| `admin` (Manager) | With team rights on: posts (`11`), sets the featured song (`9010`), hides anything the owner did not sign (`9005`), blocks a plain member (`9001`) and lets a blocked key back (`9000` naming `member`), and adds a moderator or takes the role back (`9000` naming `moderator`, or `member`). Never grants or removes `admin`, `publisher` or `owner`, never changes the roles of a key holding any role beyond `member` or `moderator`, never blocks a role holder, never edits the description (`9002`), never deletes the channel, never publishes music. Without team rights: no rights. |
+| `admin` (Manager) | With team rights on: posts (`11`), sets the featured song (`9010`), hides anything the owner did not sign (`9005`), blocks a plain member (`9001`) and lets a blocked key back (`9000` naming `member`), adds a moderator or takes the role back (`9000` naming `moderator`, or `member`), edits the description (`9002`) as long as its `slug`, identity `p`, `relay` and the `catalog` tag's relay hint stay as they are (`show_earnings` and `closed` may change), and changes the catalog with a [catalog set](#the-catalog-set) of their own: its order, and which releases it lists. Never grants or removes `admin`, `publisher` or `owner`, never changes the roles of a key holding any role beyond `member` or `moderator`, never blocks a role holder, never deletes the channel, never publishes music. Without team rights: no rights. |
 | `moderator` (Moderator) | With team rights on: hides comments (`9005`), blocks a plain member (`9001`) and lets a blocked key back (`9000` naming `member`), unless the owner blocked it. Nothing else. Without team rights: no rights. |
 | `member` | Anyone who joined. May comment. |
+
+**Permissions per person.** A second relay setting lets the owner choose what each person may do. It is **not on this relay yet**: this relay does not carry it, and until it does it refuses a `9000` naming any role outside the list above (`invalid: unknown role`). A permission is one more role name in the same `9000`, for example `["p", "<pubkey>", "updates", "shows"]`, and a person may do everything their roles give between them: no role takes anything away. `admin` and `moderator` keep the meanings above, so a Manager without one of them is written without `admin`, as the list of what is left.
+
+| Role | What it gives | Who enforces it | In `admin` |
+|---|---|---|---|
+| `updates` | Posts (`11`) | the relay | yes |
+| `shows` | Tour dates (`31922` with the channel's `h`) and the featured song (`9010`) | the relay | yes |
+| `moderate-all` | Everything `moderator` gives, hides of anything the owner did not sign, and letting back a key the owner blocked | the relay | yes |
+| `details` | The description (`9002`), within the limits an `admin` has | the relay | yes |
+| `catalog` | A [catalog set](#the-catalog-set) of their own | the relay | yes |
+| `live` | Going live on the channel | Wavlake's API | yes |
+| `merch` | Answering the channel's merch requests | Wavlake's API | yes |
+| `assign-moderators` | Adding and removing a `moderator`, for someone who holds `moderator` too | the relay | yes |
+| `music` | Preparing music for the owner to approve. The relay still refuses content the owner did not sign | Wavlake's API | no |
+| `earnings` | Seeing this channel's earnings | Wavlake's API | no |
+| `cash-out-requests` | Asking the owner to approve a cash-out | Wavlake's API | no |
+| `store` | Showing or hiding the owner's store products on the channel | Wavlake's API | no |
+| `team` | Giving, changing and taking back permissions, within the limits below | the relay | no |
+
+Nobody but the owner gives a permission they do not hold, changes someone who holds one they lack, or changes their own. Only the owner gives `team`, `earnings` or `cash-out-requests`, or changes someone who has one. A hand-over ends `music`, `earnings`, `cash-out-requests`, `store` and `team` for everyone; the rest stay.
 
 A team member's own `9022` (leaving) ends their role, as for any member; to take someone off the team without blocking them, the owner sends a `9000` naming them `member`.
 
@@ -2749,9 +2872,9 @@ The owner writes these in a `9002` and the relay copies them into the `39000`, b
 | `name` | yes | Exactly one, not blank, at most 200 bytes. | The channel's display name. |
 | `slug` | yes | Exactly one, matching `^[a-z0-9]([a-z0-9_-]{0,38}[a-z0-9])?$` (1 to 40 characters). | The channel's web address name, as in `https://wavlake.com/<slug>`. The relay accepts any slug of that shape; it does not check that it is unique (see [Wavlake's own apps](#wavlakes-own-apps)). A slug equal to the channel's id means it has no web address of its own. |
 | `catalog` | written by the relay | `["catalog", "30004:<owner-pubkey>:<id>", "<relay-hint>"]` | The owner's [catalog set](#the-catalog-set). The relay builds the coordinate from the current owner and the id, never from the event; it keeps only the relay hint the `9002`'s own `catalog` tag gave. The hint slot is always present, empty when unknown. |
-| `supported_kinds` | written by the relay | `11`, `1111`, `36787`, `34139`, `54`, `10154`, `30311` | The kinds the relay judges inside a channel. A kind listed here is not a promise that Wavlake uses it: podcasts (`54`, `10154`) are proposed, and live streams (`30311`) are built but not switched on in Wavlake's apps. Group chat (kind `9`) is left out on purpose. |
+| `supported_kinds` | written by the relay | `11`, `1111`, `36787`, `34139`, `54`, `10154`, `30311` | The kinds the relay judges inside a channel. A kind listed here is not a promise that Wavlake uses it: podcasts (`54`, `10154`) are proposed. Live streams (`30311`) are live, with hosts by invitation. Group chat (kind `9`) is left out on purpose. |
 | `closed` | written by the relay | `["closed"]`, no value. | Present, as the last tag, while the channel is closed to new joins. |
-| `picture`, `banner` | no | An image URL. | NIP-29's picture, and a wide header image. |
+| `picture`, `banner` | no | An image URL. | NIP-29's picture, and a wide header image. A channel with no `picture` shows its owner's profile picture in Wavlake's apps, and its initials when the owner has none. |
 | `about` | no | Text, at most 1000 bytes. | NIP-29's description. |
 | `show_earnings` | no | `"true"` or `"false"`. | Earnings figures show only on an explicit `"true"`. Wavlake publishes play receipts for the channel's music unless it is an explicit `"false"`, so keep an absent tag absent when you edit. |
 | `website` | no | One URL. Wavlake writes `https://` only. | The main website. |
@@ -2808,6 +2931,8 @@ Wavlake's apps write at most 300 entries. Read it by its coordinate:
 
 and then each listed release by its address, in batches. Example: [a catalog set](/protocol/examples/channels/catalog-set.json).
 
+With team rights on, an `admin` (a Manager) changes the catalog too: they sign a `30004` of their own at the same `d`. Read the sets at the channel's id from every author, `{"kinds": [30004], "#d": ["<channel-id>"]}`, and take an `admin`'s set over the owner's only when it is newer, its signer held `admin` when it was signed, judged by the chain in the relay's order (see [joining, following and leaving](#joining-following-and-leaving)), **and** the newest `39001` still names its signer `admin`. A set's `created_at` is the signer's claim and can be backdated to a time they held the role, so the second check is what stops a removed `admin`'s set from counting; a reader then falls back to the newest set that still qualifies, else the owner's. The set taken is taken whole: an `admin` reorders, adds and removes any release, the owner's own included. A release taken off stays published and its plays still pay its signer; it only stops showing in the channel. Another signer's release still shows only while it offers itself to the channel (see cross-listing below), whoever's set lists it. Wavlake's apps carry the newest such set into the owner's set the next time the owner's set is signed, so a reader that follows only the `39000`'s `catalog` coordinate catches up then.
+
 For any client on any relay, **the set is the authority** for what is in the catalog. This relay also indexes `#h`, and a channel's own releases on it carry its `h`:
 
 ```json filter=channel-releases-by-h
@@ -2826,9 +2951,9 @@ Content in a channel carries exactly one `["h", "<channel-id>"]`. No `h` means t
 - a track's `h` must equal its release's `h`, when the release it points at is stored on this relay;
 - an `h` with an empty value, or two `h` tags, is refused on that content;
 - a post (`11`) or comment (`1111`) is judged only when it carries an `h` with a value; without one, or with only an empty `["h", ""]`, it is ordinary Nostr traffic and names no channel;
-- a live event (`30311`) with an `h` is accepted only from the channel's owner or from Wavlake's live service key, and is refused otherwise with `restricted: only the channel's owner or the live service may stream here`. Wavlake's API runs live streams only for artists it invites, and live streams in Wavlake's apps are built but not switched on.
+- a live event (`30311`) with an `h` is accepted only from the channel's owner or from Wavlake's live service key, and is refused otherwise with `restricted: only the channel's owner or the live service may stream here`. Wavlake runs live streams only for hosts it invites, and its apps show them.
 
-Every release published from Wavlake's own apps carries its channel's `h`. A release another app publishes through Wavlake's API may carry none, and so may music published before that rule, so read `h` as optional on any release. A tour date (`31922`) on a channel page carries the channel's `h` too; the relay does not judge it.
+Every release published from Wavlake's own apps carries its channel's `h`. A release another app publishes through Wavlake's API may carry none, and so may music published before that rule, so read `h` as optional on any release. A tour date (`31922`) on a channel page carries the channel's `h` too; the relay does not judge it until permissions per person are on, and then takes one only from the owner or someone who holds `shows`.
 
 ## Joining, following and leaving
 
@@ -2855,7 +2980,7 @@ Apply them in the relay's own order: by `created_at`; at an equal `created_at`, 
 
 - a `9007` makes its signer `owner` and `publisher`;
 - an owner's `9000` puts a person in the roles it names, and clears a block, except that a `9000` granting `owner` to someone else is only an offer (see [handing a channel over](#handing-a-channel-over)), and one granting `publisher` to anyone but an owner is refused unless it also offers `owner`;
-- an owner's `9002` replaces the description, and a `9002` from the person holding an offer, dated after it, completes the hand-over;
+- an owner's `9002` replaces the description, and a `9002` from the person holding an offer, dated after it, completes the hand-over; with team rights on, so does an `admin`'s whose `slug`, identity `p`, `relay` and `catalog` relay hint equal the description's at that point;
 - an owner's `9001` naming someone else removes and blocks them; a person's own `9001` or `9022` is a leave;
 - with team rights on, an `admin`'s `9000` naming `moderator` (or `member` for a moderator, or for a blocked key), a `moderator`'s `9000` naming `member` for a key a team member blocked (never one the owner blocked), and an `admin`'s or `moderator`'s `9001` naming a plain member, each count as the owner's would; the role is judged at that point in the chain, so a removed team member's earlier actions stay;
 - a `9021` makes its signer a `member`;
@@ -2882,7 +3007,7 @@ Show a comment only if its author is a member, its root is one of the channel's 
 
 A comment can also be rooted at the channel itself, with `A` = `39000:<relay-pubkey>:<id>`, `K` = `39000` and `P` = the owner. The relay accepts these from members; Wavlake's apps do not write or show them.
 
-**Likes** are NIP-25 kind `7` events with `content` `+`, naming the post or comment with `e`, `p` and `k` ([example](/protocol/examples/channels/like-on-post.json)). They carry no `h`, and the relay does not judge them. Other reactions use the same shape with other `content`. Taking a like back is a NIP-09 deletion of it.
+**Likes** are NIP-25 kind `7` events with `content` `+`, naming the post or comment with `e`, `p` and `k` ([example](/protocol/examples/channels/like-on-post.json)). A like of a post a team member wrote also names the channel's owner, in a `p` before the author's, which stays last. They carry no `h`, and the relay does not judge them. Other reactions use the same shape with other `content`. Taking a like back is a NIP-09 deletion of it.
 
 ```json filter=likes-on-channel-items
 {"kinds": [7], "#e": ["<post-or-comment-id>"]}
@@ -2979,7 +3104,7 @@ The refusals a channel client meets, word for word:
 | `restricted: a channel has one publisher, its owner` | A `9000` granting `publisher` to a key that is not the owner. |
 | `invalid: put-user needs a p tag` | A `9000` with no `p`. |
 | `invalid: put-user p tag must be a 64-char hex pubkey` | A `9000` whose `p` is not 64 lowercase hex characters. |
-| `invalid: unknown role "x" (supported: owner, admin, moderator, publisher, member)` | A `9000` with a role outside the vocabulary. |
+| `invalid: unknown role "x" (supported: owner, admin, moderator, publisher, member, …)` | A `9000` with a role outside the vocabulary. |
 | `restricted: only an owner can remove users` | A `9001` naming someone else, from someone who is not the owner. |
 | `invalid: remove-user needs a p tag` | A `9001` with no `p`. |
 | `invalid: remove-user p tag must be a 64-char hex pubkey` | A `9001` whose `p` is not 64 lowercase hex characters. |
@@ -2993,7 +3118,8 @@ The refusals a channel client meets, word for word:
 | `restricted: only an owner can change an owner or admin` | An `admin`'s `9000` naming the owner or another admin. |
 | `restricted: only an owner, an admin or a moderator can remove users` | With team rights on: a `9001` naming someone else, from someone with no role. |
 | `restricted: an admin or moderator can remove only a plain member` | With team rights on: a team member's `9001` naming a role holder or the owner. |
-| `restricted: only an owner can edit channel metadata` | With team rights on, also an `admin`'s `9002`. |
+| `restricted: only an owner or an admin can edit channel metadata` | With team rights on: a `9002` from a `moderator` or someone with no role. |
+| `restricted: only an owner can change a channel's slug, identity key (p), relay or catalog` | With team rights on: an `admin`'s `9002` whose `slug`, identity `p`, `relay` or `catalog` relay hint differs from the current description. |
 | `restricted: only an owner or an admin can change the featured song` | With team rights on: a `9010` from a `moderator` or someone with no role. |
 | `restricted: only an owner, an admin or a moderator can hide events in this channel` | With team rights on: a `9005` from someone with no role. |
 | `restricted: an admin or moderator cannot hide what the owner posted` | With team rights on: a team member's `9005` naming an event the owner signed. |
@@ -3001,6 +3127,22 @@ The refusals a channel client meets, word for word:
 | `restricted: an admin's or moderator's hide must name events this relay holds` | With team rights on: a team member's `9005` with no `e`, or naming an id the relay does not hold. |
 | `error: relay could not check what this hide names, please retry` | With team rights on: the relay could not read what a team member's `9005` names. Worth retrying. |
 | `restricted: only the owner or an admin can post here` | With team rights on: a post (`11`) with an `h`, from anyone but the owner or an `admin`. |
+| `restricted: posting updates in this channel needs the updates permission` | With permissions per person on: a post (`11`) with an `h` from someone without `updates`. |
+| `restricted: this channel's tour dates and featured song need the shows permission` | With permissions per person on: a `31922` with an `h`, or a `9010`, from someone without `shows`. |
+| `restricted: ordering this channel's music needs the catalog permission` | With permissions per person on: a `30004` whose `d` is a channel's id, from someone without `catalog`. |
+| `restricted: editing this channel's details needs the details permission` | With permissions per person on: a `9002` from someone without `details`. |
+| `restricted: hiding events in this channel needs the moderator permission` | With permissions per person on: a `9005` from someone without `moderator`. |
+| `restricted: hiding more than comments needs the moderate-all permission` | With permissions per person on: a `9005` naming anything but a comment, from someone without `moderate-all`. |
+| `restricted: only an owner can hide what the owner posted` | With permissions per person on: a team member's `9005` naming an event the owner signed. |
+| `restricted: removing users from this channel needs the moderator permission` | With permissions per person on: a `9001` naming someone else, from someone without `moderator`. |
+| `restricted: a team member can remove only a plain member` | With permissions per person on: a team member's `9001` naming a role holder or the owner. |
+| `restricted: giving or taking back permissions needs the owner, the team permission or, for a moderator, the assign-moderators permission` | With permissions per person on: a `9000` from someone with neither, or one that reaches past `moderator` from someone with only `assign-moderators`. |
+| `restricted: you can give or change only permissions you hold yourself` | With permissions per person on: a `9000` giving a permission the signer lacks, or naming someone who holds one. |
+| `restricted: only an owner gives, changes or takes back the team, earnings and cash-out-requests permissions` | With permissions per person on: anyone else's `9000` that gives one of the three, or names someone who holds one. |
+| `restricted: nobody changes their own permissions` | With permissions per person on: a team member's `9000` naming themselves. |
+| `restricted: a team member cannot add a plain member` | With permissions per person on: a team member's `9000` naming `member` for someone with no permissions who is not blocked. |
+| `restricted: letting a removed member back in needs the moderator permission` | With permissions per person on: a `9000` naming a blocked key, from someone without `moderator`. |
+| `restricted: letting back someone the owner removed needs the moderate-all permission` | With permissions per person on: the same for a key the owner blocked, from someone without `moderate-all`. |
 | `restricted: only an owner can delete a channel` | A `9008` from someone who is not the owner. |
 | `restricted: the last owner cannot give up ownership` | An owner's `9000` taking `owner` away from themselves. |
 | `restricted: the last owner cannot be removed` | A `9001` naming the only owner. |
@@ -3037,9 +3179,9 @@ This part is not protocol: it is what Wavlake's apps do, so an outside client ca
 
 - **Making a channel.** Wavlake's app picks a random id itself, sends the `9007`, then a `9002` with the name, the slug and a `catalog` tag with an empty relay hint, waits for the relay's `39000`, and adds the channel to the owner's `10009`. The page's other details are later `9002`s.
 - **Web addresses.** `https://wavlake.com/<slug>` points at the channel whose slug Wavlake's API saved for it; the relay does not check that slugs are unique. The owner asks for an address with `POST /api/v1/communities` (NIP-98, from a key linked to a Wavlake account), and `GET /api/v1/communities/availability` says whether a slug is free. The API proves ownership by reading the channel's `39000` and `39001` off the relay, so publish the `9002` with the new slug first. Every channel also has the permanent link `https://wavlake.com/c/id/<id>`.
-- **The catalog set.** Wavlake's app signs the set again after each change to the owner's releases in the channel, from the owner's own releases with the channel's `h`, in the order the owner chose. Approving another artist's cross-listing adds that release to the set, and removing it takes it out. Its channel page shows the set's releases in the set's order, then any of the owner's releases with the channel's `h` that the set does not list yet, newest first.
+- **The catalog set.** Wavlake's app signs the set again after each change to the owner's releases in the channel, from the owner's own releases with the channel's `h`, in the order the owner chose. Approving another artist's cross-listing adds that release to the set, and removing it takes it out. Its channel page shows the set's releases in the set's order, then any of the owner's releases with the channel's `h` that the set does not list yet, newest first. With team rights on, a release with the channel's `h` that was signed before the set and that the set does not list was taken off: the page leaves it out, and the app's next signing of the set keeps it out until someone puts it back. Re-signing such a release (an edit) makes it newer than the set, so it shows again. After a hand-over, the web app's channel page and Feed, the SDK's channel catalog, the MCP server and the channel's RSS feed also show the releases a previous owner signed that still carry the channel's `h`. The previous owners are read from the `9000`s granting `owner`, back to the key that signed the `9007`: a `9000` from anyone else names nobody, and one the relay signed ends the walk. The new owner signs the previous owner's set again as they accept, and with team rights on a previous owner's release that a set signed since the hand-over does not list stays off the page, re-signed or not.
 - **Comments.** Wavlake's apps show only comments rooted at the channel's posts, from members, not hidden by the owner; they apply the owner's `9005`s. Comments on the channel itself are not shown.
-- **A channel's team** (built behind a setting that is off in Wavlake's apps today, like the relay's team rights). With it on, Wavlake's apps read the channel's `9000`, `9001` and `9005` from every key and replay them in order, so a team member's action counts only if they held the role when they signed it: posts from the owner and anyone the owner ever made an `admin`; an `admin`'s hide of anything the owner did not sign; a `moderator`'s hide of comments the owner did not write. Tour dates and the featured song come from the owner and the current `admin`s in the newest `39001`, each person's tour dates kept apart. An update says which of the team posted it only when the owner's `9002` carries `["meta", "show_posted_by", "true"]`; without it, it reads as the channel's.
+- **A channel's team** (behind a setting that is on in Wavlake's apps, like the relay's team rights). With it on, Wavlake's apps read the channel's `9000`, `9001` and `9005` from every key and replay them in order, so a team member's action counts only if they held the role when they signed it: posts from the owner and anyone the owner ever made an `admin`; an `admin`'s hide of anything the owner did not sign; a `moderator`'s hide of comments the owner did not write. Tour dates and the featured song come from the owner and the current `admin`s in the newest `39001`, each person's tour dates kept apart. An update says which of the team posted it only when the owner's `9002` carries `["meta", "show_posted_by", "true"]`; without it, it reads as the channel's.
 - **Receipts.** Wavlake withholds the play receipts of a release's music when the release's channel's newest `39000` says `["show_earnings", "false"]` and the release's signer is that channel's current owner. A receipt Wavlake ties to a key rather than a channel is withheld when any channel that key owns says `"false"`, or when Wavlake cannot read all the channels that name the key.
 - **Every new release is in a channel, and the channel has a web address.** Wavlake's API refuses to record a new release without a channel (`CHANNEL_REQUIRED`). A release's first publish into a channel with no web address of its own, and no account name pointed at it, is refused with `CHANNEL_ADDRESS_REQUIRED`, both by `POST /api/v1/releases` and by `POST /api/v1/music/publish`, and so is the publish call for a release going out again after a take-down; edits of a release already out, and a release Wavlake brought over from its old catalog, are not.
 
@@ -3269,7 +3411,7 @@ An address deletion covers every version up to its own `created_at`, so stamp it
 
 How Wavlake uses profiles, names, follows, tips, the verified check and show dates, and which of them are live.
 
-This page covers what a client can read about a person or a channel on Wavlake beyond their music: profiles and names, follows, tips, the verified check, show dates and what a person is playing. All of these are live, including Wavlake's own tip button and tips that name a track or a comment; the live-stream features are built but not switched on in Wavlake's apps.
+This page covers what a client can read about a person or a channel on Wavlake beyond their music: profiles and names, follows, tips, the verified check, show dates, what a person is playing and live streams. All of these are live, including Wavlake's own tip button and tips that name a track or a comment. Wavlake runs live streams only for hosts it invites; anyone signed in can chat and report a chat message.
 
 ## At a glance
 
@@ -3282,7 +3424,7 @@ This page covers what a client can read about a person or a channel on Wavlake b
 | 30009 | Verified check: one badge definition per artist (NIP-58) | Wavlake's badge key | `wss://relay.wavlake.com` | live |
 | 8 | Verified check: one award per grant of an artist's name or per staff verification (NIP-58) | Wavlake's badge key | `wss://relay.wavlake.com` | live |
 | 31922 | A channel's show date (NIP-52) | the channel owner | `wss://relay.wavlake.com` | live |
-| 30311, 1311, 31923, 30315 | Live streams, their chat, scheduled streams, a watching status | various | `wss://relay.wavlake.com` | built but not switched on |
+| 30311, 1311, 31923, 30315 | Live streams, their chat, scheduled streams, a watching status | various | `wss://relay.wavlake.com` | live |
 | 30315 | What a person is playing (NIP-38 `music` status), only when they turned it on | the person | `wss://relay.wavlake.com` | live |
 
 HTTP endpoints on this page answer at `https://stream.wavlake.com/api/v1`, or at `https://wavlake.com/.well-known/` for names. Do not call `https://wavlake.com/api/v1/`: that path belongs to Wavlake's older site.
@@ -3327,7 +3469,7 @@ Every example on this site is an unsigned template: it has no `id` or `sig`, so 
 { "kinds": [0], "authors": ["<person-pubkey>"] }
 ```
 
-Take the newest event. A read that failed, timed out or was refused is not "no profile". Wavlake's web app has a page for a person at `https://wavlake.com/profile/` followed by their hex key or `npub`, but it opens only for a visitor who is signed in to Wavlake, so it is not a link to hand to everyone.
+Take the newest event. A read that failed, timed out or was refused is not "no profile". Wavlake's web app has a page for a person at `https://wavlake.com/profile/` followed by their hex key, `npub` or `nprofile` (the form Wavlake's own Share link uses, with the Wavlake relay as its hint), but it opens only for a visitor who is signed in to Wavlake, so it is not a link to hand to everyone.
 
 ### Writing a profile
 
@@ -3335,7 +3477,7 @@ A kind 0 replaces the whole profile, so a write that names only the changed fiel
 
 ## Names
 
-A Wavlake name is a short lowercase handle: 1 to 40 characters from `a-z`, `0-9`, `_` and `-`, starting and ending with a letter or digit. The same string is the person's NIP-05 name, a page address (`https://wavlake.com/` followed by the name) and a Lightning address. Names can be renamed and given up, and a name that is given up can later be taken by someone else.
+A Wavlake name is a short lowercase handle: 1 to 40 characters from `a-z`, `0-9`, `_` and `-`, starting and ending with a letter or digit. The same string is the person's NIP-05 name, a page address (`https://wavlake.com/` followed by the name) and a Lightning address. Names can be renamed and given up, and a name that is given up can later be taken by someone else. A person's page address keeps opening their channel when they rename. Wavlake refuses a new name that starts like one of its own, such as `wavlake`, `staff`, `support` or `admin`, also when it is spelled with separators (`wav-lake`); a channel's new web address meets the same refusal as `409 NAME_RESERVED_PREFIX`.
 
 When a person takes a Wavlake name, Wavlake's apps put `<name>@wavlake.com` in their profile's `nip05`, unless the profile already shows a name from somewhere else; that one stays until the person replaces it.
 
@@ -3503,7 +3645,7 @@ Wavlake's apps show who tipped and, for a song, the note, never how much. That i
 
 ## The verified check (NIP-58)
 
-Wavlake shows a verified check beside the account that holds a well-known artist's name, or that Wavlake staff verified by hand as an artist. It is a standard NIP-58 badge, published on `wss://relay.wavlake.com` only by Wavlake's badge key, `51d3e6b66dd1a872c174cafcbac2536ceaf474832706a03762c4d953609aaf67` (hex). A check means Wavlake confirmed the account is run by that artist or their team; it is not an endorsement.
+Wavlake shows a verified check beside the account that holds a well-known artist's name, or that Wavlake staff verified by hand as an artist. It is a standard NIP-58 badge, published on `wss://relay.wavlake.com` only by Wavlake's badge key, `51d3e6b66dd1a872c174cafcbac2536ceaf474832706a03762c4d953609aaf67` (hex). A check means Wavlake confirmed the account is run by that artist or their team; it is not an endorsement. Wavlake's apps draw it only beside a name that is the verified one (the definition's `name` or one of its `variant` tags), so an account that renames itself loses the check on screen.
 
 - **Definition (kind 30009):** one per artist. `d` is `verified-` followed by a UUID for an artist on Wavlake's reserved list, or `verified-account-` followed by the account's hex key for an artist staff verified by hand; `name` is the artist's name; `description` says what the check means; `alt` is NIP-31 text. Three tags are not always there: `image` (the check image, `1024x1024`); `variant` (Wavlake's own tag, any number), another name of the same artist that the check may also show beside; and `handle` (Wavlake's own tag), the account name a reserved artist's name was released as, which the check no longer uses. See [a definition](/protocol/examples/lists-and-social/verified-badge-definition.json).
 - **Award (kind 8):** one per grant of an artist's name, or per verification staff gave, so an account that holds two artists' names has two awards. Exactly one `a`, naming the definition, and one `p`, the account, each with the relay hint `wss://relay.wavlake.com`. See [an award](/protocol/examples/lists-and-social/verified-badge-award.json).
@@ -3582,7 +3724,9 @@ A person can turn on "Share what you're playing" in their settings. It is off un
 
 ## Live streams, chat and statuses
 
-Wavlake has built live streaming but has not switched it on in its apps: Wavlake's API runs streams only for artists it invites, and Wavlake's apps do not show them. The events it would use are NIP-53 live events (kind 30311) and their chat (kind 1311), NIP-52 time-based calendar events for a scheduled stream (kind 31923), an opt-in NIP-38 status while watching a stream (kind 30315), NIP-51 mute lists and NIP-56 reports for the chat. Do not build on Wavlake's use of them. The watching status, if it is switched on, would use `["d", "music"]`, the NIP-38 music slot, with an `r` tag naming the stream: a client that reads that slot as "now playing" should check `r` before it shows a song.
+Live streaming is on in Wavlake's apps. Wavlake runs streams only for hosts it invites; anyone signed in can chat and report a chat message. A stream is a NIP-53 live event (kind 30311) signed by Wavlake's live service, and its chat is kind 1311. A stream scheduled ahead has a NIP-52 time-based calendar event (kind 31923) signed by its host, and a host who goes live now may post a kind 1 note quoting the stream by its address. People hidden in a chat are a NIP-51 kind mute set (30007): a host's list hides them for everyone in that chat, a viewer's only for that viewer. Reports of chat messages are NIP-56 (1984). A NIP-75 tip goal (9041) made in another app can be attached by the host through `PUT /api/v1/live/streams/{id}/goal`, and the live event then carries it as a `goal` tag; Wavlake's apps neither write nor show one.
+
+A person who turned on sharing what they play also says which stream they watch, with a NIP-38 status (kind 30315) in the `["d", "music"]` slot, an `r` tag naming the stream and an `expiration` ten minutes ahead, renewed while they watch. A client that reads that slot as "now playing" should check `r` before it shows a song.
 
 ## Mistakes clients make
 
@@ -3626,8 +3770,8 @@ What an agent needs first:
 - **Wavlake's keys.** Where this page says an event is signed by one of Wavlake's keys, trust
   it only from that key:
   - the relay key, `5627994f40275d3c603bd7517d7cbb2fc80e5418ee3edb204ee04ca50a3ff4c0`, which
-    is also `self` in the relay's information document: channel metadata (39000 to 39003), the
-    relay's answers to joins and leaves, and its deletions of a deleted channel's metadata;
+    is also `self` in the relay's information document: channel metadata (39000 to 39003) and
+    pins (39005), the relay's answers to joins and leaves, and its deletions of a deleted channel's metadata;
   - the receipt key, `cb430f31576d3c6584e2b8684dbe6235e5f47c7679e0db296915d7b530e127e8`:
     settlement receipts (9444);
   - the badge key, `51d3e6b66dd1a872c174cafcbac2536ceaf474832706a03762c4d953609aaf67`: the
@@ -3788,7 +3932,7 @@ catalog set and NIP-7D updates. The relay's rules for each kind are on
 |---|---|---|---|---|---|
 | 9007 | Create group | live | the channel owner | [Channels](/protocol/channels/#create-edit-read), [NIP-29](https://github.com/nostr-protocol/nips/blob/master/29.md) | `h` = a new channel id. The signer becomes `owner` and `publisher` |
 | 9002 | Edit metadata | live | the channel owner | [Channels](/protocol/channels/#create-edit-read), [NIP-29](https://github.com/nostr-protocol/nips/blob/master/29.md) | `h` and every metadata field. Replaces the whole metadata. Also how a new owner accepts a hand-over |
-| 39000 | Group metadata | live | the relay | [Channels](/protocol/channels/#where-to-read-a-channel), [NIP-29](https://github.com/nostr-protocol/nips/blob/master/29.md) | `d` = the channel id, the owner's latest metadata, `catalog` and `supported_kinds`. Trust 39000 to 39003 only from the relay key (section 1) |
+| 39000 | Group metadata | live | the relay | [Channels](/protocol/channels/#where-to-read-a-channel), [NIP-29](https://github.com/nostr-protocol/nips/blob/master/29.md) | `d` = the channel id, the owner's latest metadata, `catalog` and `supported_kinds`. Trust 39000 to 39005 only from the relay key (section 1) |
 | 39001 | Group admins | live | the relay | [Channels](/protocol/channels/#where-to-read-a-channel), [NIP-29](https://github.com/nostr-protocol/nips/blob/master/29.md) | `p` per privileged key, with its roles. The owner is the `p` with `owner` |
 | 39002 | Group members | live | the relay | [NIP-29](https://github.com/nostr-protocol/nips/blob/master/29.md) | `p` per member |
 | 39003 | Group roles | live | the relay | [NIP-29](https://github.com/nostr-protocol/nips/blob/master/29.md) | `role` tags: `owner`, `admin`, `moderator`, `publisher`, `member`. Their signed descriptions may lag the rules; the [channels page](/protocol/channels/#create-edit-read) gives the rules |
@@ -3810,11 +3954,14 @@ catalog set and NIP-7D updates. The relay's rules for each kind are on
 
 ### 4.3 People, libraries and settings
 
+The live-stream kinds are here too. Wavlake runs live streams only for hosts it invites; anyone
+signed in can chat on a stream or report a chat message.
+
 | Kind | Name | Status | Signed by | Spec | Carries |
 |---|---|---|---|---|---|
 | 0 | Profile | live | the person | [Social](/protocol/social/#profiles-kind-0), [NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md) | Name, picture, bio. `lud16` is where the person's tips go; Wavlake reads it from the person's own signed profile |
 | 3 | Follow list | live | the person | [Social](/protocol/social/#following-people-kind-3), [NIP-02](https://github.com/nostr-protocol/nips/blob/master/02.md) | The people a person follows. Wavlake adds and removes entries and keeps other apps' |
-| 5 | Deletion request | live | the person, the relay, Wavlake | [NIP-09](https://github.com/nostr-protocol/nips/blob/master/09.md) | A person deleting their own events, including tracks and releases (sent straight to the relay; taking a release down on Wavlake also needs `POST /api/v1/releases/unpublish`, see the [Publishing music guide](/guides/publishing-music/)). The relay key deleting a deleted channel's metadata. Wavlake's badge key revoking a verified check (section 1) |
+| 5 | Deletion request | live | the person, the relay, Wavlake | [NIP-09](https://github.com/nostr-protocol/nips/blob/master/09.md) | A person deleting their own events, including tracks and releases (a track, release or channel deletion goes through `POST /api/v1/music/delete`, any other straight to the relay; taking a release down on Wavlake also needs `POST /api/v1/releases/unpublish`, see the [Publishing music guide](/guides/publishing-music/)). The relay key deleting a deleted channel's metadata. Wavlake's badge key revoking a verified check (section 1) |
 | 7 | Reaction | live | the person | [Channels](/protocol/channels/#posts-comments-and-likes), [NIP-25](https://github.com/nostr-protocol/nips/blob/master/25.md) | A like on an update or a comment |
 | 10000 | Mute list | live | the person | [NIP-51](https://github.com/nostr-protocol/nips/blob/master/51.md) | People a person muted. Wavlake reads it to leave them out of notifications |
 | 10002 | Relay list | live | the person | [NIP-65](https://github.com/nostr-protocol/nips/blob/master/65.md) | Read to choose relays. Wavlake does not write it |
@@ -3825,7 +3972,14 @@ catalog set and NIP-7D updates. The relay's rules for each kind are on
 | 24133 | Nostr Connect | live | the person | [NIP-46](https://github.com/nostr-protocol/nips/blob/master/46.md) | Encrypted requests and answers between Wavlake's apps and a person's remote signer, over the relays the connection names. Short-lived: Wavlake's relay carries it and stores nothing |
 | 9734 | Zap request | live | the person | [Social](/protocol/social/#the-tip-request-kind-9734), [NIP-57](https://github.com/nostr-protocol/nips/blob/master/57.md) | Signed for one tip and sent to the payee's address server, never to a relay. Wavlake's apps send tips to people, channels, releases, songs and comments |
 | 9735 | Zap receipt | live | the payee's address server | [Social](/protocol/social/#receipts-kind-9735), [NIP-57](https://github.com/nostr-protocol/nips/blob/master/57.md) | Published after a tip. For an `@wavlake.com` address the server is Wavlake's. Trust a receipt only from the `nostrPubkey` the payee's pay endpoint (LNURL) advertises |
-| 30315 | User status | live | the person | [Social](/protocol/social/#now-playing-kind-30315), [NIP-38](https://github.com/nostr-protocol/nips/blob/master/38.md) | Opt-in, off until a person turns it on in their settings: a `music` status (`d` = `music`) naming the song they are playing, with an `a` tag for the track, an `r` link to it and an `expiration` when the song ends. The same slot names a live stream they watch, when live streaming is switched on |
+| 30315 | User status | live | the person | [Social](/protocol/social/#now-playing-kind-30315), [NIP-38](https://github.com/nostr-protocol/nips/blob/master/38.md) | Opt-in, off until a person turns it on in their settings: a `music` status (`d` = `music`) naming the song they are playing, with an `a` tag for the track, an `r` link to it and an `expiration` when the song ends. The same slot names a live stream they watch, with an `r` link to the stream |
+| 30311 | Live event | live | Wavlake, the channel owner | [Social](/protocol/social/#live-streams-chat-and-statuses), [NIP-53](https://github.com/nostr-protocol/nips/blob/master/53.md) | A live stream, signed by Wavlake's live service. In a channel, carries its `h`. Wavlake runs streams only for hosts it invites |
+| 1311 | Live chat message | live | the person | [Social](/protocol/social/#live-streams-chat-and-statuses), [NIP-53](https://github.com/nostr-protocol/nips/blob/master/53.md) | Chat on a live stream |
+| 1 | Text note | live | the person | [NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md) | A host's note that their live stream started, quoting the stream by its address. Wavlake's apps write no other kind 1 |
+| 31923 | Calendar event (time) | live | the person | [Social](/protocol/social/#live-streams-chat-and-statuses), [NIP-52](https://github.com/nostr-protocol/nips/blob/master/52.md) | A scheduled live stream, signed by its host |
+| 30007 | Kind mute set | live | the person | [NIP-51](https://github.com/nostr-protocol/nips/blob/master/51.md) | People hidden in a live chat. A host's list hides them for everyone in that stream's chat; a viewer's, only for that viewer |
+| 1984 | Report | live | the person | [NIP-56](https://github.com/nostr-protocol/nips/blob/master/56.md) | A report of a message in a live chat, read by the stream's host and moderators |
+| 9041 | Zap goal | live | the person | [NIP-75](https://github.com/nostr-protocol/nips/blob/master/75.md) | A tip goal made in another app. A stream's host can attach one through `PUT /api/v1/live/streams/{id}/goal`, and the live event then carries it as a `goal` tag. Wavlake's apps neither write nor show one |
 | 30402 | Classified listing | live | the person | [NIP-99](https://github.com/nostr-protocol/nips/blob/master/99.md) | A product in an artist's store, in NIP-99's shape. Signed by the artist and written to the relay by Wavlake's API, which holds the price, shipping and stock; the relay refuses one sent directly. The relay also holds older listings other apps sent before it refused them; a Wavlake listing is signed by the artist and its `d` is its product id |
 | 8 | Badge award | live | Wavlake | [Social](/protocol/social/#the-verified-check-nip-58), [NIP-58](https://github.com/nostr-protocol/nips/blob/master/58.md) | The verified check: `a` = the badge definition, `p` = the artist's key. Trust it only from Wavlake's badge key (section 1) |
 | 30009 | Badge definition | live | Wavlake | [Social](/protocol/social/#the-verified-check-nip-58), [NIP-58](https://github.com/nostr-protocol/nips/blob/master/58.md) | One per verified name: `d` (`verified-` and an id), `name`, `description`, `image`, `variant`, `handle`, `alt` (shown only beside a matching name). Signed by Wavlake's badge key (section 1) |
@@ -3837,18 +3991,11 @@ catalog set and NIP-7D updates. The relay's rules for each kind are on
 
 ### 4.4 Built but not switched on
 
-Standard shapes Wavlake's apps can write, behind features that are off in those apps. Listed so that their
-presence under Wavlake users' keys is not a surprise.
+Standard shapes Wavlake's code can write, behind features that are off. Listed so that their
+presence under Wavlake's keys is not a surprise.
 
 | Kind | Name | Status | Signed by | Spec | Carries |
 |---|---|---|---|---|---|
-| 1 | Text note | built but not switched on | the person | [NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md) | An artist's note that a live stream started |
-| 30311 | Live event | built but not switched on | Wavlake, the channel owner | [NIP-53](https://github.com/nostr-protocol/nips/blob/master/53.md) | A live stream, signed by Wavlake's live service. In a channel, carries its `h`. Wavlake's API runs streams only for artists it invites |
-| 1311 | Live chat message | built but not switched on | the person | [NIP-53](https://github.com/nostr-protocol/nips/blob/master/53.md) | Chat on a live stream |
-| 31923 | Calendar event (time) | built but not switched on | the person | [NIP-52](https://github.com/nostr-protocol/nips/blob/master/52.md) | A scheduled live stream |
-| 9041 | Zap goal | built but not switched on | the person | [NIP-75](https://github.com/nostr-protocol/nips/blob/master/75.md) | A tip goal on a live stream |
-| 30007 | Kind mute set | built but not switched on | the person | [NIP-51](https://github.com/nostr-protocol/nips/blob/master/51.md) | People hidden in a live chat |
-| 1984 | Report | built but not switched on | the person | [NIP-56](https://github.com/nostr-protocol/nips/blob/master/56.md) | A report from a live chat |
 | 31990 | Handler information | built but not switched on | Wavlake | [NIP-89](https://github.com/nostr-protocol/nips/blob/master/89.md) | An advertisement of the kinds Wavlake's apps can open. Not published |
 
 ### 4.5 Other media (reserved)
@@ -3880,6 +4027,7 @@ Declared in Wavlake's code. Neither Wavlake's services nor its web app publish o
 | 15 | File message | not used | — | [NIP-17](https://github.com/nostr-protocol/nips/blob/master/17.md) | As 13. Never published bare |
 | 1059 | Gift wrap | not used | — | [NIP-59](https://github.com/nostr-protocol/nips/blob/master/59.md) | As 13 |
 | 10050 | Private message relay list | not used | — | [NIP-17](https://github.com/nostr-protocol/nips/blob/master/17.md) | As 13 |
+| 10008 | Profile badges | not used | — | [NIP-58](https://github.com/nostr-protocol/nips/blob/master/58.md) | The badges a person chose to show, from another app. An artist may add Wavlake's verified check to theirs. Wavlake's relay accepts it, and may delete it once it is 30 days old |
 | 1063 | File metadata | not used | — | [NIP-94](https://github.com/nostr-protocol/nips/blob/master/94.md) | Nothing uses it |
 | 7375 | Cashu proofs | not used | — | [NIP-60](https://github.com/nostr-protocol/nips/blob/master/60.md) | Wavlake has no bearer-token wallet. Credits are a balance Wavlake's server holds |
 | 7376 | Cashu wallet history | not used | — | [NIP-60](https://github.com/nostr-protocol/nips/blob/master/60.md) | As 7375 |
@@ -3989,30 +4137,38 @@ This page lists each standard NIP Wavlake uses, what Wavlake does with it, and w
 | [01](https://github.com/nostr-protocol/nips/blob/master/01.md) | Events, filters and addressable coordinates; kind 0 profiles | A d-tag may contain `:`. Split a coordinate on its first two colons only | live |
 | [02](https://github.com/nostr-protocol/nips/blob/master/02.md) | Kind 3 follow lists | Wavlake adds and removes entries over the newest list it read, keeping other apps' entries | live |
 | [05](https://github.com/nostr-protocol/nips/blob/master/05.md) | Names at `https://wavlake.com/.well-known/nostr.json?name=<name>` | A query with no `name` returns empty `names` and `relays`: the full list is never published. For a person's name, `relays` lists that person's relays, or Wavlake's default relays when they have set none. A channel's name answers with empty `names` | live |
+| [07](https://github.com/nostr-protocol/nips/blob/master/07.md) | Signing in with a browser extension: Wavlake's web app asks `window.nostr` for the key and for signatures. [Sign a listener in](/guides/sign-a-listener-in/) shows another app how | — | live |
 | [09](https://github.com/nostr-protocol/nips/blob/master/09.md) | Deleting tracks, releases, playlists and shows by `a` coordinate and `e` id, with a `k` per kind | The relay honours a deletion only from the target's own signer. The relay key deletes a deleted channel's 39000 to 39003 and its 39005 | live |
 | [11](https://github.com/nostr-protocol/nips/blob/master/11.md) | The relay information document, with `self`, `restricted_writes` and `posting_policy` | `created_at_upper_limit` (900) applies to every event. `created_at_lower_limit` (900) applies only to group events, and to kind 11 and 1111 events with an `h`, which the document cannot say per kind | live |
 | [19](https://github.com/nostr-protocol/nips/blob/master/19.md) | `naddr`, `npub` and `nprofile` in links, for example `https://wavlake.com/<naddr>` | — | live |
 | [22](https://github.com/nostr-protocol/nips/blob/master/22.md) | Kind 1111 comments on tracks and releases (no `h`), and in a channel (with its `h`) on the owner's kind 11 updates | Wavlake's apps do not show comments rooted on the channel itself | live |
+| [24](https://github.com/nostr-protocol/nips/blob/master/24.md) | `t` hashtags on tracks and releases: genres and free-form tags | Written lower case, as the NIP asks, so `Rock` and `rock` are one tag. Ask for them in lower case | live |
 | [25](https://github.com/nostr-protocol/nips/blob/master/25.md) | Kind 7 likes on channel updates and comments | — | live |
 | [29](https://github.com/nostr-protocol/nips/blob/master/29.md) | Channels are plain groups on `wss://relay.wavlake.com`: owner-signed 9007 and 9002, relay-signed 39000 to 39003 (and 39005 once a channel has a featured song), `h` on content, joins and follows (10009) | A 9021 is the admission and the relay's 9000 is a receipt. An owner's 9001 is a lasting block. Only the owner manages a channel and publishes into it: the owner is its one `publisher`, and a 9000 giving `publisher` to any other key is refused unless it also offers `owner` (a hand-over). `admin` and `moderator` carry no powers. 9009 invites and kind 9 chat with an `h` are refused. 39004 is not published; 39005 copies the newest accepted 9010. A 9010 with an `e` tag is refused. A 9005 is a hide clients honour. A 9008 is permanent. Extra 39000 fields, a `catalog` tag and `supported_kinds`. Group events dated more than 15 minutes in the past are refused. No subgroups | live |
+| [30](https://github.com/nostr-protocol/nips/blob/master/30.md) | Custom emoji in comments and reactions: `["emoji", <shortcode>, <url>]` tags are shown in place of `:shortcode:` | Wavlake's apps show them and offer no way to make one. The web client writes the tag only when a reaction joins another person's custom emoji. Only `https` images are shown, at most 20 per comment | live |
 | [31](https://github.com/nostr-protocol/nips/blob/master/31.md) | `alt` on music events | Kept although the NIP is marked unrecommended upstream | live |
+| [36](https://github.com/nostr-protocol/nips/blob/master/36.md) | `content-warning` on comments: a person can mark their comment, with an optional reason, and Wavlake's apps hide a marked comment until the reader opens it | A reason is cut to 200 characters | live |
 | [37](https://github.com/nostr-protocol/nips/blob/master/37.md) | Kind 31234 drafts of tracks and releases | The encrypted payload is Wavlake's draft document, not an unsigned event, and has no `expiration`. Other apps cannot open these drafts, by design | live |
-| [38](https://github.com/nostr-protocol/nips/blob/master/38.md) | Kind 30315 `music` status: an opt-in "now playing" naming the song a person is playing, off until they turn it on | The same slot names a live stream they watch when live streaming is switched on. No listening history | live |
+| [38](https://github.com/nostr-protocol/nips/blob/master/38.md) | Kind 30315 `music` status: an opt-in "now playing" naming the song a person is playing, off until they turn it on | The same slot names a live stream they watch, with an `r` link to the stream: check `r` before showing a song. No listening history | live |
+| [39](https://github.com/nostr-protocol/nips/blob/master/39.md) | `i` tags on a channel for its social links, `["i", "<platform>:<identity>", ""]` | The proof slot is empty: a display link, never a verified identity | live |
+| [40](https://github.com/nostr-protocol/nips/blob/master/40.md) | `expiration` on a person's status (kind 30315), so a status nobody cleared stops showing, and on wallet connect requests | — | live |
 | [44](https://github.com/nostr-protocol/nips/blob/master/44.md) | Encrypting drafts to their author | — | live |
+| [46](https://github.com/nostr-protocol/nips/blob/master/46.md) | Signing in with a remote signer: kind 24133 requests and answers between Wavlake's apps and the signer | The relay carries 24133, a short-lived kind, and stores none | live |
 | [47](https://github.com/nostr-protocol/nips/blob/master/47.md) | Wallet connect: Wavlake's apps pay from a wallet a person connects from another app | Wavlake's apps are the client only; the wallet's own service signs its info, answers and notices | live |
+| [49](https://github.com/nostr-protocol/nips/blob/master/49.md) | Backup files of a person's key, locked with a password: `https://wavlake.com` saves one and signs in with one | Wavlake's file has a comment line above the `ncryptsec1…` text | live |
 | [50](https://github.com/nostr-protocol/nips/blob/master/50.md) | Search at `wss://search.wavlake.com` for people, channels, releases and songs | It answers searches only and accepts no events. Up to 50 results and 4 filters; queries of 2 to 100 characters | live |
 | [51](https://github.com/nostr-protocol/nips/blob/master/51.md) | Kind 30003 music sets, kind 30004 channel catalogs, kind 10009 channel follows, kind 10000 mute lists | Playlists are kind 34139 without `["t", "album"]`, not a NIP-51 kind. A catalog set lists releases, in display order | live |
-| [52](https://github.com/nostr-protocol/nips/blob/master/52.md) | Kind 31922 show dates on a channel; kind 31923 for scheduled live streams | A show carries its channel's `h`. 31923 is built but not switched on | live |
-| [53](https://github.com/nostr-protocol/nips/blob/master/53.md) | Kind 30311 live streams and 1311 chat | In a channel, only its owner or Wavlake's live service key may publish one. Wavlake's API runs streams only for artists it invites, and its apps do not offer live streaming | built but not switched on |
-| [56](https://github.com/nostr-protocol/nips/blob/master/56.md) | Kind 1984 reports from a live chat | — | built but not switched on |
+| [52](https://github.com/nostr-protocol/nips/blob/master/52.md) | Kind 31922 show dates on a channel; kind 31923 for scheduled live streams | A show carries its channel's `h`. A scheduled stream's 31923 is signed by its host | live |
+| [53](https://github.com/nostr-protocol/nips/blob/master/53.md) | Kind 30311 live streams and 1311 chat | In a channel, only its owner or Wavlake's live service key may publish one. Wavlake runs streams only for hosts it invites; anyone signed in can chat | live |
+| [56](https://github.com/nostr-protocol/nips/blob/master/56.md) | Kind 1984 reports from a live chat | Wavlake's apps send reports of chat messages only, read by the stream's host and moderators | live |
 | [57](https://github.com/nostr-protocol/nips/blob/master/57.md) | Tips are zaps to the signer's kind 0 `lud16`. Wavlake's address server publishes the kind 9735 receipt for `@wavlake.com` names. Appendix G `zap` tags on tracks and releases say how money is shared | The `zap` tags are the public copy of Wavlake's own split record and carry no fee share. Trust a receipt only from the `nostrPubkey` the payee's own pay endpoint (LNURL) advertises, `@wavlake.com` addresses included | live |
 | [58](https://github.com/nostr-protocol/nips/blob/master/58.md) | Wavlake's verified check: a kind 30009 definition per verified name and a kind 8 award to the artist's key, revoked by a kind 5 | Trust the check only from Wavlake's badge key, `51d3e6b66dd1a872c174cafcbac2536ceaf474832706a03762c4d953609aaf67`. Wavlake does not publish a person's profile badges list | live |
 | [65](https://github.com/nostr-protocol/nips/blob/master/65.md) | Kind 10002 relay lists are read to choose relays | Wavlake does not write them | live |
 | [70](https://github.com/nostr-protocol/nips/blob/master/70.md) | The relay lists it | With no `AUTH`, every event carrying `["-"]` is refused | live |
 | [72](https://github.com/nostr-protocol/nips/blob/master/72.md) | — | Channels are NIP-29 groups. Wavlake reads no NIP-72 kind | retired |
 | [73](https://github.com/nostr-protocol/nips/blob/master/73.md) | `["i", "podcast:item:guid:<guid>"]` with `["k", "podcast:item:guid"]` on every track; `["i", "podcast:guid:<guid>"]` with `["k", "podcast:guid"]` on every release | Wavlake's publishing API requires the pair and keeps the first GUID an item goes out with | live |
-| [75](https://github.com/nostr-protocol/nips/blob/master/75.md) | Kind 9041 tip goals on a live stream | — | built but not switched on |
-| [77](https://github.com/nostr-protocol/nips/blob/master/77.md) | Set reconciliation on the relay | — | live |
+| [75](https://github.com/nostr-protocol/nips/blob/master/75.md) | A kind 9041 tip goal on a live stream | Wavlake's apps neither write nor show one. A host can attach a goal made in another app through `PUT /api/v1/live/streams/{id}/goal`, and the live event then carries it as a `goal` tag | live |
+| [77](https://github.com/nostr-protocol/nips/blob/master/77.md) | Set reconciliation on the relay | On, but not listed in the relay's `supported_nips`: the information document's `negentropy` field says it is on | live |
 | [78](https://github.com/nostr-protocol/nips/blob/master/78.md) | Kind 30078 settings for Wavlake's own apps | Not content; other apps need not read it | live |
 | [7D](https://github.com/nostr-protocol/nips/blob/master/7D.md) | Kind 11 updates from a channel's owner, with its `h` | A one-line `title` is optional, where the NIP says a thread should carry one | live |
 | [89](https://github.com/nostr-protocol/nips/blob/master/89.md) | A kind 31990 advertisement of the kinds Wavlake's apps open | Not published | built but not switched on |
@@ -4066,9 +4222,9 @@ What the fields mean for a client:
 
 | Field | Value today | What to do with it |
 |---|---|---|
-| `self` | `5627994f40275d3c603bd7517d7cbb2fc80e5418ee3edb204ee04ca50a3ff4c0` | The relay's own key. Trust the channel events kinds 39000 to 39003 only when signed by this key. Read it from the document, do not hard-code it |
+| `self` | `5627994f40275d3c603bd7517d7cbb2fc80e5418ee3edb204ee04ca50a3ff4c0` | The relay's own key. Trust the channel events kinds 39000 to 39005 only when signed by this key. Read it from the document, do not hard-code it |
 | `pubkey` | the operator's contact key | Not the relay's signing key. Never use it to check a channel event |
-| `supported_nips` | 1, 2, 4, 9, 11, 28, 29, 51, 70, 98 | 29 is the channel profile below. 42 is absent: the relay has no `AUTH` |
+| `supported_nips` | 1, 2, 4, 9, 11, 28, 29, 51, 70 | 29 is the channel profile below. 42 is absent: the relay has no `AUTH`. 98 (HTTP auth) is not the relay's and leaves the document at the next relay deploy; until then the live document still lists it |
 | `nip29` | `{"subgroups": false}` | Channels have no parent or child groups |
 | `limitation.restricted_writes` | `true` | Some writes are refused. This page lists which |
 | `limitation.created_at_upper_limit` | 900 | Every event dated more than 15 minutes ahead of the relay's clock is refused. See [Clock window](#clock-window) |
@@ -4076,7 +4232,7 @@ What the fields mean for a client:
 | `limitation.max_limit` | 100 | The most events one filter returns. Page with `until`, as in [Paging](#paging) |
 | `limitation.max_subscriptions` | 20 | Open subscriptions per connection |
 | `limitation.max_message_length` | 131072 | Bytes per message |
-| `negentropy` | 1 | NIP-77 set reconciliation is on |
+| `negentropy` | 1 | NIP-77 set reconciliation is on. 77 is not listed in `supported_nips`; this field is how the document says so |
 | `posting_policy` | `https://dev.wavlake.com/guides/publishing-music/` | How to publish music. The refusal of a direct music write links the same page |
 | `terms_of_service` | `https://wavlake.com/terms` | Wavlake's terms |
 
@@ -4096,9 +4252,9 @@ Wavlake's own keys, in hex. Trust an event that one of these rows describes only
 
 | Key | Signs |
 |---|---|
-| `5627994f40275d3c603bd7517d7cbb2fc80e5418ee3edb204ee04ca50a3ff4c0` | The relay key, `self` in the relay information document: channel metadata (39000 to 39003) and the relay's own management events |
+| `5627994f40275d3c603bd7517d7cbb2fc80e5418ee3edb204ee04ca50a3ff4c0` | The relay key, `self` in the relay information document: channel metadata (39000 to 39003), pins (39005) and the relay's own management events |
 | `cb430f31576d3c6584e2b8684dbe6235e5f47c7679e0db296915d7b530e127e8` | The receipt key: receipts for plays, purchases and distributions (9444) |
-| `51d3e6b66dd1a872c174cafcbac2536ceaf474832706a03762c4d953609aaf67` | The badge key: the verified check (8, 30009) |
+| `51d3e6b66dd1a872c174cafcbac2536ceaf474832706a03762c4d953609aaf67` | The badge key: the verified check (8, 30009) and its removal (5) |
 
 Tip receipts have no single Wavlake key: take each address's key from its pay endpoint.
 
@@ -4106,9 +4262,9 @@ The [kinds reference](/protocol/kinds/#4-every-kind) gives every kind with its s
 
 ## Accepted from anyone
 
-Every event the rules below do not name is accepted from any key, unjudged, except short-lived events (kinds 20000 to 29999): the relay carries only wallet connect (NIP-47, kinds 23194 to 23197) and remote signing (NIP-46, kind 24133) among them and refuses the rest (see [Refused everywhere](#refused-everywhere)). Accepted unjudged are profiles (0), follow lists (3), reactions (7), deletions (5), music lists (30003), playlists (34139 without `["t", "album"]`), channel follows (10009), app data (30078), comments on a track or release (1111 with no `h`), relay lists (10002) and kinds Wavlake does not use. A retired or unknown kind is accepted like any other; that is not support, and Wavlake reads none of them. Accepted is not kept: events of a kind that is not on the [kinds page](/protocol/kinds/#4-every-kind), or that the kinds page marks retired, may be deleted once they are 30 days old.
+Every event the rules below do not name is accepted from any key, unjudged, except short-lived events (kinds 20000 to 29999): the relay carries only wallet connect (NIP-47, kinds 23194 to 23197) and remote signing (NIP-46, kind 24133) among them and refuses the rest (see [Refused everywhere](#refused-everywhere)). Accepted unjudged are profiles (0), follow lists (3), reactions (7), deletions of anything but a track, a release or a channel (5; see below), music lists (30003), playlists (34139 without `["t", "album"]`), channel follows (10009), app data (30078), comments on a track or release (1111 with no `h`), relay lists (10002) and kinds Wavlake does not use. A retired or unknown kind is accepted like any other; that is not support, and Wavlake reads none of them. Accepted is not kept: events of a kind that is not on the [kinds page](/protocol/kinds/#4-every-kind), or that the kinds page marks retired, may be deleted once they are 30 days old.
 
-A deletion (kind 5) takes effect only for events signed by the same key, as NIP-09 says. Deleting a track or release is a kind 5 sent straight to the relay, never through the publishing API. To take a release down on Wavlake, the kind 5 names the release and its tracks, and the app then calls `POST /api/v1/releases/unpublish`: until that call Wavlake still sells the release and serves its audio. The [Publishing music guide](/guides/publishing-music/) gives the steps.
+A deletion (kind 5) takes effect only for events signed by the same key, as NIP-09 says. Deleting a track or release is a kind 5 sent through `POST https://stream.wavlake.com/api/v1/music/delete` (NIP-98, the same key), which writes it to the relay as signed. To take a release down on Wavlake, the kind 5 names the release and its tracks, and the app then calls `POST /api/v1/releases/unpublish`: until that call Wavlake still sells the release and serves its audio. The [Publishing music guide](/guides/publishing-music/) gives the steps.
 
 ```json example=vocabulary/deletion-release-and-tracks
 {
@@ -4138,7 +4294,7 @@ A track (36787) or a release (34139 carrying `["t", "album"]`), new or edited, i
 restricted: music on this relay is published through Wavlake. Upload at wavlake.com, or publish with Wavlake's API: https://dev.wavlake.com/guides/publishing-music/
 ```
 
-This applies to every app's music, not only Wavlake's. An app uploads the audio to Wavlake, has the artist sign the event, and sends it to `POST https://stream.wavlake.com/api/v1/music/publish`, which checks it and writes it here. The request and its answers are in the [Publishing music guide](/guides/publishing-music/). Playlists, deletions, channel events and comments are never judged by this rule.
+This applies to every app's music, not only Wavlake's. An app uploads the audio to Wavlake, has the artist sign the event, and sends it to `POST https://stream.wavlake.com/api/v1/music/publish`, which checks it and writes it here. The request and its answers are in the [Publishing music guide](/guides/publishing-music/). Playlists, channel events and comments are never judged by this rule. A deletion (kind `5`) that names a track, a release or a channel goes through `POST https://stream.wavlake.com/api/v1/music/delete`; a deletion of anything else, a playlist included, comes straight here.
 
 The relay also checks the music the API writes. A track Wavlake hosts must carry an `audio` tag, a `url` tag, `["t", "music"]` and an `a` tag naming its release (`34139:...`), or it is refused with `invalid: kind 36787 requires ...` followed by what is missing. An `audio` or `url` value on a Wavlake host must be a plain `https://` address naming this track's own d-tag, and the track must be signed by the key that owns that audio on Wavlake. The tag rules for tracks and releases are in [Wavlake music events](/protocol/music/#kind-36787-track).
 
@@ -4171,7 +4327,7 @@ Content without an `h` is the signer's own and is not judged by these rules.
 
 **Posts and comments in a channel.** A kind 11 post with an `h` is accepted only from the channel's owner. A kind 1111 comment with an `h` is accepted from the owner or a member, so join (9021) before commenting. Without an `h`, both are ordinary events and are accepted.
 
-**Live streams in a channel.** A kind 30311 with an `h` is accepted only from the channel's owner or from Wavlake's live service key, which signs the streams Wavlake runs. Wavlake runs live streams for invited artists only, and its apps do not show them yet.
+**Live streams in a channel.** A kind 30311 with an `h` is accepted only from the channel's owner or from Wavlake's live service key, which signs the streams Wavlake runs. Wavlake runs live streams only for hosts it invites, and its apps show them; anyone signed in can chat on one.
 
 **Retiring: kind 30445.** The earlier channel definition, kind 30445, is retiring. The relay still accepts one: at an unused id it creates the channel, with its signer as owner, and from the owner of an existing channel it replaces the whole metadata. Do not publish it: create with 9007 and edit with 9002.
 
@@ -4372,7 +4528,7 @@ Wavlake is a music platform on Nostr. Its catalog is open events on its relay, a
 
 - **Publish music**: a release and its tracks, with one signed call. [Publishing music](/guides/publishing-music/).
 - **Pay for a play**: a paid track answers `402` until the listener pays 1 credit. [Spend contract v1](/protocol/spend-contract-v1/).
-- **Listening apps**: everything one needs is documented and open now, from the listener's balance to adding credits by Lightning. [API reference](/api-reference/).
+- **Listening apps**: everything one needs is documented and open now, from the listener's balance to adding credits by Lightning. [Sign a listener in](/guides/sign-a-listener-in/), then [API reference](/api-reference/).
 
 Uploading and hosting, buying music to keep, earnings and payouts work through Wavlake's own apps today; opening them to other apps is the goal.
 
@@ -4432,6 +4588,8 @@ A release lists its tracks in order, one `a` tag each: `36787:<pubkey>:<d-tag>`.
 
 The relay answers at most 100 events for one filter in a request. To read more, ask again with `until` set to the oldest `created_at` you have.
 
+It answers newest first by `created_at`, which is when the event was signed, not when the music came out: an edit moves an old release to the top. For new music, sort by the `released` tag, a date (`YYYY-MM-DD`) or a year alone.
+
 ## Where a coding agent starts
 
 Fetch [/llms.txt](/llms.txt) first. It lists the protocol pages first, then every other page, then the data files. Read [/protocol.md](/protocol.md) next. It says what Wavlake publishes, where to read it and the order to read the other protocol pages in. The event kinds, the ready-to-send queries and the example events are also data: [/protocol/kinds.json](/protocol/kinds.json), [/protocol/filters.json](/protocol/filters.json) and [/protocol/examples.json](/protocol/examples.json).
@@ -4452,6 +4610,10 @@ Fetch [/llms.txt](/llms.txt) first. It lists the protocol pages first, then ever
 - [/pages.json](/pages.json): every page and heading, as data
 - [/quickstart.md](/quickstart.md): any page, with .md on the end
 - [OpenAPI file](https://stream.wavlake.com/api/v1/openapi.json): every API call
+
+## Get help
+
+Questions, or something wrong or missing: write to [support@wavlake.com](mailto:support@wavlake.com). A coding agent can also send a report with one call and no key: [Telling Wavlake something is wrong](/protocol/guide/#14-telling-wavlake-something-is-wrong).
 
 ---
 
@@ -4515,16 +4677,35 @@ A release lists its tracks in order, one `a` tag each: `36787:<pubkey>:<d-tag>`.
 
 The relay answers at most 100 events for one filter in a request. To read more, ask again with `until` set to the oldest `created_at` you have.
 
+It answers newest first by `created_at`, which is when the event was signed, not when the music came out: an edit moves an old release to the top. For new music, sort by the `released` tag, a date (`YYYY-MM-DD`) or a year alone.
+
+## Find a free track
+
+Most tracks are paid, and the newest ones can all be. The relay can't filter on `access_mode`, so read more tracks than you need and keep the ones that say `free`. With `nak`, `jq` and `curl`:
+
+```sh
+echo '{"kinds":[36787],"#t":["music"]}' | nak req --paginate -l 500 wss://relay.wavlake.com | jq -c 'select(.tags | any(. == ["access_mode","free"]))' > free.jsonl
+curl -s -o free-song.mp3 -w '%{http_code} %{content_type}
+' "$(head -n 1 free.jsonl | jq -r '.tags[] | select(.[0] == "audio") | .[1]')"
+```
+
+The first command reads 500 tracks, a page at a time, and keeps the free ones. The second downloads the first of them and prints `200 audio/mpeg`. `access_mode` is a hint: the answer to the audio request decides.
+
 ## Sign a request
 
-Reading the catalog needs no key. Paying for a play, publishing and account calls do: each request carries a NIP-98 event signed by the person's key, in an `Authorization: Nostr <base64>` header. [Build a client on Wavlake](/protocol/guide/#4-signing-requests-nip-98) gives the exact rules.
+Reading the catalog needs no key. Paying for a play, publishing and account calls do: each request carries a NIP-98 event signed by the person's key, in an `Authorization: Nostr <base64>` header. [Build a client on Wavlake](/protocol/guide/#4-signing-requests-nip-98) gives the exact rules, and [Sign a listener in](/guides/sign-a-listener-in/) shows how to reach the key.
 
 ## Where to go next
 
+- [Sign a listener in](/guides/sign-a-listener-in/): with a browser extension, a remote signer or a new key.
 - [Spend contract v1](/protocol/spend-contract-v1/): play a paid track with the listener's own key.
 - [Publishing music](/guides/publishing-music/): publish a release and its tracks with one signed call.
 - [API reference](/api-reference/): every other call, and the OpenAPI file.
 - [Every kind Wavlake uses](/protocol/kinds/), also as data in [/protocol/kinds.json](/protocol/kinds.json).
+
+## Get help
+
+Questions, or something wrong or missing: write to [support@wavlake.com](mailto:support@wavlake.com). A coding agent can also send a report with one call and no key: [Telling Wavlake something is wrong](/protocol/guide/#14-telling-wavlake-something-is-wrong).
 
 ## Read this page as Markdown
 
@@ -4608,7 +4789,7 @@ Every call, with its parameters and answers, is in one OpenAPI 3 file: [https://
 
 ## Signing a request
 
-A protected call takes `Authorization: Nostr <base64 of a signed event>`, as NIP-98 describes: empty `content`, a `u` tag with the full address, a `method` tag, a `payload` tag with the SHA-256 of the body, and a `created_at` within 60 seconds of the server's clock. Sign a new event for every attempt. [Build a client on Wavlake](/protocol/guide/#4-signing-requests-nip-98) has the details.
+A protected call takes `Authorization: Nostr <base64 of a signed event>`, as NIP-98 describes: empty `content`, a `u` tag with the full address, a `method` tag, a `payload` tag with the SHA-256 of the body, and a `created_at` within 60 seconds of the server's clock. Sign a new event for every attempt. [Build a client on Wavlake](/protocol/guide/#4-signing-requests-nip-98) has the details, and [Sign a listener in](/guides/sign-a-listener-in/) covers where the signature comes from.
 
 ## Answers and errors
 
@@ -4618,12 +4799,160 @@ Every JSON answer has the same shape: `{"success": true, "data": …}`, or `{"su
 
 Everything a listening app needs is documented on this site and open to any app now: reading the catalog from the relay, playing, paying for a play, counting a free play, adding credits by Lightning and reading the balance. So is publishing music an artist uploaded on Wavlake. Uploading and hosting audio, buying music to keep, earnings and payouts work through Wavlake's own apps today; opening them to other apps is the goal. The OpenAPI file also lists those calls and others only Wavlake's own apps use, such as payment webhooks and store tools: build against the calls on this page and in the protocol pages.
 
+There is no published SDK yet. The samples on this site use [nostr-tools](https://github.com/nbd-wtf/nostr-tools) and `fetch`.
+
+## Get help
+
+Questions, or something wrong or missing: write to [support@wavlake.com](mailto:support@wavlake.com). A coding agent can also send a report with one call and no key: [Telling Wavlake something is wrong](/protocol/guide/#14-telling-wavlake-something-is-wrong).
+
 ## Read this page as Markdown
 
 Every page has a Markdown twin: the same address with `.md` on the end.
 
 ```sh
 curl https://dev.wavlake.com/api-reference.md
+```
+
+---
+
+<!-- https://dev.wavlake.com/guides/sign-a-listener-in/ -->
+
+# Sign a listener in
+
+How an app gets a listener's key to sign its requests: a browser extension, a remote signer or a new key, and what to tell someone who already has a Wavlake account.
+
+A listener is a Nostr key. Your app signs them in by asking whatever holds that key to sign your requests. Credits, purchases and play history belong to the key, so the same key has the same credits in every app.
+
+| The listener has | Do this |
+| --- | --- |
+| A browser extension that holds their key | [Ask the extension](#browser-extension-nip-07) |
+| A signer app that holds their key | [Connect to it](#remote-signer-nip-46) |
+| A Wavlake account, and signs in there with a passkey | [They put their key in a signer first](#someone-who-already-has-a-wavlake-account) |
+| No key | [Make one](#a-new-key) |
+
+Never ask anyone to paste their secret key (`nsec1…`) into your app. Whoever has it can act as its owner, on Wavlake and in every other Nostr app.
+
+## Sign a request with any signer
+
+Each way below ends in a `signer` with two methods, `getPublicKey()` and `signEvent(event)`. This is all a signed `GET` needs:
+
+```js
+async function signedGet(signer, url) {
+  const event = await signer.signEvent({
+    kind: 27235,
+    created_at: Math.floor(Date.now() / 1000),
+    tags: [["u", url], ["method", "GET"]],
+    content: "",
+  });
+  return fetch(url, { headers: { Authorization: "Nostr " + btoa(JSON.stringify(event)) } });
+}
+
+// The listener is signed in when this answers 200. A key Wavlake has never seen has 0 credits.
+async function readBalance(signer) {
+  const res = await signedGet(signer, "https://stream.wavlake.com/api/v1/listener/balance");
+  if (!res.ok) throw new Error(`Wavlake answered ${res.status}`);
+  return (await res.json()).data.balance_credits;
+}
+```
+
+A `POST` also needs a `payload` tag and a new event for every attempt: use `nip98` from [Signing requests](/protocol/guide/#4-signing-requests-nip-98), with `await signer.signEvent(…)` in place of `finalizeEvent(…, secretKey)`. The signature is good for 60 seconds from `created_at`. If the listener takes longer to approve it, sign again.
+
+## Browser extension (NIP-07)
+
+An extension puts `window.nostr` on the page, sometimes a moment after it loads, so look for it when the listener presses your button:
+
+```js
+async function connectExtension() {
+  if (!window.nostr) throw new Error("No extension found");
+  const pubkey = await window.nostr.getPublicKey(); // the extension asks the listener
+  return { signer: window.nostr, pubkey };
+}
+```
+
+A listener can switch keys in the extension at any time. Compare the `pubkey` of each signed event with the one you connected, and sign them in again when it differs.
+
+## Remote signer (NIP-46)
+
+A remote signer is an app, often on a phone, that keeps the key and answers signing requests over a relay. Either the listener pastes a `bunker://` address from it, or your app shows a QR code for it to scan. With [nostr-tools](https://github.com/nbd-wtf/nostr-tools) (`npm install nostr-tools`):
+
+```js
+import { generateSecretKey, getPublicKey } from "nostr-tools";
+import { BunkerSigner, createNostrConnectURI, parseBunkerInput } from "nostr-tools/nip46";
+
+// Your app's own key for this connection, never the listener's.
+const appKey = generateSecretKey();
+
+// showLink(url): some signers answer with a page where the listener approves.
+async function connectAddress(address, showLink) {
+  const pointer = await parseBunkerInput(address);
+  if (!pointer) throw new Error("Not a remote signer address");
+  const signer = BunkerSigner.fromBunker(appKey, pointer, { onauth: showLink, timeout: 120_000 });
+  await signer.connect();
+  return { signer, pubkey: await signer.getPublicKey() };
+}
+
+async function connectQrCode(relays, showQrCode, showLink) {
+  const uri = createNostrConnectURI({
+    clientPubkey: getPublicKey(appKey),
+    relays,
+    secret: crypto.randomUUID(),
+    perms: ["sign_event:27235"],
+    name: "My player",
+  });
+  showQrCode(uri);
+  const signer = await BunkerSigner.fromURI(appKey, uri, { onauth: showLink, timeout: 120_000 }, 120_000);
+  return { signer, pubkey: await signer.getPublicKey() };
+}
+```
+
+- **Relays.** `wss://relay.wavlake.com` carries these messages and stores none of them. Offer a second relay as well, in case one is down.
+- **Permissions.** Name each kind your app signs, as `sign_event:27235` does. A paid play takes three signatures, so a listener who has to approve each one will give up. The permission also lets your app spend credits without asking, so show what a play costs.
+- **Links.** Open the `showLink` address only when the listener presses it, and only when it starts with `https://`.
+- **Coming back.** Keep `appKey` and `signer.bp`. `BunkerSigner.fromBunker(appKey, bp)` picks the connection up again, with no `connect()`.
+
+## Someone who already has a Wavlake account
+
+Most people sign in to wavlake.com with a passkey, and the passkey makes their key. Browsers let only `https://wavlake.com` use it, so your app can't. Don't make them a new key either: it would start with 0 credits. Ask them to put the key they have in a signer:
+
+1. On wavlake.com, they open their profile, then **Advanced**, and find **Sign-in key**.
+2. They press **Show sign-in key**, then **Copy**, and paste it into a browser extension or a signer app. **Download a backup file** gives the same key locked with a password (NIP-49, `ncryptsec1…`), for a signer that opens one.
+3. They connect that extension or signer to your app.
+
+They can go on using the passkey on wavlake.com: it is the same key, with the same credits. If the card says a browser extension or a remote signer keeps the key, they already have what your app needs.
+
+## A new key
+
+A key works the moment you make it. It needs no account to add credits by Lightning and pay for plays:
+
+```js
+import { finalizeEvent, generateSecretKey, getPublicKey } from "nostr-tools";
+import { encrypt } from "nostr-tools/nip49";
+
+function makeKey(password) {
+  const secretKey = generateSecretKey(); // keep it on this device
+  const pubkey = getPublicKey(secretKey);
+  const signer = {
+    getPublicKey: async () => pubkey,
+    signEvent: async (event) => finalizeEvent(event, secretKey),
+  };
+  return { signer, pubkey, secretKey, backup: encrypt(secretKey, password) }; // "ncryptsec1…"
+}
+```
+
+Give the listener the backup before they add credits. A lost key can't be replaced, and its credits stay with it. The key also works on wavlake.com, under **Other ways to sign in**: **Sign-in key** takes the key itself, and **Backup file** takes the `ncryptsec1…` text in a file, with its password.
+
+## What another app can't do yet
+
+- Offer a "Sign in with Wavlake" button. There is none, and no OAuth and no API key.
+- Use a Wavlake passkey.
+- Open a Wavlake account for someone, sell credits by card or start the monthly plan. Send the listener to `https://wavlake.com`; [credits bought there](/protocol/guide/#adding-credits) are on their key in your app too.
+
+## Read this page as Markdown
+
+Every page has a Markdown twin: the same address with `.md` on the end.
+
+```sh
+curl https://dev.wavlake.com/guides/sign-a-listener-in.md
 ```
 
 ---
@@ -4640,12 +4969,12 @@ This guide is for an app that publishes music for an artist whose audio is hoste
 
 `POST https://stream.wavlake.com/api/v1/music/publish`
 
-The API checks the events and writes them to the relay itself. Everything else an app writes is not judged by this rule and goes to the relay directly, signed by any key: a playlist (the list event a release uses, without the `["t", "album"]` tag), a deletion request, the events that create, edit or join a channel and a comment.
+The API checks the events and writes them to the relay itself. Everything else an app writes is not judged by this rule and goes to the relay directly, signed by any key: a playlist (the list event a release uses, without the `["t", "album"]` tag), the events that create, edit or join a channel and a comment. A deletion request that names a track, a release or a channel goes through the API too: `POST /api/v1/music/delete` with `{"event": the signed deletion}`, signed with NIP-98 by the same key. A deletion of anything else goes to the relay directly.
 
 | You want to | Do this |
 | --- | --- |
 | Publish or edit a track or release whose audio is on Wavlake | Sign the events with the artist's key and send them to the publish call |
-| Take a release down | Sign a deletion request for the release and its tracks and send it to the relay directly. Then tell Wavlake's API: `POST /api/v1/releases/unpublish`, on the same host as the publish call, with `{"nostr_d_tag": "the release's d-tag"}`, signed with NIP-98 by the same key: until then Wavlake still sells the release and serves its audio. While the relay still holds the release it answers `409 RELEASE_STILL_ON_RELAY`. After it, the audio plays only for the artist and for people who already bought it. A release taken down can be published again, at no charge |
+| Take a release down | Sign a deletion request for the release and its tracks and send it to `POST /api/v1/music/delete`. Then tell Wavlake's API: `POST /api/v1/releases/unpublish`, on the same host as the publish call, with `{"nostr_d_tag": "the release's d-tag"}`, signed with NIP-98 by the same key: until then Wavlake still sells the release and serves its audio. While the relay still holds the release it answers `409 RELEASE_STILL_ON_RELAY`. After it, the audio plays only for the artist and for people who already bought it. A release taken down can be published again, at no charge |
 | Publish music hosted somewhere else | Publish it to your own relays. Wavlake does not show it, and `relay.wavlake.com` does not take it: the rule below is on there |
 
 ## Who can publish
@@ -4767,7 +5096,7 @@ This site is made to be read by a coding agent as well as a person.
 
 ## Working with a person's key
 
-Wavlake runs no public MCP server. An agent reads the catalog from the relay and calls the API with requests the person signs, through a browser extension (NIP-07) or a remote signer (NIP-46), so the agent never holds the key. Have the agent ask before every payment.
+Wavlake runs no public MCP server. An agent reads the catalog from the relay and calls the API with requests the person signs, through a browser extension (NIP-07) or a remote signer (NIP-46), so the agent never holds the key. [Sign a listener in](/guides/sign-a-listener-in/) has the code for both. Have the agent ask before every payment.
 
 ## Read this page as Markdown
 
@@ -4784,6 +5113,13 @@ curl https://dev.wavlake.com/agents-and-mcp.md
 # Changelog
 
 What changed on this site.
+
+## 2026-12-24
+
+- Sign a listener in: a browser extension, a remote signer, a new key, and what to tell someone who already has a Wavlake account.
+- The quickstart: how to find a free track, and what "newest" means on the relay.
+- Build a client on Wavlake: search recipes, the `ownership` answer to a payment, and samples that end by themselves.
+- Where to write for help.
 
 ## 2026-12-14
 

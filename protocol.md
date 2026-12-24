@@ -12,7 +12,7 @@ Wavlake's music, channels and play receipts are public Nostr events on `wss://re
 | A release (album, EP, single), listing its tracks in order | 34139 with `["t", "album"]` | The artist, written by Wavlake's API | [Music](/protocol/music/#kind-34139-with-talbum-release) |
 | A listener's playlist | 34139 without `["t", "album"]` | The listener | [Lists](/protocol/lists/#playlists-kind-34139) |
 | A listener's library | 30003 | The listener | [Lists](/protocol/lists/#library-sets-kind-30003) |
-| A channel (an artist, band or label), as a NIP-29 group | 9007, 9002, 39000 to 39003 | The owner, then the relay | [Channels](/protocol/channels/#create-edit-read) |
+| A channel (an artist, band or label), as a NIP-29 group | 9007, 9002, 39000 to 39003, 39005 | The owner, then the relay | [Channels](/protocol/channels/#create-edit-read) |
 | A channel's catalog | 30004 | The owner | [Channels](/protocol/channels/#the-catalog-set) |
 | A record that a play, purchase or distribution settled | 9444 | Wavlake | [Receipts](/protocol/receipts/#kind-9444) |
 | Profiles, names, tips and the verified check | 0, 9734, 9735, 8, 30009 | The person; the payee's address server; Wavlake | [Profiles, tips and activity](/protocol/social/#profiles-kind-0) |

@@ -25,6 +25,7 @@ The protocol pages come first, then the guides. The HTTP API is described by its
 - [Quickstart](https://dev.wavlake.com/quickstart.md): Fetch a track from the relay and play it, in three steps.
 - [Concepts](https://dev.wavlake.com/concepts.md): Keys, the catalog, credits, paid plays, purchases and tips, in a few lines each.
 - [API reference](https://dev.wavlake.com/api-reference.md): What Wavlake's HTTP API does, how to sign a request, and the OpenAPI file.
+- [Sign a listener in](https://dev.wavlake.com/guides/sign-a-listener-in.md): How an app gets a listener's key to sign its requests: a browser extension, a remote signer or a new key, and what to tell someone who already has a Wavlake account.
 - [Publishing music](https://dev.wavlake.com/guides/publishing-music.md): How an app publishes a track or a release that Wavlake hosts, with one signed call.
 - [Agents and MCP](https://dev.wavlake.com/agents-and-mcp.md): How a coding agent reads this site and works with Wavlake.
 - [Changelog](https://dev.wavlake.com/changelog.md): What changed on this site.

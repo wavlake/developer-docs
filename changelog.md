@@ -2,6 +2,13 @@
 
 What changed on this site.
 
+## 2026-12-24
+
+- Sign a listener in: a browser extension, a remote signer, a new key, and what to tell someone who already has a Wavlake account.
+- The quickstart: how to find a free track, and what "newest" means on the relay.
+- Build a client on Wavlake: search recipes, the `ownership` answer to a payment, and samples that end by themselves.
+- Where to write for help.
+
 ## 2026-12-14
 
 - The quickstart: fetch a track from the relay and play it, in three steps.

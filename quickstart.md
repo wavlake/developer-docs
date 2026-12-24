@@ -56,16 +56,35 @@ A release lists its tracks in order, one `a` tag each: `36787:<pubkey>:<d-tag>`.
 
 The relay answers at most 100 events for one filter in a request. To read more, ask again with `until` set to the oldest `created_at` you have.
 
+It answers newest first by `created_at`, which is when the event was signed, not when the music came out: an edit moves an old release to the top. For new music, sort by the `released` tag, a date (`YYYY-MM-DD`) or a year alone.
+
+## Find a free track
+
+Most tracks are paid, and the newest ones can all be. The relay can't filter on `access_mode`, so read more tracks than you need and keep the ones that say `free`. With `nak`, `jq` and `curl`:
+
+```sh
+echo '{"kinds":[36787],"#t":["music"]}' | nak req --paginate -l 500 wss://relay.wavlake.com | jq -c 'select(.tags | any(. == ["access_mode","free"]))' > free.jsonl
+curl -s -o free-song.mp3 -w '%{http_code} %{content_type}
+' "$(head -n 1 free.jsonl | jq -r '.tags[] | select(.[0] == "audio") | .[1]')"
+```
+
+The first command reads 500 tracks, a page at a time, and keeps the free ones. The second downloads the first of them and prints `200 audio/mpeg`. `access_mode` is a hint: the answer to the audio request decides.
+
 ## Sign a request
 
-Reading the catalog needs no key. Paying for a play, publishing and account calls do: each request carries a NIP-98 event signed by the person's key, in an `Authorization: Nostr <base64>` header. [Build a client on Wavlake](/protocol/guide/#4-signing-requests-nip-98) gives the exact rules.
+Reading the catalog needs no key. Paying for a play, publishing and account calls do: each request carries a NIP-98 event signed by the person's key, in an `Authorization: Nostr <base64>` header. [Build a client on Wavlake](/protocol/guide/#4-signing-requests-nip-98) gives the exact rules, and [Sign a listener in](/guides/sign-a-listener-in/) shows how to reach the key.
 
 ## Where to go next
 
+- [Sign a listener in](/guides/sign-a-listener-in/): with a browser extension, a remote signer or a new key.
 - [Spend contract v1](/protocol/spend-contract-v1/): play a paid track with the listener's own key.
 - [Publishing music](/guides/publishing-music/): publish a release and its tracks with one signed call.
 - [API reference](/api-reference/): every other call, and the OpenAPI file.
 - [Every kind Wavlake uses](/protocol/kinds/), also as data in [/protocol/kinds.json](/protocol/kinds.json).
+
+## Get help
+
+Questions, or something wrong or missing: write to [support@wavlake.com](mailto:support@wavlake.com). A coding agent can also send a report with one call and no key: [Telling Wavlake something is wrong](/protocol/guide/#14-telling-wavlake-something-is-wrong).
 
 ## Read this page as Markdown
 

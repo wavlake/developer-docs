@@ -26,9 +26,9 @@ What the fields mean for a client:
 
 | Field | Value today | What to do with it |
 |---|---|---|
-| `self` | `5627994f40275d3c603bd7517d7cbb2fc80e5418ee3edb204ee04ca50a3ff4c0` | The relay's own key. Trust the channel events kinds 39000 to 39003 only when signed by this key. Read it from the document, do not hard-code it |
+| `self` | `5627994f40275d3c603bd7517d7cbb2fc80e5418ee3edb204ee04ca50a3ff4c0` | The relay's own key. Trust the channel events kinds 39000 to 39005 only when signed by this key. Read it from the document, do not hard-code it |
 | `pubkey` | the operator's contact key | Not the relay's signing key. Never use it to check a channel event |
-| `supported_nips` | 1, 2, 4, 9, 11, 28, 29, 51, 70, 98 | 29 is the channel profile below. 42 is absent: the relay has no `AUTH` |
+| `supported_nips` | 1, 2, 4, 9, 11, 28, 29, 51, 70 | 29 is the channel profile below. 42 is absent: the relay has no `AUTH`. 98 (HTTP auth) is not the relay's and leaves the document at the next relay deploy; until then the live document still lists it |
 | `nip29` | `{"subgroups": false}` | Channels have no parent or child groups |
 | `limitation.restricted_writes` | `true` | Some writes are refused. This page lists which |
 | `limitation.created_at_upper_limit` | 900 | Every event dated more than 15 minutes ahead of the relay's clock is refused. See [Clock window](#clock-window) |
@@ -36,7 +36,7 @@ What the fields mean for a client:
 | `limitation.max_limit` | 100 | The most events one filter returns. Page with `until`, as in [Paging](#paging) |
 | `limitation.max_subscriptions` | 20 | Open subscriptions per connection |
 | `limitation.max_message_length` | 131072 | Bytes per message |
-| `negentropy` | 1 | NIP-77 set reconciliation is on |
+| `negentropy` | 1 | NIP-77 set reconciliation is on. 77 is not listed in `supported_nips`; this field is how the document says so |
 | `posting_policy` | `https://dev.wavlake.com/guides/publishing-music/` | How to publish music. The refusal of a direct music write links the same page |
 | `terms_of_service` | `https://wavlake.com/terms` | Wavlake's terms |
 
@@ -56,9 +56,9 @@ Wavlake's own keys, in hex. Trust an event that one of these rows describes only
 
 | Key | Signs |
 |---|---|
-| `5627994f40275d3c603bd7517d7cbb2fc80e5418ee3edb204ee04ca50a3ff4c0` | The relay key, `self` in the relay information document: channel metadata (39000 to 39003) and the relay's own management events |
+| `5627994f40275d3c603bd7517d7cbb2fc80e5418ee3edb204ee04ca50a3ff4c0` | The relay key, `self` in the relay information document: channel metadata (39000 to 39003), pins (39005) and the relay's own management events |
 | `cb430f31576d3c6584e2b8684dbe6235e5f47c7679e0db296915d7b530e127e8` | The receipt key: receipts for plays, purchases and distributions (9444) |
-| `51d3e6b66dd1a872c174cafcbac2536ceaf474832706a03762c4d953609aaf67` | The badge key: the verified check (8, 30009) |
+| `51d3e6b66dd1a872c174cafcbac2536ceaf474832706a03762c4d953609aaf67` | The badge key: the verified check (8, 30009) and its removal (5) |
 
 Tip receipts have no single Wavlake key: take each address's key from its pay endpoint.
 
@@ -66,9 +66,9 @@ The [kinds reference](/protocol/kinds/#4-every-kind) gives every kind with its s
 
 ## Accepted from anyone
 
-Every event the rules below do not name is accepted from any key, unjudged, except short-lived events (kinds 20000 to 29999): the relay carries only wallet connect (NIP-47, kinds 23194 to 23197) and remote signing (NIP-46, kind 24133) among them and refuses the rest (see [Refused everywhere](#refused-everywhere)). Accepted unjudged are profiles (0), follow lists (3), reactions (7), deletions (5), music lists (30003), playlists (34139 without `["t", "album"]`), channel follows (10009), app data (30078), comments on a track or release (1111 with no `h`), relay lists (10002) and kinds Wavlake does not use. A retired or unknown kind is accepted like any other; that is not support, and Wavlake reads none of them. Accepted is not kept: events of a kind that is not on the [kinds page](/protocol/kinds/#4-every-kind), or that the kinds page marks retired, may be deleted once they are 30 days old.
+Every event the rules below do not name is accepted from any key, unjudged, except short-lived events (kinds 20000 to 29999): the relay carries only wallet connect (NIP-47, kinds 23194 to 23197) and remote signing (NIP-46, kind 24133) among them and refuses the rest (see [Refused everywhere](#refused-everywhere)). Accepted unjudged are profiles (0), follow lists (3), reactions (7), deletions of anything but a track, a release or a channel (5; see below), music lists (30003), playlists (34139 without `["t", "album"]`), channel follows (10009), app data (30078), comments on a track or release (1111 with no `h`), relay lists (10002) and kinds Wavlake does not use. A retired or unknown kind is accepted like any other; that is not support, and Wavlake reads none of them. Accepted is not kept: events of a kind that is not on the [kinds page](/protocol/kinds/#4-every-kind), or that the kinds page marks retired, may be deleted once they are 30 days old.
 
-A deletion (kind 5) takes effect only for events signed by the same key, as NIP-09 says. Deleting a track or release is a kind 5 sent straight to the relay, never through the publishing API. To take a release down on Wavlake, the kind 5 names the release and its tracks, and the app then calls `POST /api/v1/releases/unpublish`: until that call Wavlake still sells the release and serves its audio. The [Publishing music guide](/guides/publishing-music/) gives the steps.
+A deletion (kind 5) takes effect only for events signed by the same key, as NIP-09 says. Deleting a track or release is a kind 5 sent through `POST https://stream.wavlake.com/api/v1/music/delete` (NIP-98, the same key), which writes it to the relay as signed. To take a release down on Wavlake, the kind 5 names the release and its tracks, and the app then calls `POST /api/v1/releases/unpublish`: until that call Wavlake still sells the release and serves its audio. The [Publishing music guide](/guides/publishing-music/) gives the steps.
 
 ```json example=vocabulary/deletion-release-and-tracks
 {
@@ -98,7 +98,7 @@ A track (36787) or a release (34139 carrying `["t", "album"]`), new or edited, i
 restricted: music on this relay is published through Wavlake. Upload at wavlake.com, or publish with Wavlake's API: https://dev.wavlake.com/guides/publishing-music/
 ```
 
-This applies to every app's music, not only Wavlake's. An app uploads the audio to Wavlake, has the artist sign the event, and sends it to `POST https://stream.wavlake.com/api/v1/music/publish`, which checks it and writes it here. The request and its answers are in the [Publishing music guide](/guides/publishing-music/). Playlists, deletions, channel events and comments are never judged by this rule.
+This applies to every app's music, not only Wavlake's. An app uploads the audio to Wavlake, has the artist sign the event, and sends it to `POST https://stream.wavlake.com/api/v1/music/publish`, which checks it and writes it here. The request and its answers are in the [Publishing music guide](/guides/publishing-music/). Playlists, channel events and comments are never judged by this rule. A deletion (kind `5`) that names a track, a release or a channel goes through `POST https://stream.wavlake.com/api/v1/music/delete`; a deletion of anything else, a playlist included, comes straight here.
 
 The relay also checks the music the API writes. A track Wavlake hosts must carry an `audio` tag, a `url` tag, `["t", "music"]` and an `a` tag naming its release (`34139:...`), or it is refused with `invalid: kind 36787 requires ...` followed by what is missing. An `audio` or `url` value on a Wavlake host must be a plain `https://` address naming this track's own d-tag, and the track must be signed by the key that owns that audio on Wavlake. The tag rules for tracks and releases are in [Wavlake music events](/protocol/music/#kind-36787-track).
 
@@ -131,7 +131,7 @@ Content without an `h` is the signer's own and is not judged by these rules.
 
 **Posts and comments in a channel.** A kind 11 post with an `h` is accepted only from the channel's owner. A kind 1111 comment with an `h` is accepted from the owner or a member, so join (9021) before commenting. Without an `h`, both are ordinary events and are accepted.
 
-**Live streams in a channel.** A kind 30311 with an `h` is accepted only from the channel's owner or from Wavlake's live service key, which signs the streams Wavlake runs. Wavlake runs live streams for invited artists only, and its apps do not show them yet.
+**Live streams in a channel.** A kind 30311 with an `h` is accepted only from the channel's owner or from Wavlake's live service key, which signs the streams Wavlake runs. Wavlake runs live streams only for hosts it invites, and its apps show them; anyone signed in can chat on one.
 
 **Retiring: kind 30445.** The earlier channel definition, kind 30445, is retiring. The relay still accepts one: at an unused id it creates the channel, with its signer as owner, and from the owner of an existing channel it replaces the whole metadata. Do not publish it: create with 9007 and edit with 9002.
 
