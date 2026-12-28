@@ -88,6 +88,20 @@
       ]
     },
     {
+      "path": "/protocol/examples/channels/channel-metadata-names.json",
+      "url": "https://dev.wavlake.com/protocol/examples/channels/channel-metadata-names.json",
+      "unit": "channels",
+      "name": "channel-metadata-names",
+      "kind": 39000,
+      "valid": true,
+      "pages": [
+        {
+          "page": "/protocol/channels/",
+          "anchor": "the-name-check"
+        }
+      ]
+    },
+    {
       "path": "/protocol/examples/channels/channel-metadata.json",
       "url": "https://dev.wavlake.com/protocol/examples/channels/channel-metadata.json",
       "unit": "channels",

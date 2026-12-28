@@ -79,7 +79,7 @@ Reading the catalog needs no key. Paying for a play, publishing and account call
 - [Sign a listener in](/guides/sign-a-listener-in/): with a browser extension, a remote signer or a new key.
 - [Spend contract v1](/protocol/spend-contract-v1/): play a paid track with the listener's own key.
 - [Publishing music](/guides/publishing-music/): publish a release and its tracks with one signed call.
-- [API reference](/api-reference/): every other call, and the OpenAPI file.
+- [API reference](/api-reference/): the other calls open to any app, and the OpenAPI file.
 - [Every kind Wavlake uses](/protocol/kinds/), also as data in [/protocol/kinds.json](/protocol/kinds.json).
 
 ## Get help

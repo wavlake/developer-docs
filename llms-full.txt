@@ -1574,12 +1574,13 @@ The last rule is checked only when the relay finds the track's release. When it 
 
 **A d-tag is handed out by Wavlake and held by one key.** A new track's d-tag is the id Wavlake's API gives its upload, a lowercase UUID, and its audio lives at that id. A release's d-tag is a UUID the API issues when the release is started. The API refuses a release at a d-tag it did not issue to the signer, and keeps one live release per d-tag, whoever signs it. Music moved from Wavlake's earlier site keeps that site's ids: a moved track's d-tag is its old track id, and a moved release's is its old album id. Only the move writes a release there, for the account that owned the album.
 
-**The podcast GUID is fixed and never shared.** Podcast apps name a Wavlake track or release by its `i` GUID, never by its address: their comments, likes and boosts hang off it. So the publish call refuses a track or release without the `i`/`k` pair, or with two GUIDs of its type (`MUSIC_GUID_REQUIRED`); keeps the first GUID each one goes out with, by its address (kind, pubkey, `d`), and refuses a later event at that address with another (`MUSIC_GUID_CHANGED`); and refuses a GUID another live track or release holds, case aside (`MUSIC_GUID_TAKEN`). Live means it has been out and Wavlake has not taken it down, or a publish of it claimed the GUID within the last hour; a holder taken down, or whose publish never finished, gives its GUID up. A track's GUID and a release's are kept apart, as an item GUID and a feed GUID are in a podcast app. Scheduled releases are held to the same rule when they go out. For new music, Wavlake writes the GUID as a version 5 UUID of the event's coordinate (`<kind>:<pubkey>:<d-tag>`) in the namespace `ead4c236-bf58-58c6-a2c6-a6b28d128cb6`; music moved from the earlier site keeps the GUID its old feed published, and an edit carries the live event's.
+**The podcast GUID is the signer's own, fixed, and never shared.** Podcast apps name a Wavlake track or release by its `i` GUID, never by its address: their comments, likes and boosts hang off it. So the publish call refuses a track or release without the `i`/`k` pair, or with two GUIDs of its type (`MUSIC_GUID_REQUIRED`); keeps the first GUID each one goes out with, by its address (kind, pubkey, `d`), and refuses a later event at that address with another (`MUSIC_GUID_CHANGED`); refuses a GUID it cannot trace to the signer (`MUSIC_GUID_NOT_TRACED`); and refuses a GUID another live track or release holds, case aside (`MUSIC_GUID_TAKEN`). Live means it has been out and Wavlake has not taken it down, or a publish of it claimed the GUID within the last hour; a holder taken down, or whose publish never finished, gives its GUID up. A GUID is traced to the signer when it is the one worked out from the event's own coordinate (below); when it is the one the old Wavlake album or song had, for music moved from the earlier site by its owner; or when it is the one worked out from the same d-tag under a key that held the release before. An event already out keeps the GUID it holds, whatever it is, unless that GUID is traced to somebody else's music: that music then takes it. A track's GUID and a release's are kept apart, as an item GUID and a feed GUID are in a podcast app. Scheduled releases are held to the same rule when they go out. For new music, Wavlake writes the GUID as a version 5 UUID of the event's coordinate (`<kind>:<pubkey>:<d-tag>`) in the namespace `ead4c236-bf58-58c6-a2c6-a6b28d128cb6`; music moved from the earlier site keeps the GUID its old feed published, and an edit carries the live event's.
 
 ### Values Wavlake writes
 
 - `audio` is `https://stream.wavlake.com/v1/audio/<d-tag>` with `audio/mpeg` and no bitrate, beside `["format", "mp3"]`. A d-tag with characters a URL path cannot hold is percent-escaped there. A track signed before Wavlake stopped writing the bitrate still carries `256` until its artist saves it again; that figure is not the encode, so a reader ignores it.
 - The audio response's `Content-Type` names the file served: `audio/mpeg` for the MP3 Wavlake streams, whatever type the artist uploaded.
+- `image` is the picture as the artist uploaded it: a JPEG, PNG or WebP of at most 10 MB. Music moved from Wavlake's earlier site may also carry a GIF or an AVIF. Most covers are square JPEGs. In a sample of 59 live ones, half were over 1 MB, the largest was 7.4 MB, and widths ran from 500 to 3,024 pixels. There is no smaller version to ask for, so an app that shows many covers resizes them and keeps its own copies. A script on any site may read the file, with `fetch` or from a canvas.
 - Wavlake's apps write `access_mode` `free` or `paywall`; they do not write `honor` today, and they read an `honor` track as paid, as they read a `paywall` one. A free track's `url` is its `audio` URL.
 - `url` on a paid track is `<audio-url>?preview=true`, the first 40 seconds, or the whole track when it is shorter. `preview_duration` is that number when Wavlake knows the track's length; a paid track whose length Wavlake does not know carries no `preview_duration`.
 - `price` is `["price", "0.01", "USD", "play"]` on every paid track.
@@ -2831,7 +2832,7 @@ Under this profile the owner manages a channel. A channel can also have a team: 
 |---|---|
 | `owner` | The person who created the channel, or took it over. Exactly one. Manages the channel, publishes and posts, and gives or removes any role. |
 | `publisher` | The key whose content the relay accepts in the channel; the signer of each release is the one paid for it. A channel has one publisher, its owner: the relay gives the role to the owner and refuses an owner's `9000` granting it to any other key, unless that `9000` also offers `owner` (a hand-over). |
-| `admin` (Manager) | With team rights on: posts (`11`), sets the featured song (`9010`), hides anything the owner did not sign (`9005`), blocks a plain member (`9001`) and lets a blocked key back (`9000` naming `member`), adds a moderator or takes the role back (`9000` naming `moderator`, or `member`), edits the description (`9002`) as long as its `slug`, identity `p`, `relay` and the `catalog` tag's relay hint stay as they are (`show_earnings` and `closed` may change), and changes the catalog with a [catalog set](#the-catalog-set) of their own: its order, and which releases it lists. Never grants or removes `admin`, `publisher` or `owner`, never changes the roles of a key holding any role beyond `member` or `moderator`, never blocks a role holder, never deletes the channel, never publishes music. Without team rights: no rights. |
+| `admin` (Manager) | With team rights on: posts (`11`), sets the featured song (`9010`), hides anything the owner did not sign (`9005`), blocks a plain member (`9001`) and lets a blocked key back (`9000` naming `member`), adds a moderator or takes the role back (`9000` naming `moderator`, or `member`), edits the description (`9002`) as long as its identity `p`, `relay` and the `catalog` tag's relay hint stay as they are (`show_earnings` and `closed` may change), and changes the catalog with a [catalog set](#the-catalog-set) of their own: its order, and which releases it lists. Never changes the web address: send the `slug` of the current `39000`. The relay ignores another one and keeps the owner's; the build running here until the name check ships refuses the edit instead. Never grants or removes `admin`, `publisher` or `owner`, never changes the roles of a key holding any role beyond `member` or `moderator`, never blocks a role holder, never deletes the channel, never publishes music. Without team rights: no rights. |
 | `moderator` (Moderator) | With team rights on: hides comments (`9005`), blocks a plain member (`9001`) and lets a blocked key back (`9000` naming `member`), unless the owner blocked it. Nothing else. Without team rights: no rights. |
 | `member` | Anyone who joined. May comment. |
 
@@ -2870,7 +2871,7 @@ The owner writes these in a `9002` and the relay copies them into the `39000`, b
 | Tag | Required | Values | Meaning |
 |---|---|---|---|
 | `name` | yes | Exactly one, not blank, at most 200 bytes. | The channel's display name. |
-| `slug` | yes | Exactly one, matching `^[a-z0-9]([a-z0-9_-]{0,38}[a-z0-9])?$` (1 to 40 characters). | The channel's web address name, as in `https://wavlake.com/<slug>`. The relay accepts any slug of that shape; it does not check that it is unique (see [Wavlake's own apps](#wavlakes-own-apps)). A slug equal to the channel's id means it has no web address of its own. |
+| `slug` | yes | Exactly one, matching `^[a-z0-9]([a-z0-9_-]{0,38}[a-z0-9])?$` (1 to 40 characters). | The channel's web address name, as in `https://wavlake.com/<slug>`. The relay accepts any slug of that shape in a `9002`; it does not check that it is unique (see [Wavlake's own apps](#wavlakes-own-apps)). With [the name check](#the-name-check) on, the `39000` says the address Wavlake has for the channel instead of the one written. A slug equal to the channel's id means it has no web address of its own. |
 | `catalog` | written by the relay | `["catalog", "30004:<owner-pubkey>:<id>", "<relay-hint>"]` | The owner's [catalog set](#the-catalog-set). The relay builds the coordinate from the current owner and the id, never from the event; it keeps only the relay hint the `9002`'s own `catalog` tag gave. The hint slot is always present, empty when unknown. |
 | `supported_kinds` | written by the relay | `11`, `1111`, `36787`, `34139`, `54`, `10154`, `30311` | The kinds the relay judges inside a channel. A kind listed here is not a promise that Wavlake uses it: podcasts (`54`, `10154`) are proposed. Live streams (`30311`) are live, with hosts by invitation. Group chat (kind `9`) is left out on purpose. |
 | `closed` | written by the relay | `["closed"]`, no value. | Present, as the last tag, while the channel is closed to new joins. |
@@ -2892,6 +2893,18 @@ The owner writes these in a `9002` and the relay copies them into the `39000`, b
 | `p` with marker `identity` | no | `["p", "<pubkey>", "", "identity"]` | Reserved; not shown anywhere. Any other `p` tag is dropped. |
 
 Every value of every tag is at most 1000 bytes of UTF-8, and the relay refuses the whole `9002` if one is longer. A channel never carries a Lightning address, a NIP-05 name or any payment data: money follows the signer of each release.
+
+## The name check
+
+A relay setting makes the relay check a channel's name with Wavlake before it signs the `39000`. It is **not on this relay yet**: until it is, `slug` is the owner's word and no `39000` carries the labels below.
+
+With it on ([example](/protocol/examples/channels/channel-metadata-names.json)):
+
+- **`slug` is the address Wavlake has for the channel**, whatever the `9002` says, or the channel's id when it has none.
+- **There is one label for each name that opens the channel** at `https://wavlake.com/<name>`: its own address, and any account name its owner pointed at it. They are NIP-32 labels, `["l", "<name>", "com.wavlake.name"]`, after one `["L", "com.wavlake.name"]`. The first is the one Wavlake's own links use. A channel no name opens carries neither tag. An `l` or `L` in a `9002` is never copied.
+- **To find a channel by its name**, ask this relay for `{"kinds": [39000], "authors": ["<relay self>"], "#l": ["<name>"]}` and check that the label's third value is `com.wavlake.name`. Exactly one answer is the channel. With none, or for a moment two, open `https://wavlake.com/<name>` instead.
+- **It follows a change within seconds.** When a name is taken, moved, renamed or given up, the relay signs the `39000` of each channel concerned again, with no new `9002`.
+- **The `9002` is untouched.** The relay corrects what it signs, never what the owner signed, so a `39000` may differ from the newest `9002` in its `slug` and these labels.
 
 ## Mistakes clients make
 
@@ -2979,10 +2992,10 @@ The people in a channel, as the relay keeps them, are its `39002`, and the roles
 Apply them in the relay's own order: by `created_at`; at an equal `created_at`, a `9007` first; then the lower event id. Check each event against the rules on this page as you go, as the relay does when it rebuilds, and skip one that the state at that point would refuse. The rules that change membership and roles:
 
 - a `9007` makes its signer `owner` and `publisher`;
-- an owner's `9000` puts a person in the roles it names, and clears a block, except that a `9000` granting `owner` to someone else is only an offer (see [handing a channel over](#handing-a-channel-over)), and one granting `publisher` to anyone but an owner is refused unless it also offers `owner`;
-- an owner's `9002` replaces the description, and a `9002` from the person holding an offer, dated after it, completes the hand-over; with team rights on, so does an `admin`'s whose `slug`, identity `p`, `relay` and `catalog` relay hint equal the description's at that point;
-- an owner's `9001` naming someone else removes and blocks them; a person's own `9001` or `9022` is a leave;
-- with team rights on, an `admin`'s `9000` naming `moderator` (or `member` for a moderator, or for a blocked key), a `moderator`'s `9000` naming `member` for a key a team member blocked (never one the owner blocked), and an `admin`'s or `moderator`'s `9001` naming a plain member, each count as the owner's would; the role is judged at that point in the chain, so a removed team member's earlier actions stay;
+- an owner's `9000` puts a person in the roles it names, and clears a block (the relay takes a new one only when it is dated after the `9001` that blocked them), except that a `9000` granting `owner` to someone else is only an offer (see [handing a channel over](#handing-a-channel-over)), and one granting `publisher` to anyone but an owner is refused unless it also offers `owner`;
+- an owner's `9002` replaces the description, and a `9002` from the person holding an offer, dated after it, completes the hand-over; with team rights on, so does an `admin`'s whose identity `p`, `relay` and `catalog` relay hint equal the owner's at that point, with the owner's `slug` in place of its own;
+- an owner's `9001` naming someone else removes and blocks them, even when you find no join from them (a person can delete their own `9021`); a person's own `9001` or `9022` is a leave;
+- with team rights on, an `admin`'s `9000` naming `moderator` (or `member` for a moderator, or for a blocked key), a `moderator`'s `9000` naming `member` for a key a team member blocked (never one the owner blocked), and an `admin`'s or `moderator`'s `9001` naming anyone but the owner (the relay accepts it only for a plain member, so someone who still seems to hold a role deleted the `9022` that ended it), each count as the owner's would; the role is judged at that point in the chain, so a removed team member's earlier actions stay;
 - a `9021` makes its signer a `member`;
 - a relay-signed `9000` or `9001` without a `recovery` tag is a receipt and changes nothing; one with a `recovery` tag is applied like an owner's (see [when the relay key acts](#when-the-relay-key-acts));
 - an owner's `9008`, or the relay's `9008` with a `takedown` tag, ends the channel.
@@ -3119,7 +3132,7 @@ The refusals a channel client meets, word for word:
 | `restricted: only an owner, an admin or a moderator can remove users` | With team rights on: a `9001` naming someone else, from someone with no role. |
 | `restricted: an admin or moderator can remove only a plain member` | With team rights on: a team member's `9001` naming a role holder or the owner. |
 | `restricted: only an owner or an admin can edit channel metadata` | With team rights on: a `9002` from a `moderator` or someone with no role. |
-| `restricted: only an owner can change a channel's slug, identity key (p), relay or catalog` | With team rights on: an `admin`'s `9002` whose `slug`, identity `p`, `relay` or `catalog` relay hint differs from the current description. |
+| `restricted: only an owner can change a channel's slug, identity key (p), relay or catalog` | With team rights on: an `admin`'s `9002` whose identity `p`, `relay` or `catalog` relay hint differs from the current description, or that comes before the owner's first `9002`. The build running here until [the name check](#the-name-check) ships also refuses one whose `slug` differs. |
 | `restricted: only an owner or an admin can change the featured song` | With team rights on: a `9010` from a `moderator` or someone with no role. |
 | `restricted: only an owner, an admin or a moderator can hide events in this channel` | With team rights on: a `9005` from someone with no role. |
 | `restricted: an admin or moderator cannot hide what the owner posted` | With team rights on: a team member's `9005` naming an event the owner signed. |
@@ -3149,6 +3162,7 @@ The refusals a channel client meets, word for word:
 | `restricted: the last owner cannot leave` | A `9022` from the only owner. |
 | `invalid: this acceptance is dated before the channel was offered, try again` | A hand-over acceptance dated at or before the offer. |
 | `invalid: a new offer for this channel must be dated after the one it replaces, try again` | A second offer dated at or before the held one. |
+| `invalid: this must be dated after the person was removed, try again` | A `9000` dated at or before the last `9001` that blocked the person it names. Sign it again, dated later. |
 | `duplicate: already a member` | A `9021` from a member. |
 | `restricted: you were removed from this channel` | A `9021` from a person the owner blocked. |
 | `restricted: this channel is not accepting join requests` | A `9021` for a closed channel. |
@@ -3178,7 +3192,7 @@ While it is accepted, a 30445 meets these refusals besides the clock rule: `inva
 This part is not protocol: it is what Wavlake's apps do, so an outside client can work beside them.
 
 - **Making a channel.** Wavlake's app picks a random id itself, sends the `9007`, then a `9002` with the name, the slug and a `catalog` tag with an empty relay hint, waits for the relay's `39000`, and adds the channel to the owner's `10009`. The page's other details are later `9002`s.
-- **Web addresses.** `https://wavlake.com/<slug>` points at the channel whose slug Wavlake's API saved for it; the relay does not check that slugs are unique. The owner asks for an address with `POST /api/v1/communities` (NIP-98, from a key linked to a Wavlake account), and `GET /api/v1/communities/availability` says whether a slug is free. The API proves ownership by reading the channel's `39000` and `39001` off the relay, so publish the `9002` with the new slug first. Every channel also has the permanent link `https://wavlake.com/c/id/<id>`.
+- **Web addresses.** `https://wavlake.com/<slug>` points at the channel whose slug Wavlake's API saved for it; the relay does not check that slugs are unique, so until [the name check](#the-name-check) is on, a `39000`'s slug is only the owner's word. The owner asks for an address with `POST /api/v1/communities` (NIP-98, from a key linked to a Wavlake account), and `GET /api/v1/communities/availability` says whether a slug is free. The API proves ownership by reading the channel's `39000` and `39001` off the relay, so publish the `9002` with the new slug first. Every channel also has the permanent link `https://wavlake.com/c/id/<id>`.
 - **The catalog set.** Wavlake's app signs the set again after each change to the owner's releases in the channel, from the owner's own releases with the channel's `h`, in the order the owner chose. Approving another artist's cross-listing adds that release to the set, and removing it takes it out. Its channel page shows the set's releases in the set's order, then any of the owner's releases with the channel's `h` that the set does not list yet, newest first. With team rights on, a release with the channel's `h` that was signed before the set and that the set does not list was taken off: the page leaves it out, and the app's next signing of the set keeps it out until someone puts it back. Re-signing such a release (an edit) makes it newer than the set, so it shows again. After a hand-over, the web app's channel page and Feed, the SDK's channel catalog, the MCP server and the channel's RSS feed also show the releases a previous owner signed that still carry the channel's `h`. The previous owners are read from the `9000`s granting `owner`, back to the key that signed the `9007`: a `9000` from anyone else names nobody, and one the relay signed ends the walk. The new owner signs the previous owner's set again as they accept, and with team rights on a previous owner's release that a set signed since the hand-over does not list stays off the page, re-signed or not.
 - **Comments.** Wavlake's apps show only comments rooted at the channel's posts, from members, not hidden by the owner; they apply the owner's `9005`s. Comments on the channel itself are not shown.
 - **A channel's team** (behind a setting that is on in Wavlake's apps, like the relay's team rights). With it on, Wavlake's apps read the channel's `9000`, `9001` and `9005` from every key and replay them in order, so a team member's action counts only if they held the role when they signed it: posts from the owner and anyone the owner ever made an `admin`; an `admin`'s hide of anything the owner did not sign; a `moderator`'s hide of comments the owner did not write. Tour dates and the featured song come from the owner and the current `admin`s in the newest `39001`, each person's tour dates kept apart. An update says which of the team posted it only when the owner's `9002` carries `["meta", "show_posted_by", "true"]`; without it, it reads as the channel's.
@@ -3978,7 +3992,7 @@ signed in can chat on a stream or report a chat message.
 | 1 | Text note | live | the person | [NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md) | A host's note that their live stream started, quoting the stream by its address. Wavlake's apps write no other kind 1 |
 | 31923 | Calendar event (time) | live | the person | [Social](/protocol/social/#live-streams-chat-and-statuses), [NIP-52](https://github.com/nostr-protocol/nips/blob/master/52.md) | A scheduled live stream, signed by its host |
 | 30007 | Kind mute set | live | the person | [NIP-51](https://github.com/nostr-protocol/nips/blob/master/51.md) | People hidden in a live chat. A host's list hides them for everyone in that stream's chat; a viewer's, only for that viewer |
-| 1984 | Report | live | the person | [NIP-56](https://github.com/nostr-protocol/nips/blob/master/56.md) | A report of a message in a live chat, read by the stream's host and moderators |
+| 1984 | Report | live | the person | [NIP-56](https://github.com/nostr-protocol/nips/blob/master/56.md) | A report of a song, a release, a channel, a comment, a live chat message or a person: `p` is the person, with the reason after it, and `e` or `a` what was reported. A live chat's are read by the stream's host and moderators. Wavlake's staff read those about music, writing and people on Wavlake, where that is on |
 | 9041 | Zap goal | live | the person | [NIP-75](https://github.com/nostr-protocol/nips/blob/master/75.md) | A tip goal made in another app. A stream's host can attach one through `PUT /api/v1/live/streams/{id}/goal`, and the live event then carries it as a `goal` tag. Wavlake's apps neither write nor show one |
 | 30402 | Classified listing | live | the person | [NIP-99](https://github.com/nostr-protocol/nips/blob/master/99.md) | A product in an artist's store, in NIP-99's shape. Signed by the artist and written to the relay by Wavlake's API, which holds the price, shipping and stock; the relay refuses one sent directly. The relay also holds older listings other apps sent before it refused them; a Wavlake listing is signed by the artist and its `d` is its product id |
 | 8 | Badge award | live | Wavlake | [Social](/protocol/social/#the-verified-check-nip-58), [NIP-58](https://github.com/nostr-protocol/nips/blob/master/58.md) | The verified check: `a` = the badge definition, `p` = the artist's key. Trust it only from Wavlake's badge key (section 1) |
@@ -4160,7 +4174,7 @@ This page lists each standard NIP Wavlake uses, what Wavlake does with it, and w
 | [51](https://github.com/nostr-protocol/nips/blob/master/51.md) | Kind 30003 music sets, kind 30004 channel catalogs, kind 10009 channel follows, kind 10000 mute lists | Playlists are kind 34139 without `["t", "album"]`, not a NIP-51 kind. A catalog set lists releases, in display order | live |
 | [52](https://github.com/nostr-protocol/nips/blob/master/52.md) | Kind 31922 show dates on a channel; kind 31923 for scheduled live streams | A show carries its channel's `h`. A scheduled stream's 31923 is signed by its host | live |
 | [53](https://github.com/nostr-protocol/nips/blob/master/53.md) | Kind 30311 live streams and 1311 chat | In a channel, only its owner or Wavlake's live service key may publish one. Wavlake runs streams only for hosts it invites; anyone signed in can chat | live |
-| [56](https://github.com/nostr-protocol/nips/blob/master/56.md) | Kind 1984 reports from a live chat | Wavlake's apps send reports of chat messages only, read by the stream's host and moderators | live |
+| [56](https://github.com/nostr-protocol/nips/blob/master/56.md) | Kind 1984 reports | Wavlake's website sends reports of live chat messages; the phone app also of songs, releases, channels, comments and people. A live chat's are read by the stream's host and moderators, and Wavlake's staff read those about Wavlake where that is on | live |
 | [57](https://github.com/nostr-protocol/nips/blob/master/57.md) | Tips are zaps to the signer's kind 0 `lud16`. Wavlake's address server publishes the kind 9735 receipt for `@wavlake.com` names. Appendix G `zap` tags on tracks and releases say how money is shared | The `zap` tags are the public copy of Wavlake's own split record and carry no fee share. Trust a receipt only from the `nostrPubkey` the payee's own pay endpoint (LNURL) advertises, `@wavlake.com` addresses included | live |
 | [58](https://github.com/nostr-protocol/nips/blob/master/58.md) | Wavlake's verified check: a kind 30009 definition per verified name and a kind 8 award to the artist's key, revoked by a kind 5 | Trust the check only from Wavlake's badge key, `51d3e6b66dd1a872c174cafcbac2536ceaf474832706a03762c4d953609aaf67`. Wavlake does not publish a person's profile badges list | live |
 | [65](https://github.com/nostr-protocol/nips/blob/master/65.md) | Kind 10002 relay lists are read to choose relays | Wavlake does not write them | live |
@@ -4458,6 +4472,7 @@ The relay software refuses these whatever the kind:
 | `restricted: this channel is not accepting join requests` | A join to a closed channel | live |
 | `restricted: the last owner cannot leave`, `restricted: the last owner cannot be removed`, `restricted: the last owner cannot give up ownership` | The channel would have no owner | live |
 | `invalid: a new offer for this channel must be dated after the one it replaces, try again` | A second ownership grant dated no later than the first | live |
+| `invalid: this must be dated after the person was removed, try again` | A 9000 dated no later than the last removal of the person it names | from the next relay deploy |
 | `invalid: this acceptance is dated before the channel was offered, try again` | The new owner's 9002 dated no later than the grant | live |
 | `invalid: created_at is too far from the relay clock for a group event` | See [Clock window](#clock-window) | live |
 | `restricted: only an owner can publish this channel's definition` | A kind 30445 from someone else (retiring) | live |
@@ -4532,7 +4547,7 @@ Wavlake is a music platform on Nostr. Its catalog is open events on its relay, a
 
 Uploading and hosting, buying music to keep, earnings and payouts work through Wavlake's own apps today; opening them to other apps is the goal.
 
-Every call is in the OpenAPI file: [https://stream.wavlake.com/api/v1/openapi.json](https://stream.wavlake.com/api/v1/openapi.json).
+Every call open to any app is in the OpenAPI file: [https://stream.wavlake.com/api/v1/openapi.public.json](https://stream.wavlake.com/api/v1/openapi.public.json).
 
 ## Fetch a track in 3 steps
 
@@ -4609,7 +4624,7 @@ Fetch [/llms.txt](/llms.txt) first. It lists the protocol pages first, then ever
 - [/llms-full.txt](/llms-full.txt): every page in one file
 - [/pages.json](/pages.json): every page and heading, as data
 - [/quickstart.md](/quickstart.md): any page, with .md on the end
-- [OpenAPI file](https://stream.wavlake.com/api/v1/openapi.json): every API call
+- [OpenAPI file](https://stream.wavlake.com/api/v1/openapi.public.json): every API call open to any app
 
 ## Get help
 
@@ -4700,7 +4715,7 @@ Reading the catalog needs no key. Paying for a play, publishing and account call
 - [Sign a listener in](/guides/sign-a-listener-in/): with a browser extension, a remote signer or a new key.
 - [Spend contract v1](/protocol/spend-contract-v1/): play a paid track with the listener's own key.
 - [Publishing music](/guides/publishing-music/): publish a release and its tracks with one signed call.
-- [API reference](/api-reference/): every other call, and the OpenAPI file.
+- [API reference](/api-reference/): the other calls open to any app, and the OpenAPI file.
 - [Every kind Wavlake uses](/protocol/kinds/), also as data in [/protocol/kinds.json](/protocol/kinds.json).
 
 ## Get help
@@ -4771,7 +4786,7 @@ Wavlake's HTTP API is at `https://stream.wavlake.com/api/v1`. It uploads and hos
 
 ## The OpenAPI file
 
-Every call, with its parameters and answers, is in one OpenAPI 3 file: [https://stream.wavlake.com/api/v1/openapi.json](https://stream.wavlake.com/api/v1/openapi.json). `GET https://stream.wavlake.com/api/v1` answers with the API version and the addresses of these docs.
+Every call these docs tell you to use, with its parameters, answers and whether to sign it, is in one OpenAPI 3 file: [https://stream.wavlake.com/api/v1/openapi.public.json](https://stream.wavlake.com/api/v1/openapi.public.json). Generate a client from it, or read it as it is. `GET https://stream.wavlake.com/api/v1` answers with the API version and the addresses of these docs.
 
 ## The main calls
 
@@ -4797,7 +4812,7 @@ Every JSON answer has the same shape: `{"success": true, "data": …}`, or `{"su
 
 ## What to build against
 
-Everything a listening app needs is documented on this site and open to any app now: reading the catalog from the relay, playing, paying for a play, counting a free play, adding credits by Lightning and reading the balance. So is publishing music an artist uploaded on Wavlake. Uploading and hosting audio, buying music to keep, earnings and payouts work through Wavlake's own apps today; opening them to other apps is the goal. The OpenAPI file also lists those calls and others only Wavlake's own apps use, such as payment webhooks and store tools: build against the calls on this page and in the protocol pages.
+Everything a listening app needs is documented on this site and open to any app now: reading the catalog from the relay, playing, paying for a play, counting a free play, adding credits by Lightning and reading the balance. So is publishing music an artist uploaded on Wavlake. Uploading and hosting audio, buying music to keep, earnings and payouts work through Wavlake's own apps today; opening them to other apps is the goal. The OpenAPI file holds the open calls only.
 
 There is no published SDK yet. The samples on this site use [nostr-tools](https://github.com/nbd-wtf/nostr-tools) and `fetch`.
 
@@ -5026,10 +5041,13 @@ Every check runs over the whole request before anything is written. Any refusal 
 | No `artist` credit is a name Wavlake holds for a well-known artist | `409 ARTIST_NAME_RESERVED`, with `details: { "field": "artist_credits", "names": [...] }` |
 | The release's hosting is paid | `402 HOSTING_PAYMENT_REQUIRED` |
 | Each track and release carries one podcast GUID: `["i", "podcast:item:guid:GUID"]` with `["k", "podcast:item:guid"]` on a track, `["i", "podcast:guid:GUID"]` with `["k", "podcast:guid"]` on a release | `400 MUSIC_GUID_REQUIRED` |
+| The GUID is the signer's own: worked out as below | `403 MUSIC_GUID_NOT_TRACED` |
 | The GUID is the one the track or release first went out with, and no other live track or release holds it | `409 MUSIC_GUID_CHANGED`, `409 MUSIC_GUID_TAKEN` |
 | A track carries at most one ISRC, `["i", "isrc:CODE"]` with `["k", "isrc"]`, the code 12 characters, upper case, no separators. A release carries none | `400 MUSIC_ISRC_INVALID`, `400 MUSIC_ISRC_DUPLICATE`, `400 MUSIC_ISRC_ON_RELEASE` |
 
-A refusal from the first four carries `details: { "check": "not_hosted" | "not_uploader" | "removed", "d_tags": [...] }`, one about the GUID carries `"check": "guid_missing" | "guid_changed" | "guid_taken"`, and one about the ISRC carries `"check": "isrc_invalid" | "isrc_duplicate" | "isrc_on_release"`. Podcast apps name a track or release by its GUID, so it never changes: an edit carries the GUID the live event has. The call also refuses a request that does not agree with what the artist saved on Wavlake: the audio expired or not ready (`AUDIO_EXPIRED`, `audio_not_ready`), a different channel (`MUSIC_HOME_MISMATCH`), a track uploaded for another release (`RELEASE_TRACK_MISMATCH`), a `purchase` tag that differs from the saved price (`PURCHASE_PRICE_MISMATCH`), a new release with no genre (`RELEASE_GENRE_REQUIRED`), a whole-release offer Wavlake cannot sell (`RELEASE_OFFER_TOO_FEW_TRACKS`, `RELEASE_NOT_SELLABLE`), a release going out for the first time, or again after a take-down, from a channel with no web address (`CHANNEL_ADDRESS_REQUIRED`: the channel needs one first; a release Wavlake brought over from its old catalog is never refused this way) or a release Wavlake brought over from its old catalog going out for the first time with no channel (`CHANNEL_REQUIRED`). These are `409`. A request in the wrong shape is `400 VALIDATION_FAILED`, with a message saying what is wrong, for example: no events, more than 30 tracks, a track sent twice, a track that names no release, tracks of two releases, or a release that does not list a track sent with it. A release that lists no track is refused as `MUSIC_NOT_HOSTED`. A check that cannot answer is `503`: retry.
+The GUID is not the app's to choose. It is a version 5 UUID, in the namespace `ead4c236-bf58-58c6-a2c6-a6b28d128cb6`, of the event's own address: `KIND:PUBKEY:D_TAG`, with the event's kind number, the signer's public key in lowercase hex, and the `d` tag. Any other is refused (`MUSIC_GUID_NOT_TRACED`), with three exceptions: the GUID an old Wavlake album or song had, for music Wavlake moved over for the signer; the GUID worked out the same way under a key that held the release before; and an edit, which carries the GUID the live event has.
+
+A refusal from the first four carries `details: { "check": "not_hosted" | "not_uploader" | "removed", "d_tags": [...] }`, one about the GUID carries `"check": "guid_missing" | "guid_changed" | "guid_not_traced" | "guid_taken"`, and one about the ISRC carries `"check": "isrc_invalid" | "isrc_duplicate" | "isrc_on_release"`. Podcast apps name a track or release by its GUID, so it never changes: an edit carries the GUID the live event has. The call also refuses a request that does not agree with what the artist saved on Wavlake: the audio expired or not ready (`AUDIO_EXPIRED`, `audio_not_ready`), a different channel (`MUSIC_HOME_MISMATCH`), a track uploaded for another release (`RELEASE_TRACK_MISMATCH`), a `purchase` tag that differs from the saved price (`PURCHASE_PRICE_MISMATCH`), a new release with no genre (`RELEASE_GENRE_REQUIRED`), a whole-release offer Wavlake cannot sell (`RELEASE_OFFER_TOO_FEW_TRACKS`, `RELEASE_NOT_SELLABLE`), a release going out for the first time, or again after a take-down, from a channel with no web address (`CHANNEL_ADDRESS_REQUIRED`: the channel needs one first; a release Wavlake brought over from its old catalog is never refused this way) or a release Wavlake brought over from its old catalog going out for the first time with no channel (`CHANNEL_REQUIRED`). These are `409`. A request in the wrong shape is `400 VALIDATION_FAILED`, with a message saying what is wrong, for example: no events, more than 30 tracks, a track sent twice, a track that names no release, tracks of two releases, or a release that does not list a track sent with it. A release that lists no track is refused as `MUSIC_NOT_HOSTED`. A check that cannot answer is `503`: retry.
 
 ## The answer
 
@@ -5113,6 +5131,10 @@ curl https://dev.wavlake.com/agents-and-mcp.md
 # Changelog
 
 What changed on this site.
+
+## 2026-12-25
+
+- Publishing music: how to work out the podcast GUID, and the refusal for one that is not the signer's own.
 
 ## 2026-12-24
 

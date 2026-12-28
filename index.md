@@ -10,7 +10,7 @@ Wavlake is a music platform on Nostr. Its catalog is open events on its relay, a
 
 Uploading and hosting, buying music to keep, earnings and payouts work through Wavlake's own apps today; opening them to other apps is the goal.
 
-Every call is in the OpenAPI file: [https://stream.wavlake.com/api/v1/openapi.json](https://stream.wavlake.com/api/v1/openapi.json).
+Every call open to any app is in the OpenAPI file: [https://stream.wavlake.com/api/v1/openapi.public.json](https://stream.wavlake.com/api/v1/openapi.public.json).
 
 ## Fetch a track in 3 steps
 
@@ -87,7 +87,7 @@ Fetch [/llms.txt](/llms.txt) first. It lists the protocol pages first, then ever
 - [/llms-full.txt](/llms-full.txt): every page in one file
 - [/pages.json](/pages.json): every page and heading, as data
 - [/quickstart.md](/quickstart.md): any page, with .md on the end
-- [OpenAPI file](https://stream.wavlake.com/api/v1/openapi.json): every API call
+- [OpenAPI file](https://stream.wavlake.com/api/v1/openapi.public.json): every API call open to any app
 
 ## Get help
 

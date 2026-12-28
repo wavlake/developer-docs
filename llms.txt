@@ -2,7 +2,7 @@
 
 > The Wavlake developer site, for people and their coding agents: how to read Wavlake's music catalog from its Nostr relay, play and pay for a track, publish music, and use its HTTP API.
 
-The protocol pages come first, then the guides. The HTTP API is described by its OpenAPI file: https://stream.wavlake.com/api/v1/openapi.json. Wavlake's own agent guide is https://wavlake.com/llms.txt.
+The protocol pages come first, then the guides. The HTTP calls open to any app are in one OpenAPI file: https://stream.wavlake.com/api/v1/openapi.public.json. Wavlake's own agent guide is https://wavlake.com/llms.txt.
 
 ## Protocol
 

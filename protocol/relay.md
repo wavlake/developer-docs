@@ -262,6 +262,7 @@ The relay software refuses these whatever the kind:
 | `restricted: this channel is not accepting join requests` | A join to a closed channel | live |
 | `restricted: the last owner cannot leave`, `restricted: the last owner cannot be removed`, `restricted: the last owner cannot give up ownership` | The channel would have no owner | live |
 | `invalid: a new offer for this channel must be dated after the one it replaces, try again` | A second ownership grant dated no later than the first | live |
+| `invalid: this must be dated after the person was removed, try again` | A 9000 dated no later than the last removal of the person it names | from the next relay deploy |
 | `invalid: this acceptance is dated before the channel was offered, try again` | The new owner's 9002 dated no later than the grant | live |
 | `invalid: created_at is too far from the relay clock for a group event` | See [Clock window](#clock-window) | live |
 | `restricted: only an owner can publish this channel's definition` | A kind 30445 from someone else (retiring) | live |

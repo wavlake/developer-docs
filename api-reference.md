@@ -6,7 +6,7 @@ Wavlake's HTTP API is at `https://stream.wavlake.com/api/v1`. It uploads and hos
 
 ## The OpenAPI file
 
-Every call, with its parameters and answers, is in one OpenAPI 3 file: [https://stream.wavlake.com/api/v1/openapi.json](https://stream.wavlake.com/api/v1/openapi.json). `GET https://stream.wavlake.com/api/v1` answers with the API version and the addresses of these docs.
+Every call these docs tell you to use, with its parameters, answers and whether to sign it, is in one OpenAPI 3 file: [https://stream.wavlake.com/api/v1/openapi.public.json](https://stream.wavlake.com/api/v1/openapi.public.json). Generate a client from it, or read it as it is. `GET https://stream.wavlake.com/api/v1` answers with the API version and the addresses of these docs.
 
 ## The main calls
 
@@ -32,7 +32,7 @@ Every JSON answer has the same shape: `{"success": true, "data": …}`, or `{"su
 
 ## What to build against
 
-Everything a listening app needs is documented on this site and open to any app now: reading the catalog from the relay, playing, paying for a play, counting a free play, adding credits by Lightning and reading the balance. So is publishing music an artist uploaded on Wavlake. Uploading and hosting audio, buying music to keep, earnings and payouts work through Wavlake's own apps today; opening them to other apps is the goal. The OpenAPI file also lists those calls and others only Wavlake's own apps use, such as payment webhooks and store tools: build against the calls on this page and in the protocol pages.
+Everything a listening app needs is documented on this site and open to any app now: reading the catalog from the relay, playing, paying for a play, counting a free play, adding credits by Lightning and reading the balance. So is publishing music an artist uploaded on Wavlake. Uploading and hosting audio, buying music to keep, earnings and payouts work through Wavlake's own apps today; opening them to other apps is the goal. The OpenAPI file holds the open calls only.
 
 There is no published SDK yet. The samples on this site use [nostr-tools](https://github.com/nbd-wtf/nostr-tools) and `fetch`.
 

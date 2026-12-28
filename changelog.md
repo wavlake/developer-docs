@@ -2,6 +2,10 @@
 
 What changed on this site.
 
+## 2026-12-25
+
+- Publishing music: how to work out the podcast GUID, and the refusal for one that is not the signer's own.
+
 ## 2026-12-24
 
 - Sign a listener in: a browser extension, a remote signer, a new key, and what to tell someone who already has a Wavlake account.

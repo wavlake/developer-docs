@@ -364,7 +364,7 @@
           "url": "https://github.com/nostr-protocol/nips/blob/master/56.md"
         }
       ],
-      "carries": "A report of a message in a live chat, read by the stream's host and moderators"
+      "carries": "A report of a song, a release, a channel, a comment, a live chat message or a person: p is the person, with the reason after it, and e or a what was reported. A live chat's are read by the stream's host and moderators. Wavlake's staff read those about music, writing and people on Wavlake, where that is on"
     },
     {
       "kind": 4550,

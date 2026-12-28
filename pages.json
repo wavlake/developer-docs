@@ -253,6 +253,7 @@
         "what-stays-standard",
         "create-edit-read",
         "the-extra-39000-fields",
+        "the-name-check",
         "mistakes-clients-make",
         "the-catalog-set",
         "the-h-tag-on-content",
@@ -494,6 +495,7 @@
       "source": "guide",
       "status": "written",
       "anchors": [
+        "2026-12-25",
         "2026-12-24",
         "2026-12-14",
         "2026-11-04",
