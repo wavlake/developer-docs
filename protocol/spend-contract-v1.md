@@ -284,6 +284,7 @@ on this request:
 |---|---|---|
 | 200 | | Also the answer to a replay of a session already debited for this track: no second charge. `receipt` may be `null`. |
 | 402 | `INSUFFICIENT_BALANCE` | Balance below `price_credits`. Body repeats the v1 `payment` block plus `balance_credits`; client routes to top-up, or plays the §6 sample. |
+| 402 | `ACCOUNT_PAUSED`, `ACCOUNT_FROZEN` | The account may not pay for plays, whatever its balance. Nothing debited. Show `error` as it is and play the §6 sample; adding credits does not help. Body repeats the v1 `payment` block. |
 | 402 | `CAP_REACHED` | Listener crossed the $10 monthly cap between GET and debit. **Not a failure**: re-issue the GET, signed with NIP-98 — the serve path grants free-tier access to an identified listener only. |
 | 402 | `ARTIST_DEPOSIT_REQUIRED` | The track's release is not out yet — the same answer the GET gives. Do not retry. |
 | 400 | `INVALID_REQUEST` | Malformed body, missing or non-UUID `stream_session_id`, a `client` over 64 bytes, or a `stream_session_id` already used for another track. For the last, mint a fresh UUID: it is a new play. |
